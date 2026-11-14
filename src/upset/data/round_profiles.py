@@ -138,7 +138,8 @@ def build(database, bridge, current, scoring=None):
 
     def measures(h):
         pace = lambda part: h[part + "_att"] / h[part + "_min"]
-        out = {"won": h["won"] / h["rounds"] if h["rounds"] else None, "late": None, "keep": None}
+        out = {"won": h["won"] / h["rounds"] if h["rounds"] else None, "late": None, "keep": None,
+               "wrestles": h["wrestling_rounds"] / h["all_rounds"] if h["all_rounds"] else None}
         if h["r1_min"] >= MIN_MINUTES and h["late_min"] >= MIN_MINUTES and h["r1_att"] > 0:
             out["late"] = pace("late") / pace("r1") - 1
         if h["wr_min"] >= MIN_WRESTLED_MINUTES and h["clean_min"] >= MIN_MINUTES and h["clean_att"] > 0:
@@ -147,7 +148,7 @@ def build(database, bridge, current, scoring=None):
 
     group = [uid for uid, h in history.items() if h["all_rounds"] >= COMPARE_MIN_ROUNDS and last[uid] >= COMPARE_ACTIVE_FROM]
     values = {key: [m[key] for m in (measures(history[u]) for u in group) if m[key] is not None]
-              for key in ("won", "late", "keep")}
+              for key in ("won", "late", "keep", "wrestles")}
 
     fighters = {}
     for uid, h in history.items():
@@ -166,7 +167,7 @@ def build(database, bridge, current, scoring=None):
                           "clean": round(h["clean_att"] / h["clean_min"], 1), "change": round(100 * m["keep"])}
                          if m["keep"] is not None else None),
             "wrestles_pct": round(100 * h["wrestling_rounds"] / h["all_rounds"]) if h["all_rounds"] else None,
-            "percentiles": ({key: percentile(values[key], m[key]) for key in ("won", "late", "keep") if m[key] is not None}
+            "percentiles": ({key: percentile(values[key], m[key]) for key in ("won", "late", "keep", "wrestles") if m[key] is not None}
                             if enough else {}),
             "recent": recent[uid][::-1][:RECENT],
             "fights_with_rounds": len(recent[uid]),
@@ -174,6 +175,7 @@ def build(database, bridge, current, scoring=None):
         }
     summary = {"league": {"late_change": round(100 * (league["late_pace"] / league["r1_pace"] - 1)),
                           "keep_change": round(100 * (league["wr_pace"] / league["clean_pace"] - 1)),
+                          "wrestles_pct": round(100 * league["wrestling_rate"]),
                           "compared_with": len(group), "judging_agrees": round(100 * judging["round_score_agrees"]),
                           "decisions_checked": judging["decisions"]},
                "scoring": None if model is None else {

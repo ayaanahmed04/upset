@@ -3981,8 +3981,12 @@ a.rd-fight:hover{border-color:var(--accent)}
     if(p.won>=90)picks.push([p.won,'Round collector',['Wins ',h('b',{text:d.won_pct+'%'}),' of the rounds that reach the judges, on our estimate.']]);
     if(p.late>=90)picks.push([p.late,'Gets stronger late',['Throws ',h('b',{text:d.late_change+'% more'}),' after round 1. The UFC average is '+L.late_change+'% more.']]);
     if(p.late<=10)picks.push([100-p.late,'Fast starter',['Output ',h('b',{text:(d.late_change<0?'drops '+(-d.late_change)+'%':'rises only '+d.late_change+'%')}),' after round 1. The UFC average rises '+L.late_change+'%.']]);
-    if(p.keep<=10)picks.push([100-p.keep,'Needs it standing',['Throws ',h('b',{text:(-d.wrestled.change)+'% less'}),' in rounds where the opponent wrestles. The UFC average is '+(-L.keep_change)+'% less.']]);
-    if(p.keep>=90)picks.push([p.keep,'Strikes through the grappling',['Keeps ',h('b',{text:(100+d.wrestled.change)+'%'}),' of their striking output in rounds where the opponent wrestles. The UFC average keeps '+(100+L.keep_change)+'%.']]);
+    // A fighter's own style comes first: someone who wrestles in most rounds is not "needing it standing",
+    // and the wrestled-rounds number needs a real sample (15+ minutes) before it earns a headline.
+    const wrestler=d.wrestles_pct>=50,keepOk=d.wrestled&&d.wrestled.minutes>=15&&!wrestler;
+    if(p.wrestles>=90)picks.push([p.wrestles,'Takes it to the mat',['Lands a takedown or holds control in ',h('b',{text:d.wrestles_pct+'%'}),' of rounds. The UFC average is '+(L.wrestles_pct??43)+'%.']]);
+    if(keepOk&&p.keep<=10)picks.push([100-p.keep,'Needs it standing',['Throws ',h('b',{text:(-d.wrestled.change)+'% less'}),' in rounds where the opponent wrestles. The UFC average is '+(-L.keep_change)+'% less.']]);
+    if(keepOk&&p.keep>=90)picks.push([p.keep,'Strikes through the grappling',['Keeps ',h('b',{text:(100+d.wrestled.change)+'%'}),' of their striking output in rounds where the opponent wrestles. The UFC average keeps '+(100+L.keep_change)+'%.']]);
     if(picks.length)return picks.sort((a,b)=>b[0]-a[0])[0].slice(1);
     const won=d.won_pct!=null?['Wins ',h('b',{text:d.won_pct+'%'}),' of the rounds that reach the judges, on our estimate.']:[];
     if(d.late_change==null)return ['Round by round',won];
@@ -4002,8 +4006,9 @@ a.rd-fight:hover{border-color:var(--accent)}
         h('i',{style:'height:'+Math.max(4,Math.round(32*r.thrown/top))+'px'}),'R'+r.round)));
       out.push(tile('pace','Strikes thrown / min',[one(d.r1),h('em',{text:'→'}),one(d.later)],'Round 1 → later rounds · UFC average '+signed(L.late_change),tag(p.late),bars));
     }
+    if(d.wrestles_pct!=null)out.push(tile('wrestles','Rounds they wrestle',[d.wrestles_pct+'%'],'Rounds with a takedown or a minute of control · UFC average '+(L.wrestles_pct??43)+'%',p.wrestles>=90?{cls:'good',text:'Top '+Math.max(1,100-p.wrestles)+'%'}:null));
     if(d.wrestled){const t=tile('wrestled','When wrestled',[one(d.wrestled.clean),h('em',{text:'→'}),one(d.wrestled.thrown)],
-      'Strikes thrown / min, free rounds → wrestled rounds · UFC average '+signed(L.keep_change),tag(p.keep));
+      'Strikes thrown / min, free rounds → wrestled rounds ('+Math.round(d.wrestled.minutes)+' min) · UFC average '+signed(L.keep_change),d.wrestled.minutes>=15&&d.wrestles_pct<50?tag(p.keep):null);
       t.title='Wrestled rounds: the opponent landed a takedown or held at least a minute of control.';out.push(t);}
     return out.length?h('div',{class:'rd-tiles'},out):null;
   }
