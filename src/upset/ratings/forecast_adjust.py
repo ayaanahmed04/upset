@@ -70,7 +70,9 @@ class ForecastAdjustment:
         inputs = self.manifest["inputs"]
         db_manifest = json.loads((Path(database).parent / "manifest.json").read_text())
         if (self.manifest.get("version") != VERSION or inputs["database_sha256"] != db_manifest["database_sha256"]
-                or inputs["rating_manifest_sha256"] != _sha(Path(rating_snapshot) / "manifest.json")):
+                or inputs["rating_manifest_sha256"] not in (_sha(Path(rating_snapshot) / "manifest.json"),
+                                                            json.loads((Path(rating_snapshot) / "manifest.json").read_text())
+                                                            .get("interim", {}).get("base_manifest_sha256"))):
             raise ValueError("Forecast adjustment does not match this database and rating snapshot.")
         for name, expected in self.manifest["output_sha256"].items():
             if _sha(folder / name) != expected:

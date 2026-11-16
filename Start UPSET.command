@@ -99,6 +99,10 @@ if [[ "$task_release" == "nov10-coverage" && -f data/published/current.json ]]; 
   task_current_results="$(.venv/bin/python -c 'import json;print(json.load(open("data/published/current.json")).get("historical_results",""))')"
   task_current_odds="$(.venv/bin/python -c 'import json;print(json.load(open("data/published/current.json")).get("market_archive",""))')"
   [[ -n "$task_current_results" && -d "$task_current_results" ]] && task_historical=(--historical-results "$task_current_results")
+  task_current_rating="$(.venv/bin/python -c 'import json;print(json.load(open("data/published/current.json")).get("rating_snapshot",""))')"
+  if [[ "$task_rating_version" == "v5" && -n "$task_current_rating" && -d "$task_current_rating" ]]; then
+    task_rating="$task_current_rating"
+  fi
   task_current_insights="$(.venv/bin/python -c 'import json;print(json.load(open("data/published/current.json")).get("insights",""))')"
   if [[ -n "$task_current_insights" && -d "$task_current_insights" ]]; then
     task_swapped=()

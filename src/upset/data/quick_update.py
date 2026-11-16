@@ -14,11 +14,13 @@ What it does, in order, and what it never does:
      (src/upset/web/research_events.json; the previous schedule is kept inside that file).
   5. Odds. Downloads the latest daily odds archive with the Kaggle command-line tool if it is installed,
      otherwise prints where to download it by hand.
-  6. Rebuilds the Insights pages (judges' corner, prospect watch with the new card, age curves).
-  7. Writes data/published/current.json, which tells Start UPSET.command which results folder, odds
+  6. Carries the UPSET ratings forward through the new official results (upset.ratings.interim_v5):
+     wins and losses move the results part of the rating now; the skills part waits for the stats.
+  7. Rebuilds the Insights pages (judges' corner, prospect watch with the new card, age curves).
+  8. Writes data/published/current.json, which tells Start UPSET.command which results folder, odds
      archive and insights to use. Restart UPSET afterwards.
 
-It does not rebuild fight statistics, ratings or forecasts: that is the reviewed Cito refresh
+It does not rebuild fight statistics, skill profiles or the full rating model: that is the reviewed Cito refresh
 (scripts/run_cito_current_refresh.sh), because new fighters need an identity check first. Until then a
 card shows official results without stats, and forecasts use the ratings from the last full refresh.
 Every download is saved under data/raw/quick_update/<date>/ and reused if the run is repeated.
@@ -252,6 +254,8 @@ def main():
     parser.add_argument("--database", type=Path, default=Path("data/processed/research_2026_11_10_reviewed_v3/upset.sqlite"))
     parser.add_argument("--registry", type=Path, default=Path("data/processed/cito_current_2026_11_10_reviewed_v3/fighter_registry.json"))
     parser.add_argument("--skip-odds", action="store_true")
+    parser.add_argument("--base-rating", type=Path, default=Path("data/processed/overall_rating_v5_1_2026_11_10_reviewed_v3"),
+                        help="Rating snapshot from the last full refresh; new results are carried forward from it.")
     args = parser.parse_args()
     from dotenv import load_dotenv
     import requests
@@ -291,11 +295,22 @@ def main():
         report["next_card"] = {"card": schedule["slug"], "date": schedule["date"], "bouts": len(schedule["bouts"])}
     state = json.loads(STATE.read_text()) if STATE.exists() else {}
     state.update(historical_results=str(results), updated_at=report["ran_at"])
+    rating = args.base_rating
+    interim = next_version(f"data/processed/overall_rating_v5_1_interim_{date.today().strftime('%Y_%m_%d')}")
+    carried = subprocess.run([sys.executable, "-m", "upset.ratings.interim_v5", "--snapshot", str(args.base_rating),
+                              "--results", str(results), "--output", str(interim)], capture_output=True, text=True)
+    if carried.returncode == 0:
+        rating = interim
+        state["rating_snapshot"] = str(interim)
+        report["ratings"] = f"carried forward through official results: {interim}"
+    else:
+        state.pop("rating_snapshot", None)
+        report["ratings"] = "Ratings not carried forward: " + (carried.stderr or carried.stdout).strip()[-300:]
     insights = next_version(f"data/published/insights/insights_{date.today().strftime('%Y_%m_%d')}")
     built = subprocess.run([sys.executable, "-m", "upset.data.insights", "--database", str(args.database),
                             "--bridge", "data/processed/cito_archive_bridge_v2", "--current", str(args.registry.parent),
                             "--archive", "data/raw/cito_archive/cards", "--scoring", "data/processed/round_scoring_2026_11_14_v1",
-                            "--rating-snapshot", "data/processed/overall_rating_v5_1_2026_11_10_reviewed_v3",
+                            "--rating-snapshot", str(rating),
                             "--forecast-adjustment", "data/processed/forecast_adjustment_2026_11_12_v1",
                             "--market-odds", "data/processed/market_odds_2026_11_10_v3",
                             "--event-names", "data/processed/event_names_2026_11_10_v1", "--output", str(insights)],
