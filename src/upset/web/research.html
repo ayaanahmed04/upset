@@ -496,6 +496,7 @@ footer b{color:var(--text-2)}
     <a href="/time-machine" data-section="time-machine" data-share-routes hidden>Time Machine</a>
     <a href="/upsets" data-section="upsets" data-upset-tracker hidden>Upset Tracker</a>
     <a href="/record" data-section="record" data-share-routes hidden>Track Record</a>
+    <a href="/insights" data-section="insights" data-share-routes hidden>Insights</a>
     <a href="#/methodology" data-section="methodology">Methodology</a>
   </div>
 </nav>
@@ -1557,6 +1558,7 @@ api('/api/meta').then(m=>{
     record:icon('<rect x="5" y="4" width="14" height="17" rx="1.5"/><path d="M9 4h6v3H9z"/><path d="m9 13.5 2 2 4-4.5"/>'),
     events:icon('<path d="M8.5 3h7l5.5 5.5v7L15.5 21h-7L3 15.5v-7z"/><path d="M8 12h8M12 8v8"/>'),
     'time-machine':icon('<path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3 4v4.5h4.5"/><path d="M12 7.5V12l3 2"/>'),
+    insights:icon('<path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/>'),
     upsets:icon('<path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11H12z"/>'),
     methodology:icon('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/><path d="M8.5 7.5h7M8.5 11h5"/>')
   };
@@ -4063,4 +4065,232 @@ a.rd-fight:hover{border-color:var(--accent)}
 })();
 </script>
 <!-- UPSET REFRESH END: round-profile -->
+<!-- UPSET REFRESH START: insights (Insights page at /insights: Judges' corner with the robbery meter, Prospect watch, Age curves). Delete through the matching END line to remove it. -->
+<style id="refresh-insights">
+.in-tabs{display:flex;gap:8px;margin:0 0 18px;flex-wrap:wrap}
+.in-tabs a{padding:10px 15px;border:1px solid var(--line);color:var(--text-2);font:700 13px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;background:var(--surface)}
+.in-tabs a:hover{color:var(--text)}
+.in-tabs a[aria-current="page"]{border-color:var(--accent);color:var(--text);background:rgba(193,18,31,.14)}
+.in-lead{color:var(--text-2);font-size:14.5px;line-height:1.55;max-width:820px;margin:0 0 16px}
+.in-lead b{color:var(--text)}
+.in-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:0 0 8px}
+.in-stat{padding:14px 16px;border:1px solid var(--line);background:var(--surface);display:grid;gap:7px}
+.in-stat b{font:400 30px/1 var(--brand);color:var(--text)}
+.in-stat span{font:600 10.5px/1.35 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--text-2)}
+.in-h{margin:28px 0 10px;font:600 11px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.in-fine{color:var(--muted);font-size:12px;line-height:1.5;margin:14px 0 0;max-width:860px}
+/* judges' corner */
+.jd-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(120px,auto) minmax(120px,.8fr) minmax(190px,1fr);gap:16px;align-items:center;
+  padding:12px 14px;margin-bottom:6px;border:1px solid var(--line-soft);background:var(--surface);color:var(--text);text-decoration:none}
+a.jd-row:hover{border-color:var(--accent)}
+.jd-who b{font:700 15px/1.15 var(--display);text-transform:uppercase;letter-spacing:.03em}
+.jd-who b em{font-style:normal;color:var(--muted);font-weight:600;text-transform:none;letter-spacing:0;margin:0 6px}
+.jd-who small{display:block;color:var(--muted);font-size:11.5px;margin-top:4px}
+.jd-rounds{display:flex;gap:4px;flex-wrap:wrap}
+.jd-rounds i{width:24px;height:24px;display:grid;place-items:center;font:700 10px/1 var(--body);font-style:normal;color:#fff;border:1px solid var(--line)}
+.jd-rounds i.W{background:var(--win);border-color:var(--win)}.jd-rounds i.L{background:var(--loss);border-color:var(--loss)}
+.jd-rounds i.C{border-style:dashed;border-color:var(--text-2);color:var(--text)}
+.jd-pending{font-size:11.5px;color:var(--muted)}
+.jd-cards{display:grid;gap:3px;font:600 13px/1.2 var(--body);color:var(--text)}
+.jd-cards small{font:600 10px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.jd-cards span.no{color:var(--muted);font-weight:500}
+.jd-meter{display:grid;gap:6px}
+.jd-meter .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:11.5px;color:var(--text-2)}
+.jd-meter .top b{font:400 22px/1 var(--brand);color:var(--text)}
+.jd-meter .top b.hot{color:#ff6b74}
+.jd-track{height:8px;background:var(--surface-3);border-radius:4px;overflow:hidden}
+.jd-track i{display:block;height:100%;border-radius:4px;background:var(--text-2)}
+.jd-track i.hot{background:var(--loss)}
+.jd-key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:11.5px;color:var(--muted);margin:6px 0 12px}
+.jd-key i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px;border:1px solid var(--line)}
+.jd-key i.W{background:var(--win);border-color:var(--win)}.jd-key i.L{background:var(--loss);border-color:var(--loss)}.jd-key i.C{border-style:dashed;border-color:var(--text-2)}
+/* prospect watch */
+.pr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.pr-card{padding:14px 16px;border:1px solid var(--line);background:var(--surface);display:grid;gap:9px;align-content:start;color:var(--text);text-decoration:none}
+a.pr-card:hover{border-color:var(--accent)}
+.pr-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.pr-top b{font:700 17px/1.1 var(--display);text-transform:uppercase;letter-spacing:.03em}
+.pr-top small{display:block;margin-top:4px;color:var(--muted);font-size:12px}
+.pr-rating{text-align:right;flex:none}
+.pr-rating strong{display:block;font:400 28px/1 var(--brand)}
+.pr-rating span{font:600 9.5px/1.2 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pr-rec{justify-self:start;padding:4px 8px;font:700 12px/1 var(--display);letter-spacing:.06em;background:var(--win);color:#fff}
+.pr-beat{font-size:12.5px;color:var(--text-2);line-height:1.45}
+.pr-next{font-size:12.5px;color:var(--text);padding-top:8px;border-top:1px solid var(--line-soft)}
+.pr-next b{color:#e7c955}
+/* age curves */
+.ag-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.ag-chips button{padding:7px 11px;border:1px solid var(--line);background:var(--surface);color:var(--text-2);font:600 12px/1 var(--body);cursor:pointer}
+.ag-chips button[aria-pressed="true"]{border-color:var(--accent);color:var(--text);background:rgba(193,18,31,.14)}
+.ag-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:12px}
+.ag-card{padding:16px 18px 12px;border:1px solid var(--line);background:var(--surface)}
+.ag-card h3{margin:0 0 4px;font:700 16px/1.2 var(--display);text-transform:uppercase;letter-spacing:.04em}
+.ag-card p{margin:0 0 6px;color:var(--muted);font-size:12px}
+.ag-svg{width:100%;height:auto;display:block;overflow:visible}
+.ag-svg .grid{stroke:var(--line-soft);stroke-width:1}
+.ag-svg .even{stroke:var(--text-2);stroke-width:1;stroke-dasharray:4 4;opacity:.7}
+.ag-svg .ax{font:500 10.5px/1 var(--body);fill:var(--muted)}
+.ag-svg .line{fill:none;stroke:var(--red);stroke-width:2;stroke-linejoin:round}
+.ag-svg .line.ref{stroke:var(--text-2);stroke-dasharray:5 4;stroke-width:1.5;opacity:.75}
+.ag-svg .pt{fill:var(--red);stroke:var(--surface);stroke-width:2}
+.ag-svg .pt.thin{fill:var(--surface);stroke:var(--red);stroke-width:1.5}
+.ag-svg .val{font:600 11px/1 var(--body);fill:var(--text)}
+.ag-legend{display:flex;gap:16px;font-size:11.5px;color:var(--text-2);margin:4px 0 0}
+.ag-legend i{display:inline-block;width:16px;height:0;border-top:2px solid var(--red);margin-right:6px;vertical-align:3px}
+.ag-legend i.ref{border-top:2px dashed var(--text-2)}
+.ag-tip{position:fixed;z-index:50;pointer-events:none;padding:8px 10px;background:#0d0b0b;border:1px solid var(--line);font-size:12px;color:var(--text);line-height:1.4}
+@media(max-width:760px){.jd-row{grid-template-columns:1fr;gap:10px}.ag-grid{grid-template-columns:1fr}}
+</style>
+<script id="refresh-insights-js">
+(()=>{
+  const TABS=[['judges','Judges’ corner'],['prospects','Prospect watch'],['ages','Age curves']];
+  const cache={};
+  const get=part=>cache[part]||(cache[part]=fetch('/api/insights?part='+part).then(r=>{if(!r.ok)throw new Error('unavailable');return r.json();}).catch(e=>{delete cache[part];throw e;}));
+  const last=n=>(n||'').split(' ').slice(-1)[0];
+  const pctTxt=x=>Math.round(100*x)+'%';
+  const month=d=>{const m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return m[+d.slice(5,7)-1]+' '+d.slice(8,10).replace(/^0/,'')+', '+d.slice(0,4);};
+  const stat=(big,label)=>h('div',{class:'in-stat'},h('b',{text:big}),h('span',{text:label}));
+
+  function showMore(rows,n){
+    if(rows.length<=n)return rows;
+    const rest=h('div',{hidden:true},rows.slice(n));
+    const btn=h('button',{class:'btn more',type:'button',text:'Show all '+rows.length,onclick:()=>{rest.hidden=false;btn.remove();}});
+    return [...rows.slice(0,n),rest,btn];
+  }
+  /* ---------- judges' corner ---------- */
+  function boxes(item){
+    if(!item.rounds)return h('span',{class:'jd-pending',text:'Round stats arrive with the next refresh'});
+    return h('div',{class:'jd-rounds'},item.rounds.map((p,i)=>h('i',{class:p>=65?'W':p<=35?'L':'C',
+      title:'Round '+(i+1)+': '+p+'% chance a judge gives it to '+item.winner.name,text:String(i+1)})));
+  }
+  function meter(item){
+    if(item.robbery==null)return h('div',{class:'jd-meter'},h('div',{class:'top'},h('span',{text:'Robbery meter'}),h('b',{text:'—'})),h('div',{class:'jd-track'}));
+    const hot=item.robbery>=50;
+    return h('div',{class:'jd-meter',title:'How often the round stats would give this decision to '+item.loser.name},
+      h('div',{class:'top'},h('span',{text:'Stats side with '+last(item.loser.name)}),h('b',{class:hot?'hot':null,text:item.robbery+'%'})),
+      h('div',{class:'jd-track'},h('i',{class:hot?'hot':null,style:'width:'+Math.max(2,item.robbery)+'%'})));
+  }
+  function judgeRow(item){
+    const href=item.id.startsWith('ufc:')?viewerUrl('/events/'+encodeURIComponent(item.event_slug)):fightUrl(item.id);
+    return h('a',{class:'jd-row',href},
+      h('div',{class:'jd-who'},h('b',null,item.winner.name,h('em',{text:'def.'}),item.loser.name),
+        h('small',{text:[month(item.date),item.event,item.method+' decision'].filter(Boolean).join(' · ')})),
+      boxes(item),
+      h('div',{class:'jd-cards'},h('small',{text:'Judges'}),item.cards.length?item.cards.join(', '):h('span',{class:'no',text:'—',title:'Judges’ cards before 2024 are not in our data'})),
+      meter(item));
+  }
+  async function judges(){
+    const d=await get('judges'),m=d.model;
+    return [
+      h('p',{class:'in-lead'},'Every UFC decision since 2005 with round stats, read the way judges score. Each round shows how likely a judge was to give it to the winner, and the ',
+        h('b',{text:'robbery meter'}),' combines the rounds: how often the stats would have handed the decision to the fighter who lost. Judges’ cards are the official totals, winner first.'),
+      h('div',{class:'in-stats'},stat(d.decisions.toLocaleString(),'decisions read'),
+        stat(pctTxt(d.stats_favored_loser/d.decisions),'where the stats favor the loser'),
+        stat(pctTxt(d.split_stats_favored_loser/d.split_decisions),'of split decisions, same'),
+        stat(pctTxt(m.picks_official_winner),'official winners the round model agrees with')),
+      h('div',{class:'jd-key'},h('span',null,h('i',{class:'W'}),'Round to the winner'),h('span',null,h('i',{class:'L'}),'Round to the loser'),h('span',null,h('i',{class:'C'}),'Close round (under 65% either way)')),
+      h('div',{class:'in-h',text:'Most disputed decisions since 2015'}),
+      ...showMore(d.disputed.map(judgeRow),10),
+      h('div',{class:'in-h',text:'Latest decisions with judges’ cards'}),
+      ...showMore(d.latest.map(judgeRow),10),
+      h('p',{class:'in-fine',text:'Round calls are UPSET estimates, not the judges’ round scores: a model learned from '+m.trained_on.decisions.toLocaleString()+' decisions and '+m.trained_on.judge_cards+
+        ' judges’ cards that matches a judge’s round count '+pctTxt(m.same_count_as_judge)+' of the time (two real judges match each other '+pctTxt(m.two_real_judges_same_count)+'). It cannot see damage, so a meter near 100% means “the numbers say otherwise”, not proof of a bad call.'})];
+  }
+
+  /* ---------- prospect watch ---------- */
+  function prospectCard(p){
+    return h('a',{class:'pr-card',href:viewerUrl('/fighter/'+encodeURIComponent(p.id))},
+      h('div',{class:'pr-top'},h('div',null,h('b',{text:p.name}),h('small',{text:[p.division,p.age+' years old'].filter(Boolean).join(' · ')})),
+        p.rating!=null?h('div',{class:'pr-rating',title:'UPSET rating after their last fight'},h('strong',{text:p.rating}),h('span',{text:p.tier||'UPSET rating'})):null),
+      h('span',{class:'pr-rec',text:p.ufc_record+' UFC'}),
+      h('div',{class:'pr-beat',text:'Beat '+p.beat.join(', ')+' · last fight '+month(p.last_fight)}),
+      p.next?h('div',{class:'pr-next'},h('b',{text:'Next: '}),'vs '+p.next.opponent+' · '+p.next.card+' · '+month(p.next.date)):null);
+  }
+  async function prospects(){
+    const d=await get('prospects'),hs=d.history,big=hs.prospect_big_favorite,all=hs.prospect_vs_veteran;
+    return [
+      h('p',{class:'in-lead'},'Unbeaten fighters early in their UFC run. Upsets like Bilal Hasan’s stick in the memory, but history leans the other way: since 2015, young unbeaten prospects the betting market made ',
+        h('b',{text:'75%+ favorites against UFC veterans won '+pctTxt(big.won)}),' of '+big.bouts+' fights, against the '+pctTxt(big.market_said)+' the odds implied.'),
+      h('div',{class:'in-stats'},stat(String(d.fighters.length),'prospects right now'),
+        stat(pctTxt(all.won),'prospects vs veterans won, since 2015 ('+all.bouts+')'),
+        stat(pctTxt(big.won),'when the market made them 75%+ favorites'),
+        stat(pctTxt(big.upset_52_said),'what UPSET gave them in those fights')),
+      h('div',{class:'in-h',text:'Prospect watch · ranked by UPSET rating'}),
+      h('div',{class:'pr-grid'},d.fighters.map(prospectCard)),
+      h('p',{class:'in-fine',text:d.definition+' Prospects in the history numbers: two or fewer UFC fights, unbeaten, 29 or younger, against fighters with six or more UFC fights. Ratings for one- and two-fight fighters are provisional.'})];
+  }
+
+  /* ---------- age curves ---------- */
+  let tip=null;
+  const showTip=(e,kids)=>{if(!tip){tip=h('div',{class:'ag-tip'});document.body.append(tip);}tip.replaceChildren(...kids.filter(Boolean));tip.hidden=false;
+    tip.style.left=Math.min(innerWidth-220,e.clientX+14)+'px';tip.style.top=(e.clientY+14)+'px';};
+  const hideTip=()=>{if(tip)tip.hidden=true;};
+  function chart(labels,values,counts,ref,refLabel,valueLabel){
+    const W=420,H=230,L=40,R=12,T=16,B=34,lo=.2,hi=.75;
+    const x=i=>L+(W-L-R)*(i+.5)/labels.length,y=v=>T+(H-T-B)*(hi-Math.max(lo,Math.min(hi,v)))/(hi-lo);
+    const kids=[];
+    for(const v of [.2,.3,.4,.6,.7]){kids.push(s('line',{class:'grid',x1:L,x2:W-R,y1:y(v),y2:y(v)}));
+      kids.push(s('text',{class:'ax',x:L-6,y:y(v)+4,'text-anchor':'end'},Math.round(v*100)+'%'));}
+    kids.push(s('line',{class:'even',x1:L,x2:W-R,y1:y(.5),y2:y(.5)}),s('text',{class:'ax',x:L-6,y:y(.5)+4,'text-anchor':'end'},'50%'));
+    labels.forEach((t,i)=>kids.push(s('text',{class:'ax',x:x(i),y:H-B+16,'text-anchor':'middle'},t.replace(' years','').replace('Under ','<'))));
+    const path=vals=>vals.map((v,i)=>v==null?null:[x(i),y(v)]).filter(Boolean).map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+    if(ref)kids.push(s('path',{class:'line ref',d:path(ref)}));
+    kids.push(s('path',{class:'line',d:path(values)}));
+    values.forEach((v,i)=>{
+      if(v==null)return;
+      const thin=counts[i]<40;
+      kids.push(s('circle',{class:'pt'+(thin?' thin':''),cx:x(i),cy:y(v),r:4.5}));
+      const hit=s('circle',{cx:x(i),cy:y(v),r:16,fill:'transparent'});
+      hit.addEventListener('mousemove',e=>showTip(e,[h('b',{text:labels[i]}),h('div',{text:valueLabel+': '+(v*100).toFixed(1)+'%'}),
+        h('div',{text:counts[i].toLocaleString()+' fights'+(thin?' (small sample)':'')}),ref&&ref[i]!=null?h('div',{text:refLabel+': '+(ref[i]*100).toFixed(1)+'%'}):null]));
+      hit.addEventListener('mouseleave',hideTip);kids.push(hit);
+    });
+    const ends=values.map((v,i)=>[v,i]).filter(([v])=>v!=null);
+    for(const [v,i] of [ends[0],ends[ends.length-1]])kids.push(s('text',{class:'val',x:x(i),y:y(v)-10,'text-anchor':'middle'},Math.round(v*100)+'%'));
+    return s('svg',{class:'ag-svg',viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':valueLabel+' by '+labels.join(', ')},...kids);
+  }
+  async function ages(){
+    const d=await get('ages'),all=d.divisions.find(x=>x.name==='All');
+    const holder=h('div');
+    const chips=h('div',{class:'ag-chips',role:'group','aria-label':'Division'});
+    function draw(name){
+      const div=d.divisions.find(x=>x.name===name),ref=name==='All'?null:all;
+      chips.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.name===name)));
+      const legend=()=>ref?h('div',{class:'ag-legend'},h('span',null,h('i'),name==='Women'?'Women’s divisions':name),h('span',null,h('i',{class:'ref'}),'All divisions')):null;
+      holder.replaceChildren(h('div',{class:'ag-grid'},
+        h('div',{class:'ag-card'},h('h3',{text:'Win rate by age'}),h('p',{text:'How often a fighter of this age won · '+div.fights.reduce((a,b)=>a+b,0).toLocaleString()+' fighter appearances since 2005'}),
+          chart(d.buckets,div.win_rate,div.fights,ref&&ref.win_rate,'All divisions','Won'),legend()),
+        h('div',{class:'ag-card'},h('h3',{text:'The older fighter, by age gap'}),h('p',{text:'How often the older of the two won, by how many years older'}),
+          chart(d.gap_buckets,div.older_win_rate,div.gap_fights,ref&&ref.older_win_rate,'All divisions','Older fighter won'),legend())));
+    }
+    d.divisions.forEach(x=>chips.append(h('button',{type:'button','data-name':x.name,text:x.name==='All'?'All divisions':x.name==='Women'?'Women’s divisions':x.name,onclick:()=>draw(x.name)})));
+    draw('All');
+    let older=null;
+    try{older=(await get('prospects')).history.older_38_plus;}catch{}
+    return [
+      h('p',{class:'in-lead'},'Fighters peak young in the UFC: under-24s win ',h('b',{text:pctTxt(all.win_rate[0])}),' of the time and fighters 38 and up win ',h('b',{text:pctTxt(all.win_rate[all.win_rate.length-1])}),
+        '. The bigger the age gap, the worse the older fighter does. Pick a division to compare it with the whole UFC.'),
+      older?h('div',{class:'in-stats'},stat(pctTxt(older.won_when_priced),'fighters 38+ actually won (since 2015)'),stat(pctTxt(older.market_said),'what the betting market gave them'),
+        stat(pctTxt(older.upset_52_said),'what UPSET gave them')):null,
+      chips,holder,
+      h('p',{class:'in-fine',text:'Hollow points have fewer than 40 fights behind them. Only fighters good enough to keep their UFC spot reach 38, so the old end of the curve flatters age; the gap chart, which compares two fighters in the same fight, is the fairer view.'})];
+  }
+
+  async function renderInsights({parts,signal}){
+    const part=TABS.some(t=>t[0]===parts[1])?parts[1]:'judges';
+    $('filters').hidden=true;
+    document.title=TABS.find(t=>t[0]===part)[1]+' · Insights · UPSET';
+    const tabs=h('nav',{class:'in-tabs','aria-label':'Insights'},TABS.map(([key,label])=>h('a',{href:viewerUrl('/insights/'+key),'aria-current':key===part?'page':null,text:label})));
+    const header=eventHeader('Insights','What every recorded UFC fight says about judging, prospects and age.');
+    $('content').replaceChildren(header,tabs,h('p',{class:'muted',text:'Loading…'}));
+    let body;
+    try{body=await ({judges,prospects,ages})[part]();}
+    catch(e){if(signal.aborted)return;body=[h('p',{class:'card muted',text:'Insights are not available from this server yet. Restart UPSET to load them.'})];}
+    if(signal.aborted)return;
+    $('content').replaceChildren(header,tabs,...body.filter(Boolean));
+  }
+  EXTRA_ROUTES.insights=async ctx=>{if(ctx.parts.length>2)return false;await renderInsights(ctx);};
+})();
+</script>
+<!-- UPSET REFRESH END: insights -->
 </body></html>

@@ -335,6 +335,7 @@ PROVIDER_AUDIT = None
 MARKET_ODDS = None
 SKILL_PROFILES = None
 ROUND_PROFILES = None
+INSIGHTS = None
 FIGHTERS_WITH_FIGHTS = None
 UPCOMING_MARKET = {}
 DISAGREEMENT = {}
@@ -703,6 +704,13 @@ def route(database, target):
             if SKILL_PROFILES is None:
                 raise KeyError("Skill profiles are not loaded.")
             return SKILL_PROFILES.profile(params.get("id", [""])[0])
+        if parts.path == "/api/insights":
+            if INSIGHTS is None:
+                raise KeyError("Insights are not loaded.")
+            part = params.get("part", [""])[0]
+            if part not in ("judges", "prospects", "ages"):
+                raise KeyError("Unknown insights part.")
+            return {"built": INSIGHTS["built"], **INSIGHTS[part]}
         if parts.path == "/api/rounds":
             if ROUND_PROFILES is None:
                 raise KeyError("Round profiles are not loaded.")
@@ -803,6 +811,7 @@ STATIC_PAGE_LABELS = {
     "/upsets": ("Upset Tracker · UPSET", "Explore UFC results where the winner entered with a lower experimental UPSET grade."),
     "/methodology": ("Methodology · UPSET", "How UPSET records UFC bouts, computes fight stats, and presents experimental ratings."),
     "/compare": ("Compare fighters · UPSET", "Pick any two UFC fighters and compare records, ratings and fight stats side by side."),
+    "/insights": ("Insights · UPSET", "Judges' corner, prospect watch and age curves from every UFC fight UPSET has recorded."),
     "/record": ("Track record · UPSET", "Every pick UPSET publishes before a UFC card, fingerprinted and graded after the fights."),
     "/corrections": ("Data checks & corrections · UPSET", "How UPSET checks UFC results against a second provider, and every correction it has made."),
     "/rating-preview": ("UPSET Rating · Design Preview", "Explore the experimental UPSET fighter rating design."),
@@ -849,6 +858,9 @@ def broadcast_metadata(database, path, query):
         image = "/share/" + "/".join(quote(key, safe="") for key in keys) + ".png"
         return (name + " · UPSET", f"Compare {name} using UFC fight history before {before}.",
                 image + "?" + urlencode({"before": before, "window": window}))
+    if resource == "insights" and len(keys) == 1 and keys[0] in ("judges", "prospects", "ages"):
+        label = {"judges": "Judges' corner", "prospects": "Prospect watch", "ages": "Age curves"}[keys[0]]
+        return label + " · Insights · UPSET", STATIC_PAGE_LABELS["/insights"][1], "/assets/favicon.png"
     if resource == "event" and len(keys) == 1:
         event = route(database, "/api/event?" + urlencode({"slug": keys[0]}))
         name = event["name"] + (" · " + event["headline"] if event.get("headline") else "")
@@ -961,7 +973,7 @@ def handler(database, design="broadcast"):
 
 
 def main():
-    global COVERAGE, EVENTS, FIGHT_ROUNDS, HISTORICAL_RESULTS, ROUND_PROFILES, SKILL_PROFILES, MARKET_ODDS, PROVIDER_AUDIT, PUBLISHED_PICKS, RATING_SNAPSHOT, STRIKING_PREVIEW, UPSET_INDEX
+    global COVERAGE, EVENTS, FIGHT_ROUNDS, HISTORICAL_RESULTS, INSIGHTS, ROUND_PROFILES, SKILL_PROFILES, MARKET_ODDS, PROVIDER_AUDIT, PUBLISHED_PICKS, RATING_SNAPSHOT, STRIKING_PREVIEW, UPSET_INDEX
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--database", type=Path, default=Path("data/processed/research_v1/upset.sqlite"))
     parser.add_argument("--port", type=int, default=8765)
@@ -983,6 +995,7 @@ def main():
     parser.add_argument("--provider-audit", type=Path, help="Cross-provider result audit for this database.")
     parser.add_argument("--forecast-adjustment", type=Path,
                         help="Forecast revision 5.2 (age and debut-odds starting point) built for this snapshot.")
+    parser.add_argument("--insights", type=Path, help="Insights folder (insights.json + manifest.json): judges, prospects, age curves.")
     parser.add_argument("--round-profiles", type=Path, help="Round profiles folder (rounds.json + manifest.json) for fighter pages.")
     parser.add_argument("--skill-profiles", type=Path, help="Multi-skill model output (skills JSON) for fighter skill profiles.")
     parser.add_argument("--market-archive", type=Path,
@@ -1027,6 +1040,8 @@ def main():
                     if label and "catch" not in label.lower() and "open" not in label.lower():
                         last_division[bout.get("upset_fighter_1_id")] = last_division[bout.get("upset_fighter_2_id")] = label
             SKILL_PROFILES = SkillProfiles(args.skill_profiles, women, last_division)
+        if args.insights is not None:
+            INSIGHTS = load_verified_json(args.insights, "insights.json", manifest["database_sha256"], "insights_v1")[0]
         if args.round_profiles is not None:
             ROUND_PROFILES = load_verified_json(args.round_profiles, "rounds.json", manifest["database_sha256"], ROUND_PROFILES_VERSION)[0]
         if args.market_odds is not None:

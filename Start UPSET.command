@@ -35,7 +35,8 @@ case "$task_release" in
         --market-odds "data/processed/market_odds_2026_11_10_v3"
         --market-archive "data/raw/ufc_market_odds_2026_11_10_v1/kaggle-odds.zip"
         --skill-profiles "data/published/skills/skills_2026_11_12.json"
-        --round-profiles "data/published/rounds/rounds_2026_11_14_v3")
+        --round-profiles "data/published/rounds/rounds_2026_11_14_v3"
+        --insights "data/published/insights/insights_2026_11_16_v1")
     fi
     if [[ "$task_release" == "nov10-coverage" || "$task_release" == "nov10-records" ]]; then
       task_professional=(--professional-records "data/roster/pro_records_2026_11_10_$task_history_version.json")
@@ -98,6 +99,18 @@ if [[ "$task_release" == "nov10-coverage" && -f data/published/current.json ]]; 
   task_current_results="$(.venv/bin/python -c 'import json;print(json.load(open("data/published/current.json")).get("historical_results",""))')"
   task_current_odds="$(.venv/bin/python -c 'import json;print(json.load(open("data/published/current.json")).get("market_archive",""))')"
   [[ -n "$task_current_results" && -d "$task_current_results" ]] && task_historical=(--historical-results "$task_current_results")
+  task_current_insights="$(.venv/bin/python -c 'import json;print(json.load(open("data/published/current.json")).get("insights",""))')"
+  if [[ -n "$task_current_insights" && -d "$task_current_insights" ]]; then
+    task_swapped=()
+    for task_arg in "${task_event_names[@]}"; do
+      if [[ "$task_arg" == "data/published/insights/insights_2026_11_16_v1" ]]; then
+        task_swapped+=("$task_current_insights")
+      else
+        task_swapped+=("$task_arg")
+      fi
+    done
+    task_event_names=("${task_swapped[@]}")
+  fi
   if [[ -n "$task_current_odds" && -f "$task_current_odds" ]]; then
     task_swapped=()
     for task_arg in "${task_event_names[@]}"; do

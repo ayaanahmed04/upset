@@ -1,0 +1,8 @@
+{
+ "version": "insights_v1",
+ "database_sha256": "622e9bff6dcf9794797f943131a0dc45b5f5acc6c9c15bf1773129e0abb5d58f",
+ "output_sha256": {
+  "insights.json": "308f2775d0f7a85b560f3b149151e1ba30a18d121de8a0902cb177265c0abec7"
+ },
+ "tool": "src/upset/data/insights.py"
+}
