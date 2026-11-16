@@ -1,0 +1,269 @@
+{
+ "version": "upset_published_grades_v1",
+ "slug": "ufc-334",
+ "picks_sha256": "8b092776b9e8b7c9541daf9528f03617f15f0081a94f03853b0a4be4b096f6ad",
+ "graded_at": "2026-11-16T21:00:49Z",
+ "database": "research_2026_11_10_reviewed_v3",
+ "database_sha256": "622e9bff6dcf9794797f943131a0dc45b5f5acc6c9c15bf1773129e0abb5d58f",
+ "results": [
+  {
+   "order": 0,
+   "fighters": [
+    "c99a0733-de10-41a0-9e32-c0df4f214cef",
+    "ec2af54f-5fee-42f6-932a-7f8c9295c16b"
+   ],
+   "status": "graded",
+   "fight_id": "ufc:ufc-334:13",
+   "winner_id": "c99a0733-de10-41a0-9e32-c0df4f214cef",
+   "method": "Decision - Unanimous",
+   "round": 5,
+   "time": "5:00",
+   "correct": false,
+   "log_loss": 0.76443,
+   "brier": 0.28558,
+   "upset": true,
+   "market": {
+    "correct": true,
+    "log_loss": 0.45571,
+    "brier": 0.13396
+   }
+  },
+  {
+   "order": 1,
+   "fighters": [
+    "222bd270-33df-4874-a9f8-283cd8503315",
+    "c136ba19-7324-498a-8539-a2bcc5d309ce"
+   ],
+   "status": "graded",
+   "fight_id": "ufc:ufc-334:12",
+   "winner_id": "222bd270-33df-4874-a9f8-283cd8503315",
+   "method": "Submission",
+   "round": 4,
+   "time": "1:29",
+   "correct": false,
+   "log_loss": 0.7879,
+   "brier": 0.29724,
+   "upset": true,
+   "market": {
+    "correct": true,
+    "log_loss": 0.46378,
+    "brier": 0.13772
+   }
+  },
+  {
+   "order": 2,
+   "fighters": [
+    "b30dead6-00c2-46f2-801e-1eb770599133",
+    "a2f4ecf9-93d1-4f07-9776-e50f0e811cea"
+   ],
+   "status": "graded",
+   "fight_id": "ufc:ufc-334:11",
+   "winner_id": "b30dead6-00c2-46f2-801e-1eb770599133",
+   "method": "Decision - Unanimous",
+   "round": 3,
+   "time": "5:00",
+   "correct": false,
+   "log_loss": 0.93905,
+   "brier": 0.37088,
+   "upset": true,
+   "market": {
+    "correct": true,
+    "log_loss": 0.54146,
+    "brier": 0.17481
+   }
+  },
+  {
+   "order": 3,
+   "fighters": [
+    "5bf1b426-aba4-4923-92f9-f94f6b2a0e6f",
+    "8337f913-628e-4038-b853-4c8cbfaf2e1b"
+   ],
+   "status": "void",
+   "outcome": "draw",
+   "fight_id": "ufc:ufc-334:10"
+  },
+  {
+   "order": 4,
+   "fighters": [
+    "b032af17-aa8a-43a8-8217-d9476037474e",
+    "805d2cd2-8e05-411a-967f-64f46c486dc1"
+   ],
+   "status": "graded",
+   "fight_id": "ufc:ufc-334:9",
+   "winner_id": "805d2cd2-8e05-411a-967f-64f46c486dc1",
+   "method": "Decision - Split",
+   "round": 3,
+   "time": "5:00",
+   "correct": false,
+   "log_loss": 1.39392,
+   "brier": 0.56535,
+   "upset": true,
+   "market": {
+    "correct": false,
+    "log_loss": 2.03332,
+    "brier": 0.75533
+   }
+  },
+  {
+   "order": 5,
+   "fighters": [
+    "0815a560-a417-4d83-b4f4-6dc20927bbbf",
+    "c4241e92-47de-4c99-af15-7b860426e389"
+   ],
+   "status": "graded",
+   "fight_id": "ufc:ufc-334:8",
+   "winner_id": "0815a560-a417-4d83-b4f4-6dc20927bbbf",
+   "method": "KO/TKO",
+   "round": 3,
+   "time": "2:54",
+   "correct": false,
+   "log_loss": 1.36453,
+   "brier": 0.55428,
+   "upset": true
+  },
+  {
+   "order": 6,
+   "fighters": [
+    "7923c85f-e155-4a75-8252-a17ba7478a10",
+    "9dc383ea-3472-49d0-ae18-c8bca9458b69"
+   ],
+   "status": "graded",
+   "fight_id": "ufc:ufc-334:7",
+   "winner_id": "9dc383ea-3472-49d0-ae18-c8bca9458b69",
+   "method": "Decision - Unanimous",
+   "round": 3,
+   "time": "5:00",
+   "correct": true,
+   "log_loss": 0.40527,
+   "brier": 0.11102,
+   "upset": false,
+   "market": {
+    "correct": true,
+    "log_loss": 0.53188,
+    "brier": 0.17016
+   }
+  },
+  {
+   "order": 7,
+   "fighters": [
+    "00187e84-5d92-4463-b6dd-3f547b931666",
+    "d4f18bcd-d1e3-4b53-8627-856a53ecc75e"
+   ],
+   "status": "graded",
+   "fight_id": "ufc:ufc-334:6",
+   "winner_id": "d4f18bcd-d1e3-4b53-8627-856a53ecc75e",
+   "method": "KO/TKO",
+   "round": 1,
+   "time": "1:53",
+   "correct": true,
+   "log_loss": 0.21468,
+   "brier": 0.03733,
+   "upset": false,
+   "market": {
+    "correct": true,
+    "log_loss": 0.46378,
+    "brier": 0.13772
+   }
+  },
+  {
+   "order": 8,
+   "fighters": [
+    "685159b0-cc61-41cd-a3e8-81de00dad787",
+    "f6417eab-58e9-4fe0-ad1e-7749c683f8ef"
+   ],
+   "status": "graded",
+   "fight_id": "ufc:ufc-334:5",
+   "winner_id": "f6417eab-58e9-4fe0-ad1e-7749c683f8ef",
+   "method": "KO/TKO",
+   "round": 1,
+   "time": "3:20",
+   "correct": false,
+   "log_loss": 1.63066,
+   "brier": 0.64674,
+   "upset": true,
+   "market": {
+    "correct": false,
+    "log_loss": 0.92005,
+    "brier": 0.3618
+   }
+  },
+  {
+   "order": 9,
+   "fighters": [
+    "c3e2e8f2-7a6b-4034-9579-e8fc2234bed9",
+    "61293cb0-f6d5-423d-ae10-68f135cf6e26"
+   ],
+   "status": "graded",
+   "fight_id": "ufc:ufc-334:4",
+   "winner_id": "61293cb0-f6d5-423d-ae10-68f135cf6e26",
+   "method": "Decision - Unanimous",
+   "round": 3,
+   "time": "5:00",
+   "correct": true,
+   "log_loss": 0.3604,
+   "brier": 0.09157,
+   "upset": false,
+   "market": {
+    "correct": true,
+    "log_loss": 0.28316,
+    "brier": 0.06081
+   }
+  },
+  {
+   "order": 10,
+   "fighters": [
+    "3564b7bc-68ef-409f-9d40-a9a9250f3212",
+    "f37d6b2f-aa3c-4a40-b143-1d92d4d03db3"
+   ],
+   "status": "graded",
+   "fight_id": "ufc:ufc-334:3",
+   "winner_id": "f37d6b2f-aa3c-4a40-b143-1d92d4d03db3",
+   "method": "Submission",
+   "round": 1,
+   "time": "3:23",
+   "correct": true,
+   "log_loss": 0.38331,
+   "brier": 0.10138,
+   "upset": false
+  },
+  {
+   "order": 11,
+   "fighters": [
+    "4374d864-e9a3-4c19-a6d2-c066c98d57ca",
+    "906aa9b8-e132-494b-a6b6-6cdd7966dc80"
+   ],
+   "status": "graded",
+   "fight_id": "ufc:ufc-334:2",
+   "winner_id": "906aa9b8-e132-494b-a6b6-6cdd7966dc80",
+   "method": "Decision - Unanimous",
+   "round": 3,
+   "time": "5:00",
+   "correct": true,
+   "log_loss": 0.35169,
+   "brier": 0.08791,
+   "upset": false,
+   "market": {
+    "correct": true,
+    "log_loss": 0.32601,
+    "brier": 0.0774
+   }
+  }
+ ],
+ "summary": {
+  "picks": 12,
+  "graded": 11,
+  "pending": 0,
+  "void": 1,
+  "correct": 5,
+  "log_loss": 0.7814,
+  "market_bouts": 9,
+  "upset_correct_on_market_bouts": 4,
+  "market_correct": 7,
+  "upset_log_loss_on_market_bouts": 0.7609,
+  "market_log_loss": 0.6688
+ },
+ "official_results": {
+  "folder": "official_results_2026_11_16_v1",
+  "results_sha256": "d206003317640d8a58d8ec9bba159e45673df352fbda041170f4ef63a02363eb"
+ }
+}

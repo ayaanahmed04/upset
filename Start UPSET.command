@@ -93,6 +93,23 @@ for task_file in "$task_rating/manifest.json" "$task_striking/manifest.json" "$t
     exit 1
   fi
 done
+# Update UPSET.command records the newest official-results folder and odds archive here.
+if [[ "$task_release" == "nov10-coverage" && -f data/published/current.json ]]; then
+  task_current_results="$(.venv/bin/python -c 'import json;print(json.load(open("data/published/current.json")).get("historical_results",""))')"
+  task_current_odds="$(.venv/bin/python -c 'import json;print(json.load(open("data/published/current.json")).get("market_archive",""))')"
+  [[ -n "$task_current_results" && -d "$task_current_results" ]] && task_historical=(--historical-results "$task_current_results")
+  if [[ -n "$task_current_odds" && -f "$task_current_odds" ]]; then
+    task_swapped=()
+    for task_arg in "${task_event_names[@]}"; do
+      if [[ "$task_arg" == "data/raw/ufc_market_odds_2026_11_10_v1/kaggle-odds.zip" ]]; then
+        task_swapped+=("$task_current_odds")
+      else
+        task_swapped+=("$task_arg")
+      fi
+    done
+    task_event_names=("${task_swapped[@]}")
+  fi
+fi
 task_forecast=()
 if [[ "$task_release" == "nov10-coverage" && "$task_rating_version" == "v5" ]]; then
   task_forecast=(--forecast-adjustment "data/processed/forecast_adjustment_2026_11_12_v1")

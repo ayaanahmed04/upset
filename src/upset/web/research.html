@@ -689,7 +689,7 @@ function proRecordSource(record,label){
     title:'Reviewed '+niceDate(record.as_of)+' · open source',text:label});
 }
 function streakText(st){if(!st.outcome||!st.count)return'—';return resultChip(st)+(st.outcome==='other'?' ':'')+st.count;}
-function reviewedHistory(r){return [...r.history,...(r.results_only_history||[])];}
+function reviewedHistory(r){return [...r.history,...(r.results_only_history||[])].sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0);}
 function formStrip(history,n){
   const items=history.slice(0,n).reverse();
   return h('div',{class:'form','aria-label':'Recent results, oldest to newest'},items.map(r=>h('span',{class:'chip '+r.outcome,title:niceDate(r.date)+' · '+r.opponent+' · '+displayMethod(r),text:resultChip(r)})));

@@ -248,7 +248,9 @@ def score(p_winner):
     return -math.log(p), (1 - p) ** 2
 
 
-def grade(folder, database, now=None, regrade=False):
+def grade(folder, database, now=None, regrade=False, results=None):
+    """Grade against the database, or against reviewed official results (a results-only folder built by
+    upset.data.historical_results) when the card's statistics have not been imported yet."""
     from upset.data.viewer_events import reviewed_bout
 
     folder = Path(folder)
@@ -259,13 +261,25 @@ def grade(folder, database, now=None, regrade=False):
             raise SystemExit(f"{target} exists. Pass --regrade to grade again; the old file is kept.")
         target.rename(folder / ("graded-" + utc_now().strftime("%Y%m%dT%H%M%SZ") + ".json"))
     card = date.fromisoformat(picks["event"]["date"])
-    with closing(sqlite3.connect(database)) as db:
-        db.row_factory = sqlite3.Row
-        rows = db.execute("SELECT id,payload FROM fights WHERE event_date BETWEEN ? AND ?",
-                          ((card - timedelta(days=1)).isoformat(), (card + timedelta(days=1)).isoformat())).fetchall()
-    bouts = [reviewed_bout(json.loads(row["payload"]), row["id"]) for row in rows]
+    if results is not None:
+        official = json.loads((Path(results) / "results.json").read_text())
+        manifest_r = json.loads((Path(results) / "manifest.json").read_text())
+        if manifest_r["results_sha256"] != digest((Path(results) / "results.json").read_bytes()):
+            raise ValueError(f"{results}/results.json does not match its manifest.")
+        event = next((e for e in official["events"] if e["slug"] == picks["event"]["slug"]), None)
+        if event is None:
+            raise SystemExit(f"{results} has no official results for {picks['event']['slug']}.")
+        bouts = [{"id": b["id"], "fighters": b["fighters"], "winner_id": b["winner_id"], "method": b["method"],
+                  "round": b["round"], "time": b["time"],
+                  "outcome": "draw" if b.get("result") == "draw" else "decisive"} for b in event["bouts"]]
+    else:
+        with closing(sqlite3.connect(database)) as db:
+            db.row_factory = sqlite3.Row
+            rows = db.execute("SELECT id,payload FROM fights WHERE event_date BETWEEN ? AND ?",
+                              ((card - timedelta(days=1)).isoformat(), (card + timedelta(days=1)).isoformat())).fetchall()
+        bouts = [reviewed_bout(json.loads(row["payload"]), row["id"]) for row in rows]
     by_pair = {frozenset(f["id"] for f in bout["fighters"]): bout for bout in bouts}
-    results = []
+    graded_rows = []
     for pick in picks["picks"]:
         ids = [f["id"] for f in pick["fighters"]]
         bout = by_pair.get(frozenset(ids))
@@ -285,11 +299,13 @@ def grade(folder, database, now=None, regrade=False):
                 m_loss, m_brier = score(pick["market"]["probabilities"][won])
                 row["market"] = {"correct": pick["market"]["probabilities"][won] > .5,
                                  "log_loss": round(m_loss, 5), "brier": round(m_brier, 5)}
-        results.append(row)
+        graded_rows.append(row)
     payload = {"version": GRADE_VERSION, "slug": picks["event"]["slug"], "picks_sha256": manifest["picks_sha256"],
                "graded_at": iso(now or utc_now()), "database": Path(database).parent.name,
-               "database_sha256": digest(Path(database).read_bytes()), "results": results,
-               "summary": summarize([(p, r) for p, r in zip(picks["picks"], results)])}
+               "database_sha256": digest(Path(database).read_bytes()), "results": graded_rows,
+               "summary": summarize([(p, r) for p, r in zip(picks["picks"], graded_rows)])}
+    if results is not None:
+        payload["official_results"] = {"folder": Path(results).name, "results_sha256": manifest_r["results_sha256"]}
     target.write_bytes(dump(payload))
     return payload
 
@@ -380,6 +396,7 @@ def main():
     g.add_argument("--root", type=Path, default=DEFAULT_ROOT)
     g.add_argument("--database", type=Path, required=True)
     g.add_argument("--regrade", action="store_true")
+    g.add_argument("--results", type=Path, help="Reviewed official results folder, for a card whose stats are not imported yet.")
     args = parser.parse_args()
     if args.command == "freeze":
         folder, payload, manifest = freeze(args.api, args.slug, args.root, args.market, args.rating_snapshot,
@@ -394,7 +411,7 @@ def main():
             print(f"  {names:<40} pick {pick['pick_name']:<22} {pick['probabilities'][side]:.0%}"
                   + (f"   market {m['probabilities'][side]:.0%} ({m['book']}, {m['observed_at'][:16]})" if m else "   no market match"))
     else:
-        payload = grade(args.root / args.slug, args.database, regrade=args.regrade)
+        payload = grade(args.root / args.slug, args.database, regrade=args.regrade, results=args.results)
         print(json.dumps(payload["summary"], indent=1))
 
 

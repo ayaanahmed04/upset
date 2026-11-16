@@ -23,7 +23,7 @@ from upset.data.viewer_coverage import load_coverage, pending_search
 from upset.data.viewer_events import SCHEDULE, draw_time_machine_fight, event_detail, events_index, fight_detail, load_event_archive
 from upset.data.viewer_upsets import build_upset_index
 from upset.data.viewer_upsets_v5 import build_upset_index_v5
-from upset.data.viewer_upsets_market import add_market_upsets
+from upset.data.viewer_upsets_market import add_market_upsets, results_only_entries
 from upset.data.upcoming_market import attach, disagreement_record, scheduled_market
 from upset.predictions.published_picks import load_record, picks_file
 from upset.ratings.forecast_adjust import ForecastAdjustment, weight_class_check
@@ -255,7 +255,8 @@ def fighter_report(db, uid, before, window):
         "losses": stats["losses"],
     }
     results_only = historical_history(uid, before)
-    results = history + results_only
+    # Newest first: recent cards known only from official results come before older paired-stats fights.
+    results = sorted(history + results_only, key=lambda r: r["date"], reverse=True)
     streak_kind, streak = (results[0]["outcome"], 0) if results else (None, 0)
     streak_detail = results[0]["result_type"] if results else None
     for r in results:
@@ -1057,7 +1058,11 @@ def main():
                                                           {"id": uid, "before": before, "window": 0})
                         UPSET_INDEX = build_upset_index_v5(db, args.database, RATING_SNAPSHOT, upcoming, estimate)
                         if MARKET_ODDS:
-                            add_market_upsets(UPSET_INDEX, db, RATING_SNAPSHOT, MARKET_ODDS, estimate)
+                            try:
+                                extra = results_only_entries(HISTORICAL_RESULTS, load_record(PUBLISHED_PICKS))
+                            except (OSError, ValueError):
+                                extra = []
+                            add_market_upsets(UPSET_INDEX, db, RATING_SNAPSHOT, MARKET_ODDS, estimate, extra)
                     else:
                         UPSET_INDEX = build_upset_index(db, args.database, RATING_SNAPSHOT, upcoming)
         if args.market_archive is not None and MARKET_ODDS and getattr(RATING_SNAPSHOT, "forecast_adjustment", None):

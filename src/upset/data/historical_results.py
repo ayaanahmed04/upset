@@ -21,16 +21,20 @@ CLOCK = re.compile(r"\d{1,2}:[0-5][0-9]")
 def official_indexes(db, source):
     if source["schema_version"] != 1:
         raise ValueError("Unsupported historical-results format.")
-    earliest = db.execute("SELECT MIN(event_date) FROM fights").fetchone()[0]
+    earliest, latest = db.execute("SELECT MIN(event_date), MAX(event_date) FROM fights").fetchone()
     names = {uid: (name, json.loads(profile)["source_fighter_id"])
              for uid, name, profile in db.execute("SELECT id,name,profile FROM fighters")}
     events, bouts, by_fighter = {}, {}, defaultdict(list)
     for original in source["events"]:
         slug, day = original["slug"], original["date"]
         url = EVENT.fullmatch(original["source_url"])
+        # Two kinds: historical cards from before the paired statistics archive, and recent cards whose
+        # official results are in but whose statistics have not been imported yet ("kind": "recent").
+        recent = original.get("kind") == "recent"
         if (slug in events or url is None or url[1] != slug or date.fromisoformat(day).isoformat() != day
-                or earliest is None or day >= earliest):
-            raise ValueError("A historical card must predate the paired statistics archive and match its source.")
+                or earliest is None or (day <= latest if recent else day >= earliest)):
+            raise ValueError("A results-only card must predate the statistics archive, or follow it when marked recent, "
+                             "and match its source.")
         rows = []
         for order, item in enumerate(original["bouts"], 1):
             key = item["id"]
@@ -39,8 +43,9 @@ def official_indexes(db, source):
                 raise ValueError("Invalid historical bout key, clock or tournament order.")
             fighters = item["fighters"]
             ids = {side["id"] for side in fighters}
-            if len(fighters) != 2 or len(ids) != 2 or item["winner_id"] not in ids:
-                raise ValueError("Official results require two fighters and a recorded winner.")
+            draw = recent and item.get("result") == "draw" and item["winner_id"] is None
+            if len(fighters) != 2 or len(ids) != 2 or (item["winner_id"] not in ids and not draw):
+                raise ValueError("Official results require two fighters and a recorded winner (or a draw on a recent card).")
             for side in fighters:
                 uid = side["id"]
                 validate_upset_fighter_id(uid)
@@ -48,11 +53,11 @@ def official_indexes(db, source):
                         _name(names[uid][0]), names[uid][1]):
                     raise ValueError("Official result participant differs from the serving registry.")
             row = {**item, "fighters": [{"name": side["name"], "id": side["id"]} for side in fighters],
-                   "date": day, "status": "results_only", "outcome": "decisive",
+                   "date": day, "status": "results_only", "outcome": "draw" if draw else "decisive",
                    "source_url": original["source_url"], "totals": None, "rounds": [],
                    "event": {field: original[field] for field in ("slug", "name", "headline")}}
             for side, other in (fighters, fighters[::-1]):
-                outcome = "win" if side["id"] == item["winner_id"] else "loss"
+                outcome = "draw" if draw else "win" if side["id"] == item["winner_id"] else "loss"
                 by_fighter[side["id"]].append({"fight_id": key, "date": day, "order": order,
                     "opponent_id": other["id"], "opponent": other["name"], "outcome": outcome,
                     "result_type": outcome, "method": item["method"], "result_round": item["round"],
@@ -75,13 +80,21 @@ def load_historical_results(db, folder, database_hash):
 
 
 def build(source, database, output):
+    """`source` is one results file or a list of them; their events are combined."""
+    sources = source if isinstance(source, (list, tuple)) else [source]
     if output.exists() or output.resolve().is_relative_to(database.parent.resolve()):
         raise ValueError("Use a fresh output outside the serving database folder.")
-    hashes = {str(path.resolve()): digest(path) for path in (source, database, Path(__file__))}
+    hashes = {str(path.resolve()): digest(path) for path in (*sources, database, Path(__file__))}
     database_hash = hashes[str(database.resolve())]
     if json.loads((database.parent / "manifest.json").read_text())["database_sha256"] != database_hash:
         raise ValueError("Historical results require a verified serving database.")
-    body = encoded(json.loads(source.read_text()))
+    combined = {"schema_version": 1, "events": []}
+    for path in sources:
+        loaded = json.loads(path.read_text())
+        if loaded["schema_version"] != 1:
+            raise ValueError("Unsupported historical-results format.")
+        combined["events"].extend(loaded["events"])
+    body = encoded(combined if len(sources) > 1 else json.loads(sources[0].read_text()))
     with closing(sqlite3.connect(database.resolve().as_uri() + "?mode=ro", uri=True)) as db:
         checked = official_indexes(db, json.loads(body))
     verify_hashes(hashes)
@@ -94,7 +107,8 @@ def build(source, database, output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("source", "database", "output"):
+    parser.add_argument("--source", type=Path, required=True, nargs="+", help="One or more reviewed results files.")
+    for name in ("database", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
     args = parser.parse_args()
     build(args.source, args.database, args.output)

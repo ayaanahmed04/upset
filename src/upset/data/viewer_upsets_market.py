@@ -22,9 +22,52 @@ def side(estimate, fighter, day):
             "prior_bouts": grade.get("bouts", 0) if available else 0}
 
 
-def add_market_upsets(index, db, snapshot, market, estimate):
-    """Adds index["market"]: lists and counts for the market-based tracker."""
+def american(decimal):
+    if decimal >= 2:
+        return "+" + str(round((decimal - 1) * 100))
+    return "-" + str(round(100 / (decimal - 1)))
+
+
+def results_only_entries(historical, record):
+    """Recent cards known only from official results (statistics not imported yet), priced from the line
+    frozen with UPSET's locked picks. The locked pick is also what UPSET said before the fight."""
+    locked = {}
+    for event in (record or {}).get("events", []):
+        for pick in event.get("picks", []):
+            locked[frozenset(f["id"] for f in pick["fighters"])] = (pick, event)
+    out = []
+    for key, bout in (historical or {}).get("bouts", {}).items():
+        found = locked.get(frozenset(f["id"] for f in bout["fighters"]))
+        if found is None or not found[0].get("market") or found[1]["event"]["slug"] != bout["event"]["slug"]:
+            continue
+        pick, event = found
+        order = [f["id"] for f in pick["fighters"]]
+        ids = [f["id"] for f in bout["fighters"]]
+        flip = order != ids
+        m = pick["market"]
+        probs = m["probabilities"][::-1] if flip else m["probabilities"]
+        odds = m["decimal_odds"][::-1] if flip else m["decimal_odds"]
+        forecast = pick["probabilities"][::-1] if flip else pick["probabilities"]
+        title = bool(pick.get("title"))
+        out.append({"id": key, "bout": {"id": key, "date": bout["date"], "fighters": bout["fighters"], "winner_id": bout["winner_id"],
+                                        "outcome": bout["outcome"], "method": bout["method"], "title": title},
+                    "market": {"fighter_ids": ids, "probability_a": probs[0], "american": [american(o) for o in odds],
+                               "decimal_odds": odds, "basis": m["book"] + " line frozen " + m["observed_at"][:10] + " with the locked picks",
+                               "books": 1, "date": bout["date"]},
+                    "forecast_a": forecast[0]})
+    return out
+
+
+def add_market_upsets(index, db, snapshot, market, estimate, extra=()):
+    """Adds index["market"]: lists and counts for the market-based tracker. `extra` adds results-only bouts
+    (see results_only_entries)."""
     decided, upsets = 0, []
+    market = dict(market)
+    extra_bouts, extra_forecast = {}, {}
+    for item in extra:
+        market[item["id"]] = item["market"]
+        extra_bouts[item["id"]] = item["bout"]
+        extra_forecast[item["id"]] = item["forecast_a"]
     ids = list(market)
     payloads = {}
     for start in range(0, len(ids), 500):
@@ -32,9 +75,12 @@ def add_market_upsets(index, db, snapshot, market, estimate):
         rows = db.execute("SELECT id,payload FROM fights WHERE id IN (%s)" % ",".join("?" * len(chunk)), chunk)
         payloads.update({row["id"]: json.loads(row["payload"]) for row in rows})
     for fid, entry in market.items():
-        if fid not in payloads:
+        if fid in extra_bouts:
+            bout = extra_bouts[fid]
+        elif fid not in payloads:
             continue
-        bout = reviewed_bout(payloads[fid], fid)
+        else:
+            bout = reviewed_bout(payloads[fid], fid)
         if bout["outcome"] != "decisive" or bout["winner_id"] is None:
             continue
         decided += 1
@@ -47,7 +93,9 @@ def add_market_upsets(index, db, snapshot, market, estimate):
             continue
         forecast = snapshot.forecasts.get(fid)
         upset_chance = None
-        if forecast is not None and bout["winner_id"] in forecast["fighter_ids"] and min(forecast["prior_decisive_bouts"]) >= 1:
+        if fid in extra_forecast:
+            upset_chance = extra_forecast[fid] if won == 0 else 1 - extra_forecast[fid]
+        elif forecast is not None and bout["winner_id"] in forecast["fighter_ids"] and min(forecast["prior_decisive_bouts"]) >= 1:
             p = forecast["forecast"]
             upset_chance = p if forecast["fighter_ids"][0] == bout["winner_id"] else 1 - p
         day = bout["date"]
