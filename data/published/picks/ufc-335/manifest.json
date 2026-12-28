@@ -1,0 +1,9 @@
+{
+ "version": "upset_published_picks_v1",
+ "slug": "ufc-335",
+ "event_slug": "ufc-335",
+ "frozen_at": "2026-12-09T00:44:50Z",
+ "picks_sha256": "d72db763d4cddeec2db9c43ed1470b51acdea48d7618e51bc37a3b504802eb81",
+ "picks_bytes": 7660,
+ "tool": "src/upset/predictions/published_picks.py"
+}

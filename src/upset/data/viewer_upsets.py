@@ -40,7 +40,14 @@ def close_matchups(snapshot, database, scheduled, latest):
             "before": cutoff, "bouts": matches}
 
 
-def build_upset_index(db, database, snapshot, scheduled):
+def tracker_bouts(db, first, latest, recent=()):
+    rows = db.execute("SELECT id,payload FROM fights WHERE event_date BETWEEN ? AND ?", (first, latest))
+    bouts = [reviewed_bout(json.loads(row["payload"]), row["id"]) for row in rows]
+    bouts.extend({**b, "title": bool(b.get("title"))} for b in recent if first <= b["date"] <= latest)
+    return sorted(bouts, key=lambda b: (b["date"], b["id"]), reverse=True)
+
+
+def build_upset_index(db, database, snapshot, scheduled, recent=()):
     first = snapshot.metadata["display_curve"]["reference_before"]
     latest = snapshot.metadata["latest_event"]
     recent_since = (date.fromisoformat(latest) - timedelta(days=364)).isoformat()
@@ -49,10 +56,7 @@ def build_upset_index(db, database, snapshot, scheduled):
     upsets = []
     eligible_bouts = 0
 
-    rows = db.execute("SELECT id,payload FROM fights WHERE event_date BETWEEN ? AND ? "
-                      "ORDER BY event_date DESC,id", (first, latest))
-    for row in rows:
-        bout = reviewed_bout(json.loads(row["payload"]), row["id"])
+    for bout in tracker_bouts(db, first, latest, recent):
         if bout["outcome"] != "decisive":
             continue
         day = bout["date"]

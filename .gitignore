@@ -45,3 +45,9 @@ data/processed/*
 # Keep the empty data directory structure in Git
 !data/raw/.gitkeep
 !data/processed/.gitkeep
+
+# Large local files: portraits (about 1 GB) and safety copies stay on the Mac
+data/roster/media/
+data/roster/portrait-import-backups/
+backups/
+_to_delete/

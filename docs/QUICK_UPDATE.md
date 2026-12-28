@@ -14,12 +14,15 @@ What it does not do: fight statistics, round data, ratings and forecasts still c
 refresh (`scripts/run_cito_current_refresh.sh`), because new fighters need an identity check first. Run that
 every few cards; until then new cards show official results without stats.
 
-Lock picks before the first fight of the next card (with UPSET running):
+It also rebuilds forecast 6.0 on the new results and odds (`upset.ratings.build_forecast_v6`, about 20 seconds). If that
+step fails the site falls back to 5.3 and the report says so. Don't lock picks until it is fixed.
+
+Lock picks before the first fight. Restart UPSET with the normal launcher, confirm the comparison panel shows
+UPSET FORECAST 6.0, then:
 
 ```
-.venv/bin/python -m upset.predictions.published_picks freeze --api http://127.0.0.1:8768 \
-  --slug <card slug> --market <odds zip> \
-  --rating-snapshot data/processed/overall_rating_v5_1_2026_11_10_reviewed_v3 \
-  --forecast-adjustment data/processed/forecast_adjustment_2026_11_12_v1
-git add data/published/picks && git commit -m "Lock picks for <card>" && git push
+.venv/bin/python -m upset.predictions.published_picks freeze --slug <card slug>
+git add data/published && git commit -m "Lock picks for <card>" && git push
 ```
+
+After the card, add `--closing-market <newest odds zip>` when grading by hand to record which way each line moved.

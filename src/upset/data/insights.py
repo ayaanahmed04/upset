@@ -147,6 +147,12 @@ def judges_corner(database, bridge, current, archive, scoring, names, fights, ev
                               "loser": {"id": bout["fighters"][1 - w]["id"], "name": bout["fighters"][1 - w]["name"]},
                               "method": bout["method"].replace("Decision - ", ""), "cards": cards_, "rounds": None,
                               "expected_rounds": None, "robbery": None, "stats_pending": True})
+                if bout.get("scoring_estimate"):
+                    chances = bout["scoring_estimate"]["probabilities"]
+                    more, tie = majority(chances)
+                    items[-1].update(rounds=[round(100 * p) for p in chances],
+                                     expected_rounds=round(sum(chances), 1),
+                                     robbery=round(100 * max(0, 1 - more - tie)), stats_pending=False)
     metered = [i for i in items if i["robbery"] is not None]
     since = [i for i in metered if i["date"] >= "2015-01-01"]
     split = [i for i in metered if i["method"] == "Split"]
@@ -167,7 +173,7 @@ def official_history(official_files):
             for bout in event["bouts"]:
                 for f in bout["fighters"]:
                     other = next(x for x in bout["fighters"] if x["id"] != f["id"])
-                    outcome = "draw" if bout.get("winner_id") is None else "win" if bout["winner_id"] == f["id"] else "loss"
+                    outcome = bout.get("result", "draw") if bout.get("winner_id") is None else "win" if bout["winner_id"] == f["id"] else "loss"
                     out[f["id"]].append((event["date"], outcome, other["id"]))
     return out
 
@@ -279,12 +285,22 @@ def main():
             ratings[r["fighter_id"]] = r
     event_names = json.loads((args.event_names / "event_names.json").read_text())
     schedule = json.loads(args.events_file.read_text())["scheduled"]
+    age_fights = list(fights)
+    for path in official_files:
+        for event in json.loads(Path(path).read_text())["events"]:
+            if event.get("kind") != "recent":
+                continue
+            for bout in event["bouts"]:
+                ids = [side["id"] for side in bout["fighters"]]
+                if bout.get("winner_id") in ids:
+                    age_fights.append({"day": event["date"], "ids": ids,
+                                       "winner": ids.index(bout["winner_id"]), "weight_class": bout.get("division")})
     data = {"version": VERSION, "built": args.today,
             "judges": judges_corner(args.database, args.bridge, args.current, args.archive, args.scoring, names, fights,
                                     event_names, official_files),
             "prospects": prospects(names, births, fights, ratings, official, schedule, args.today,
                                    history_stats(args.database, args.rating_snapshot, args.forecast_adjustment, args.market_odds)),
-            "ages": age_curves(births, fights)}
+            "ages": age_curves(births, age_fights)}
     args.output.mkdir(parents=True)
     body = json.dumps(data, separators=(",", ":"), ensure_ascii=False) + "\n"
     (args.output / "insights.json").write_text(body)

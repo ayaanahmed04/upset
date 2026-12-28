@@ -59,6 +59,19 @@ def test_freeze_refuses_started_or_finished_cards(tmp_path, monkeypatch):
         P.freeze("http://x", "ufc-998", tmp_path, now=NOW)
 
 
+def test_record_flags_a_saved_file_published_after_start(tmp_path, monkeypatch):
+    monkeypatch.setattr(P, "fetch_json", fake_api(card()))
+    folder, payload, _ = P.freeze("http://x", "ufc-999", tmp_path, now=NOW)
+    assert not P.load_record(tmp_path)["events"][0]["published_after_start"]
+    # Legacy files must remain readable and disclose their timing without changing their bytes.
+    payload["frozen_at"] = payload["event"]["starts_at"]
+    body = P.dump(payload)
+    (folder / "picks.json").write_bytes(body)
+    (folder / "manifest.json").write_bytes(P.dump({"version": P.VERSION, "picks_sha256": P.digest(body)}))
+    assert P.load_record(tmp_path)["events"][0]["published_after_start"]
+    assert (folder / "picks.json").read_bytes() == body
+
+
 def test_tampered_picks_fail_the_fingerprint(tmp_path, monkeypatch):
     monkeypatch.setattr(P, "fetch_json", fake_api(card()))
     folder, _, _ = P.freeze("http://x", "ufc-999", tmp_path, now=NOW)

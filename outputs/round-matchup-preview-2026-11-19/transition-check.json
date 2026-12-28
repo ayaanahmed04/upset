@@ -1,0 +1,34 @@
+{
+  "3_rounds_range": {
+    "bouts": 641,
+    "brier_league": 0.22848615258702162,
+    "brier_model": 0.22647994333664118,
+    "league": 0.2658131026316644,
+    "observed": 0.3369734789391576,
+    "predicted": 0.27365634409335843
+  },
+  "3_rounds_repeat": {
+    "bouts": 641,
+    "brier_league": 0.24696789902147048,
+    "brier_model": 0.2466364997152976,
+    "league": 0.5892852052119985,
+    "observed": 0.5616224648985959,
+    "predicted": 0.5819564334407407
+  },
+  "5_rounds_range": {
+    "bouts": 86,
+    "brier_league": 0.2223015362657251,
+    "brier_model": 0.2223712209774654,
+    "league": 0.41761890888906394,
+    "observed": 0.29069767441860467,
+    "predicted": 0.409683426578449
+  },
+  "5_rounds_repeat": {
+    "bouts": 86,
+    "brier_league": 0.24797238082753015,
+    "brier_model": 0.24449157678310787,
+    "league": 0.5081882416716513,
+    "observed": 0.627906976744186,
+    "predicted": 0.519191961549833
+  }
+}

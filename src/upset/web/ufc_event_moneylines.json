@@ -1,0 +1,140 @@
+{
+  "ufc-335": {
+    "date": "2026-12-12",
+    "published_at": "2026-12-12T18:00:00+00:00",
+    "book": "DraftKings",
+    "source_url": "https://dknetwork.draftkings.com/2026/12/12/ufc-335-oliveira-vs-lopes-fight-card-odds-betting-splits/",
+    "bouts": [
+      {
+        "fighters": [
+          "Charles Oliveira",
+          "Diego Lopes"
+        ],
+        "american": [
+          -162,
+          136
+        ]
+      },
+      {
+        "fighters": [
+          "Alex Pereira",
+          "Sergei Pavlovich"
+        ],
+        "american": [
+          150,
+          -180
+        ]
+      },
+      {
+        "fighters": [
+          "Brandon Moreno",
+          "Charles Johnson"
+        ],
+        "american": [
+          -245,
+          200
+        ]
+      },
+      {
+        "fighters": [
+          "King Green",
+          "Jared Gordon"
+        ],
+        "american": [
+          -225,
+          185
+        ]
+      },
+      {
+        "fighters": [
+          "Damian Pinas",
+          "Chris Ewert"
+        ],
+        "american": [
+          -1000,
+          650
+        ]
+      },
+      {
+        "fighters": [
+          "Kyler Phillips",
+          "Ethyn Ewing"
+        ],
+        "american": [
+          225,
+          -278
+        ]
+      },
+      {
+        "fighters": [
+          "Chase Hooper",
+          "Chris Padilla"
+        ],
+        "american": [
+          145,
+          -175
+        ]
+      },
+      {
+        "fighters": [
+          "Chris Gutierrez",
+          "Cody Haddon"
+        ],
+        "american": [
+          310,
+          -395
+        ]
+      },
+      {
+        "fighters": [
+          "Quentin Pasley",
+          "Junior Tafa"
+        ],
+        "american": [
+          -360,
+          285
+        ]
+      },
+      {
+        "fighters": [
+          "Jacqueline Cavalcanti",
+          "Michelle Montague"
+        ],
+        "american": [
+          136,
+          -162
+        ]
+      },
+      {
+        "fighters": [
+          "Malcolm Wellmaker",
+          "John Yannis"
+        ],
+        "american": [
+          -162,
+          136
+        ]
+      },
+      {
+        "fighters": [
+          "Angela Hill",
+          "Shanelle Dyer"
+        ],
+        "american": [
+          240,
+          -298
+        ]
+      },
+      {
+        "fighters": [
+          "Roque Conceicao",
+          "Nilson Rojas"
+        ],
+        "american": [
+          -225,
+          185
+        ]
+      }
+    ]
+  }
+}

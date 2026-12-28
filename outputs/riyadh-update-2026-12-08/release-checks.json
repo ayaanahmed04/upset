@@ -1,0 +1,18 @@
+{
+  "live_port": 8768,
+  "tests_passed": 30,
+  "browser_checked": true,
+  "checks": [
+    "Events and home pages",
+    "14 displayed results",
+    "12 paired fight pages and both fighter histories per linked bout",
+    "official judges\u2019 totals",
+    "dated historical and later compare",
+    "fighter search and portrait",
+    "UFC 335 card and pick lock"
+  ],
+  "results": "ufc-fight-night-december-05-2026",
+  "next_card": "ufc-335",
+  "lock_sha256": "d72db763d4cddeec2db9c43ed1470b51acdea48d7618e51bc37a3b504802eb81",
+  "rollback": "backups/riyadh-results-2026-12-08-v1/manifest.json"
+}

@@ -101,13 +101,32 @@ def percentile(values, value):
     return round(100 * (below + equal / 2) / len(values))
 
 
-def build(database, bridge, current, scoring=None):
+def build(database, bridge, current, scoring=None, official=None):
     fights, stats = RR.load_fights(database)
     rounds, dropped, conflicts = RR.load_rounds(bridge, current, fights)
     good, audit = RR.audit(rounds, stats, fights, conflicts)
     lines = {fid: RR.round_lines(fights[fid], by) for fid, by in good.items() if fights[fid]["day"] >= RR.ROUND_RULES_FROM}
     lines = {fid: v for fid, v in lines.items() if v}
     results, names = load_results(database)
+    if official:
+        from upset.data.historical_results import official_indexes
+        source = json.loads(official.read_text())
+        with closing(sqlite3.connect(database)) as db:
+            official_indexes(db, source)
+        for event in source["events"]:
+            for bout in event["bouts"]:
+                raw = (bout.get("stat_lines") or {}).get("round_rows", [])
+                if not raw or any("distance_attempted" not in row for row in raw):
+                    continue
+                ids = [f["id"] for f in bout["fighters"]]
+                fid = bout["id"]
+                if fid in fights:
+                    raise ValueError("Duplicate round profile fight")
+                fight = {"day": event["date"], "ids": ids, "round": bout["round"], "time": bout["time"]}
+                by = {uid: {r["round_number"]: r for r in raw if r["source_fighter_id"] == uid} for uid in ids}
+                fights[fid] = fight
+                lines[fid] = RR.round_lines(fight, by)
+                results[fid] = {"method": bout["method"], "winner": ids.index(bout["winner_id"]) if bout["winner_id"] else None}
     league = RR.league([ln for fid, v in lines.items() if RR.TRAIN[0] <= fights[fid]["day"] <= RR.TRAIN[1] for ln in v])
     winners = {fid: r["winner"] for fid, r in results.items()
                if r["winner"] is not None and r["method"].lower().startswith("decision")}
@@ -196,14 +215,17 @@ def main():
     parser.add_argument("--current", type=Path, required=True)
     parser.add_argument("--scoring", type=Path, help="Learned round scoring folder (upset.ratings.round_scoring).")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--official", type=Path, help="Verified recent results with complete round statistics.")
     args = parser.parse_args()
     if args.output.exists():
         raise SystemExit(f"{args.output} exists; write a new version instead.")
-    fighters, summary = build(args.database, args.bridge, args.current, args.scoring)
+    fighters, summary = build(args.database, args.bridge, args.current, args.scoring, args.official)
     args.output.mkdir(parents=True)
     out = args.output / "rounds.json"
     out.write_text(json.dumps({"version": VERSION, **summary, "fighters": fighters}, separators=(",", ":"), sort_keys=True) + "\n")
     inputs = [args.bridge / "round_stats_staged.jsonl", args.bridge / "bout_matches.jsonl", args.current / "rounds_staged.jsonl"]
+    if args.official:
+        inputs.append(args.official)
     manifest = {"version": VERSION, "database_sha256": digest(args.database),
                 "inputs_sha256": {str(p): digest(p) for p in inputs},
                 "output_sha256": {"rounds.json": digest(out)}, "fighters": len(fighters),

@@ -1,0 +1,578 @@
+{
+  "observed_date_local": "2026-11-25",
+  "event": {
+    "slug": "ufc-fight-night-december-05-2026",
+    "name": "UFC Fight Night",
+    "headline": "Adesanya vs Magomedov",
+    "date": "2026-12-05",
+    "status": "scheduled",
+    "source_url": "https://www.ufc.com/event/ufc-fight-night-december-05-2026"
+  },
+  "fighters": [
+    {
+      "name": "Yaroslav Amosov",
+      "id": "9dad8aa9-80a7-47e6-920f-9906936f502e"
+    },
+    {
+      "name": "Ian Machado Garry",
+      "id": "e53e654c-4667-480f-8895-3ab5a85c9751"
+    }
+  ],
+  "division": "Welterweight",
+  "rounds": 3,
+  "forecast": {
+    "revision": "5.3",
+    "probabilities": [
+      0.6992528684427047,
+      0.30074713155729527
+    ],
+    "rating_gap": -2,
+    "provisional": true,
+    "factors": {
+      "v5_1": 0.5456,
+      "ages": [
+        33,
+        29
+      ],
+      "heavy_division": false,
+      "age_effect": -0.0359,
+      "start_effect": 0.1243,
+      "prior_market_effect": 0.0675
+    },
+    "market": null,
+    "market_check": {
+      "bouts": 277,
+      "source": "Archived BetOnline.ag prices, 1-7 days before each event (no-vig)",
+      "v5_rating": {
+        "log_loss": 0.6426,
+        "accuracy": 0.6679
+      },
+      "v5_forecast": {
+        "log_loss": 0.6293,
+        "accuracy": 0.6643
+      },
+      "v4_declared": {
+        "log_loss": 0.6439,
+        "accuracy": 0.6498
+      },
+      "market": {
+        "log_loss": 0.6139,
+        "accuracy": 0.7004
+      }
+    }
+  },
+  "round_preview_first_fighter": {
+    "3": 0.6218248717359889,
+    "5": 0.6254243905959989
+  },
+  "profiles": [
+    {
+      "id": "9dad8aa9-80a7-47e6-920f-9906936f502e",
+      "name": "Yaroslav Amosov",
+      "summary": {
+        "career": {
+          "win": 2,
+          "loss": 0,
+          "other": 0
+        },
+        "draws": 0,
+        "no_contests": 0,
+        "reviewed_results": 2,
+        "streak": {
+          "outcome": "win",
+          "count": 2,
+          "result_type": "win"
+        },
+        "first_recorded_bout": "2025-12-13",
+        "last_bout": "2026-05-09",
+        "first_bout": "2025-12-13",
+        "division": "Welterweight",
+        "division_date": "2026-05-09",
+        "division_basis": "latest_classified_bout",
+        "title_bouts": 0,
+        "age": 33
+      },
+      "rating": {
+        "score": 87,
+        "provisional": true,
+        "parts": [
+          {
+            "key": "striking",
+            "label": "Striking",
+            "metrics": {
+              "knockdowns_per_15_minutes": 0.0,
+              "knockdowns_received_per_15_minutes": 0.0,
+              "ko_losses_per_bout": 0.0,
+              "ko_wins_per_bout": 0.0,
+              "sig_absorbed_per_minute": 1.366424986056888,
+              "sig_differential_per_minute": 1.271611823759063,
+              "sig_landed_per_minute": 2.638036809815951,
+              "striking_accuracy": 0.535673839184598,
+              "striking_defense": 0.6092503987240829
+            },
+            "raw_score": 56.74051899050286,
+            "score": 82
+          },
+          {
+            "key": "wrestling",
+            "label": "Wrestling",
+            "metrics": {
+              "control_share": 1.0,
+              "takedown_accuracy": 0.5393700787401575,
+              "takedown_defense": null,
+              "takedowns_per_15_minutes": 11.461238148354713
+            },
+            "raw_score": 82.71572190534803,
+            "score": 92
+          },
+          {
+            "key": "grappling",
+            "label": "Grappling",
+            "metrics": {
+              "ground_strike_differential_per_minute": 0.31790295593976575,
+              "submission_attempts_per_15_minutes": 3.0953708867819296,
+              "submission_losses_per_opponent_attempt": null,
+              "submission_wins_per_bout": 1.0
+            },
+            "raw_score": 90.77131540782177,
+            "score": 95
+          },
+          {
+            "key": "results",
+            "label": "Results",
+            "metrics": {
+              "decisive_ufc_bouts": 2,
+              "results_points": 4.744
+            },
+            "raw_score": 0.907917,
+            "score": 85
+          }
+        ],
+        "range": [
+          83,
+          91
+        ],
+        "contributions": {
+          "results": 4.74,
+          "skills": 1.78
+        },
+        "strength": 1.276435,
+        "skills_term": 0.368518,
+        "results_term": 0.907917,
+        "forecast": {
+          "strength": 1.336659,
+          "variance": 0.185394
+        },
+        "passed": [
+          "d8d6597d-6bf1-4130-b551-ee396fe31ba9"
+        ],
+        "bouts": 2,
+        "part_changes": [
+          {
+            "key": "striking",
+            "label": "Striking",
+            "previous": 81,
+            "current": 82,
+            "change": 1
+          },
+          {
+            "key": "wrestling",
+            "label": "Wrestling",
+            "previous": 83,
+            "current": 92,
+            "change": 9
+          },
+          {
+            "key": "grappling",
+            "label": "Grappling",
+            "previous": 91,
+            "current": 95,
+            "change": 4
+          },
+          {
+            "key": "results",
+            "label": "Results",
+            "previous": 83,
+            "current": 85,
+            "change": 2
+          }
+        ],
+        "best_wins": [
+          {
+            "fight_id": "cito:f88dc6e0c29cff1d",
+            "date": "2026-05-09",
+            "opponent_id": "d8d6597d-6bf1-4130-b551-ee396fe31ba9",
+            "opponent": "Joel Alvarez",
+            "method": "Submission",
+            "opponent_rating": 90
+          },
+          {
+            "fight_id": "kaggle_ufc_1994_2026:0fca825e14429c1f",
+            "date": "2025-12-13",
+            "opponent_id": "227b50aa-ed9f-4a8b-83ae-f68750a17488",
+            "opponent": "Neil Magny",
+            "method": "Submission",
+            "opponent_rating": 87
+          }
+        ]
+      },
+      "history": [
+        {
+          "date": "2026-05-09",
+          "fight_id": "cito:f88dc6e0c29cff1d",
+          "opponent_id": "d8d6597d-6bf1-4130-b551-ee396fe31ba9",
+          "opponent": "Joel Alvarez",
+          "outcome": "win",
+          "method": "Submission",
+          "result_round": 2,
+          "result_time": "1:13"
+        },
+        {
+          "date": "2025-12-13",
+          "fight_id": "kaggle_ufc_1994_2026:0fca825e14429c1f",
+          "opponent_id": "227b50aa-ed9f-4a8b-83ae-f68750a17488",
+          "opponent": "Neil Magny",
+          "outcome": "win",
+          "method": "Submission",
+          "result_round": 1,
+          "result_time": "3:14"
+        }
+      ]
+    },
+    {
+      "id": "e53e654c-4667-480f-8895-3ab5a85c9751",
+      "name": "Ian Machado Garry",
+      "summary": {
+        "career": {
+          "win": 10,
+          "loss": 2,
+          "other": 0
+        },
+        "draws": 0,
+        "no_contests": 0,
+        "reviewed_results": 12,
+        "streak": {
+          "outcome": "loss",
+          "count": 1,
+          "result_type": "loss"
+        },
+        "first_recorded_bout": "2021-11-06",
+        "last_bout": "2026-08-15",
+        "first_bout": "2021-11-06",
+        "division": "Welterweight",
+        "division_date": "2026-08-15",
+        "division_basis": "latest_classified_bout",
+        "title_bouts": 1,
+        "age": 29
+      },
+      "rating": {
+        "score": 89,
+        "provisional": false,
+        "parts": [
+          {
+            "key": "striking",
+            "label": "Striking",
+            "metrics": {
+              "knockdowns_per_15_minutes": 0.14386900114519455,
+              "knockdowns_received_per_15_minutes": 0.18454315513775882,
+              "ko_losses_per_bout": 0.0,
+              "ko_wins_per_bout": 0.13297642954810598,
+              "sig_absorbed_per_minute": 2.2143294665629765,
+              "sig_differential_per_minute": 1.3380451649112266,
+              "sig_landed_per_minute": 3.552374631474202,
+              "striking_accuracy": 0.5222479017219191,
+              "striking_defense": 0.5300979700617967
+            },
+            "raw_score": 69.46066037990633,
+            "score": 87
+          },
+          {
+            "key": "wrestling",
+            "label": "Wrestling",
+            "metrics": {
+              "control_share": 0.26709459677791936,
+              "takedown_accuracy": 0.2701737341219577,
+              "takedown_defense": 0.6967876730774918,
+              "takedowns_per_15_minutes": 0.8025770481974417
+            },
+            "raw_score": 51.99394010613301,
+            "score": 80
+          },
+          {
+            "key": "grappling",
+            "label": "Grappling",
+            "metrics": {
+              "ground_strike_differential_per_minute": -0.04749692082019444,
+              "submission_attempts_per_15_minutes": 0.329535256098146,
+              "submission_losses_per_opponent_attempt": null,
+              "submission_wins_per_bout": 0.0
+            },
+            "raw_score": 51.86157193682056,
+            "score": 80
+          },
+          {
+            "key": "results",
+            "label": "Results",
+            "metrics": {
+              "decisive_ufc_bouts": 12,
+              "results_points": 6.036
+            },
+            "raw_score": 1.105418,
+            "score": 86
+          }
+        ],
+        "range": [
+          85,
+          93
+        ],
+        "contributions": {
+          "results": 6.04,
+          "skills": 2.8
+        },
+        "strength": 1.628366,
+        "skills_term": 0.522948,
+        "results_term": 1.105418,
+        "forecast": {
+          "strength": 1.145157,
+          "variance": 0.133788
+        },
+        "passed": [],
+        "bouts": 12,
+        "part_changes": [
+          {
+            "key": "striking",
+            "label": "Striking",
+            "previous": 88,
+            "current": 87,
+            "change": -1
+          },
+          {
+            "key": "wrestling",
+            "label": "Wrestling",
+            "previous": 83,
+            "current": 80,
+            "change": -3
+          },
+          {
+            "key": "grappling",
+            "label": "Grappling",
+            "previous": 80,
+            "current": 80,
+            "change": 0
+          },
+          {
+            "key": "results",
+            "label": "Results",
+            "previous": 86,
+            "current": 86,
+            "change": 0
+          }
+        ],
+        "best_wins": [
+          {
+            "fight_id": "kaggle_ufc_1994_2026:b2218930b982d9b6",
+            "date": "2025-11-22",
+            "opponent_id": "da1ed0db-8aef-4c40-b1f3-7bb24be802bd",
+            "opponent": "Belal Muhammad",
+            "method": "Decision - Unanimous",
+            "opponent_rating": 92
+          },
+          {
+            "fight_id": "kaggle_ufc_1994_2026:633f4b5ec767769d",
+            "date": "2025-04-26",
+            "opponent_id": "0af87143-9418-4290-a82a-39d09384c33e",
+            "opponent": "Carlos Prates",
+            "method": "Decision - Unanimous",
+            "opponent_rating": 87
+          },
+          {
+            "fight_id": "kaggle_ufc_1994_2026:8fb0092430448368",
+            "date": "2024-02-17",
+            "opponent_id": "961646da-78bd-4e65-8fc8-02c4fa41ba5f",
+            "opponent": "Geoff Neal",
+            "method": "Decision - Split",
+            "opponent_rating": 85
+          },
+          {
+            "fight_id": "kaggle_ufc_1994_2026:78d2c01dc963f204",
+            "date": "2023-08-19",
+            "opponent_id": "227b50aa-ed9f-4a8b-83ae-f68750a17488",
+            "opponent": "Neil Magny",
+            "method": "Decision - Unanimous",
+            "opponent_rating": 85
+          },
+          {
+            "fight_id": "kaggle_ufc_1994_2026:b0f4c7788782e26e",
+            "date": "2023-05-13",
+            "opponent_id": "06e48568-fe10-4eb4-9db4-b439ef37468a",
+            "opponent": "Daniel Rodriguez",
+            "method": "KO/TKO",
+            "opponent_rating": 84
+          }
+        ]
+      },
+      "history": [
+        {
+          "date": "2026-08-15",
+          "fight_id": "cito:12910",
+          "opponent_id": "557a7a38-f46d-40e9-aa6a-4e8b9c8fcc6c",
+          "opponent": "Islam Makhachev",
+          "outcome": "loss",
+          "method": "Decision - Unanimous",
+          "result_round": 5,
+          "result_time": "5:00"
+        },
+        {
+          "date": "2025-11-22",
+          "fight_id": "kaggle_ufc_1994_2026:b2218930b982d9b6",
+          "opponent_id": "da1ed0db-8aef-4c40-b1f3-7bb24be802bd",
+          "opponent": "Belal Muhammad",
+          "outcome": "win",
+          "method": "Decision - Unanimous",
+          "result_round": 3,
+          "result_time": "5:00"
+        },
+        {
+          "date": "2025-04-26",
+          "fight_id": "kaggle_ufc_1994_2026:633f4b5ec767769d",
+          "opponent_id": "0af87143-9418-4290-a82a-39d09384c33e",
+          "opponent": "Carlos Prates",
+          "outcome": "win",
+          "method": "Decision - Unanimous",
+          "result_round": 5,
+          "result_time": "5:00"
+        },
+        {
+          "date": "2024-12-07",
+          "fight_id": "kaggle_ufc_1994_2026:1569186ee820ea87",
+          "opponent_id": "9cd14638-4d52-4dd5-adce-9be777499a3b",
+          "opponent": "Shavkat Rakhmonov",
+          "outcome": "loss",
+          "method": "Decision - Unanimous",
+          "result_round": 5,
+          "result_time": "5:00"
+        },
+        {
+          "date": "2024-06-29",
+          "fight_id": "kaggle_ufc_1994_2026:fbf77262d8da342b",
+          "opponent_id": "c60460c9-df4b-4d88-8662-4db21f5248b2",
+          "opponent": "Michael Page",
+          "outcome": "win",
+          "method": "Decision - Unanimous",
+          "result_round": 3,
+          "result_time": "5:00"
+        },
+        {
+          "date": "2024-02-17",
+          "fight_id": "kaggle_ufc_1994_2026:8fb0092430448368",
+          "opponent_id": "961646da-78bd-4e65-8fc8-02c4fa41ba5f",
+          "opponent": "Geoff Neal",
+          "outcome": "win",
+          "method": "Decision - Split",
+          "result_round": 3,
+          "result_time": "5:00"
+        },
+        {
+          "date": "2023-08-19",
+          "fight_id": "kaggle_ufc_1994_2026:78d2c01dc963f204",
+          "opponent_id": "227b50aa-ed9f-4a8b-83ae-f68750a17488",
+          "opponent": "Neil Magny",
+          "outcome": "win",
+          "method": "Decision - Unanimous",
+          "result_round": 3,
+          "result_time": "5:00"
+        },
+        {
+          "date": "2023-05-13",
+          "fight_id": "kaggle_ufc_1994_2026:b0f4c7788782e26e",
+          "opponent_id": "06e48568-fe10-4eb4-9db4-b439ef37468a",
+          "opponent": "Daniel Rodriguez",
+          "outcome": "win",
+          "method": "KO/TKO",
+          "result_round": 1,
+          "result_time": "2:57"
+        },
+        {
+          "date": "2023-03-04",
+          "fight_id": "kaggle_ufc_1994_2026:ed9f8f702585ed44",
+          "opponent_id": "542ea1bd-3df5-43ce-9692-39b56c0d7c20",
+          "opponent": "Song Kenan",
+          "outcome": "win",
+          "method": "KO/TKO",
+          "result_round": 3,
+          "result_time": "4:22"
+        },
+        {
+          "date": "2022-07-02",
+          "fight_id": "kaggle_ufc_1994_2026:4d8d1701c43c5fea",
+          "opponent_id": "d8741c38-a11e-4095-bbb0-e77de89dc63e",
+          "opponent": "Gabe Green",
+          "outcome": "win",
+          "method": "Decision - Unanimous",
+          "result_round": 3,
+          "result_time": "5:00"
+        },
+        {
+          "date": "2022-04-09",
+          "fight_id": "kaggle_ufc_1994_2026:313b85fe82b2ba80",
+          "opponent_id": "672e193b-8e39-48f1-8f1b-3c1cffc85c1c",
+          "opponent": "Darian Weeks",
+          "outcome": "win",
+          "method": "Decision - Unanimous",
+          "result_round": 3,
+          "result_time": "5:00"
+        },
+        {
+          "date": "2021-11-06",
+          "fight_id": "kaggle_ufc_1994_2026:733dcfec0cc9b439",
+          "opponent_id": "f83fc7b5-b8ff-4124-a29f-d3fa7196f6f8",
+          "opponent": "Jordan Williams",
+          "outcome": "win",
+          "method": "KO/TKO",
+          "result_round": 1,
+          "result_time": "4:59"
+        }
+      ]
+    }
+  ],
+  "published_records": [
+    {
+      "slug": "ufc-fight-night-november-21-2026",
+      "frozen_at": "2026-11-21T18:15:04Z",
+      "starts_at": "2026-11-21T15:00:00+00:00",
+      "revision": "5.3",
+      "summary": {
+        "picks": 9,
+        "graded": 9,
+        "pending": 0,
+        "void": 0,
+        "correct": 4,
+        "log_loss": 0.6405,
+        "market_bouts": 2,
+        "upset_correct_on_market_bouts": 2,
+        "market_correct": 2,
+        "upset_log_loss_on_market_bouts": 0.4163,
+        "market_log_loss": 0.6088
+      }
+    },
+    {
+      "slug": "ufc-334-r2",
+      "frozen_at": "2026-11-14T06:25:01Z",
+      "starts_at": "2026-11-14T22:00:00+00:00",
+      "revision": "5.2",
+      "summary": {
+        "picks": 12,
+        "graded": 11,
+        "pending": 0,
+        "void": 1,
+        "correct": 5,
+        "log_loss": 0.7814,
+        "market_bouts": 9,
+        "upset_correct_on_market_bouts": 4,
+        "market_correct": 7,
+        "upset_log_loss_on_market_bouts": 0.7609,
+        "market_log_loss": 0.6688
+      }
+    }
+  ]
+}

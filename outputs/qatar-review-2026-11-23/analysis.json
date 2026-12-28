@@ -1,0 +1,628 @@
+{
+ "event": {
+  "slug": "ufc-fight-night-november-21-2026",
+  "name": "UFC Fight Night",
+  "headline": "Prochazka vs Stirling",
+  "date": "2026-11-21",
+  "venue": "ABHA Arena, Doha, Qatar",
+  "starts_at": "2026-11-21T15:00:00+00:00",
+  "source_url": "https://www.ufc.com/event/ufc-fight-night-november-21-2026",
+  "schedule_reviewed_on": "2026-11-16"
+ },
+ "model_revision": "5.3",
+ "summary": {
+  "picks": 9,
+  "graded": 9,
+  "pending": 0,
+  "void": 0,
+  "correct": 4,
+  "log_loss": 0.6405,
+  "market_bouts": 2,
+  "upset_correct_on_market_bouts": 2,
+  "market_correct": 2,
+  "upset_log_loss_on_market_bouts": 0.4163,
+  "market_log_loss": 0.6088
+ },
+ "metrics": {
+  "5.1": {
+   "bouts": 9,
+   "correct": 5,
+   "log_loss": 0.6725907821614263,
+   "brier": 0.24064757555555558
+  },
+  "5.2": {
+   "bouts": 9,
+   "correct": 5,
+   "log_loss": 0.6204922581538219,
+   "brier": 0.21897336900283998
+  },
+  "5.3": {
+   "bouts": 9,
+   "correct": 4,
+   "log_loss": 0.6405006923954623,
+   "brier": 0.22879255666666667
+  },
+  "round-preview": {
+   "bouts": 9,
+   "correct": 5,
+   "log_loss": 0.6394069952210467,
+   "brier": 0.22659882856298041
+  }
+ },
+ "expected_correct": 5.5657,
+ "probability_of_four_or_fewer_correct_assuming_independent_calibrated_probabilities": 0.22461294132222268,
+ "fair_coin_log_loss": 0.6931471805599453,
+ "rows": [
+  {
+   "order": 0,
+   "fighters": [
+    "Jiri Prochazka",
+    "Navajo Stirling"
+   ],
+   "locked": 0.3077,
+   "replay": 0.30772775179986345,
+   "factors": {
+    "v5_1": 0.3258,
+    "ages": [
+     34,
+     29
+    ],
+    "heavy_division": true,
+    "age_effect": -0.0231,
+    "start_effect": 0.0096,
+    "prior_market_effect": -0.0125
+   },
+   "profiles": [
+    {
+     "name": "Jiri Prochazka",
+     "division": "Light Heavyweight",
+     "career": {
+      "win": 6,
+      "loss": 3,
+      "other": 0
+     },
+     "rating_bouts": 9,
+     "last_bout": "2026-04-11"
+    },
+    {
+     "name": "Navajo Stirling",
+     "division": "Light Heavyweight",
+     "career": {
+      "win": 6,
+      "loss": 0,
+      "other": 0
+     },
+     "rating_bouts": 6,
+     "last_bout": "2026-08-01"
+    }
+   ],
+   "winner": "Navajo Stirling",
+   "correct": true,
+   "confidence": 0.6923,
+   "log_loss": 0.36774,
+   "component_probabilities_a": {
+    "5.1": 0.3258,
+    "5.2": 0.32022775179986346,
+    "5.3": 0.3077,
+    "round-preview": 0.299191320978808
+   }
+  },
+  {
+   "order": 1,
+   "fighters": [
+    "Aljamain Sterling",
+    "Kevin Vallejos"
+   ],
+   "locked": 0.3718,
+   "replay": 0.3718025472030918,
+   "factors": {
+    "v5_1": 0.5536,
+    "ages": [
+     37,
+     24
+    ],
+    "heavy_division": false,
+    "age_effect": -0.1529,
+    "start_effect": 0.0022,
+    "prior_market_effect": -0.0284
+   },
+   "profiles": [
+    {
+     "name": "Aljamain Sterling",
+     "division": "Featherweight",
+     "career": {
+      "win": 18,
+      "loss": 5,
+      "other": 0
+     },
+     "rating_bouts": 23,
+     "last_bout": "2026-04-25"
+    },
+    {
+     "name": "Kevin Vallejos",
+     "division": "Featherweight",
+     "career": {
+      "win": 4,
+      "loss": 0,
+      "other": 0
+     },
+     "rating_bouts": 4,
+     "last_bout": "2026-03-14"
+    }
+   ],
+   "winner": "Kevin Vallejos",
+   "correct": true,
+   "confidence": 0.6282,
+   "log_loss": 0.4649,
+   "component_probabilities_a": {
+    "5.1": 0.5536,
+    "5.2": 0.4002025472030918,
+    "5.3": 0.3718,
+    "round-preview": 0.44923893160953593
+   }
+  },
+  {
+   "order": 2,
+   "fighters": [
+    "Dan Hooker",
+    "Brian Ortega"
+   ],
+   "locked": 0.446,
+   "replay": 0.44595690644634056,
+   "factors": {
+    "v5_1": 0.5046,
+    "ages": [
+     36,
+     35
+    ],
+    "heavy_division": false,
+    "age_effect": -0.0297,
+    "start_effect": 0.0002,
+    "prior_market_effect": -0.0289
+   },
+   "profiles": [
+    {
+     "name": "Dan Hooker",
+     "division": "Lightweight",
+     "career": {
+      "win": 14,
+      "loss": 11,
+      "other": 0
+     },
+     "rating_bouts": 25,
+     "last_bout": "2026-09-05"
+    },
+    {
+     "name": "Brian Ortega",
+     "division": "Featherweight",
+     "career": {
+      "win": 8,
+      "loss": 5,
+      "other": 1
+     },
+     "rating_bouts": 14,
+     "last_bout": "2025-08-23"
+    }
+   ],
+   "winner": "Dan Hooker",
+   "correct": false,
+   "confidence": 0.554,
+   "log_loss": 0.80744,
+   "component_probabilities_a": {
+    "5.1": 0.5046,
+    "5.2": 0.47485690644634054,
+    "5.3": 0.446,
+    "round-preview": 0.5237113458451937
+   }
+  },
+  {
+   "order": 3,
+   "fighters": [
+    "Kyoji Horiguchi",
+    "Asu Almabayev"
+   ],
+   "locked": 0.4607,
+   "replay": 0.460656012438394,
+   "factors": {
+    "v5_1": 0.5212,
+    "ages": [
+     36,
+     32
+    ],
+    "heavy_division": false,
+    "age_effect": -0.0951,
+    "start_effect": -0.0004,
+    "prior_market_effect": 0.0361
+   },
+   "profiles": [
+    {
+     "name": "Kyoji Horiguchi",
+     "division": "Flyweight",
+     "career": {
+      "win": 9,
+      "loss": 2,
+      "other": 0
+     },
+     "rating_bouts": 11,
+     "last_bout": "2026-06-20"
+    },
+    {
+     "name": "Asu Almabayev",
+     "division": "Flyweight",
+     "career": {
+      "win": 7,
+      "loss": 1,
+      "other": 0
+     },
+     "rating_bouts": 8,
+     "last_bout": "2026-06-27"
+    }
+   ],
+   "winner": "Kyoji Horiguchi",
+   "correct": false,
+   "confidence": 0.5393,
+   "log_loss": 0.77501,
+   "component_probabilities_a": {
+    "5.1": 0.5212,
+    "5.2": 0.42455601243839397,
+    "5.3": 0.4607,
+    "round-preview": 0.47263959006686573
+   }
+  },
+  {
+   "order": 4,
+   "fighters": [
+    "Jared Cannonier",
+    "Ikram Aliskerov"
+   ],
+   "locked": 0.1354,
+   "replay": 0.13535386276365913,
+   "factors": {
+    "v5_1": 0.3349,
+    "ages": [
+     42,
+     33
+    ],
+    "heavy_division": false,
+    "age_effect": -0.1839,
+    "start_effect": -0.0252,
+    "prior_market_effect": 0.0019
+   },
+   "profiles": [
+    {
+     "name": "Jared Cannonier",
+     "division": "Middleweight",
+     "career": {
+      "win": 11,
+      "loss": 10,
+      "other": 0
+     },
+     "rating_bouts": 21,
+     "last_bout": "2026-07-18"
+    },
+    {
+     "name": "Ikram Aliskerov",
+     "division": "Middleweight",
+     "career": {
+      "win": 5,
+      "loss": 1,
+      "other": 0
+     },
+     "rating_bouts": 6,
+     "last_bout": "2026-06-27"
+    }
+   ],
+   "winner": "Ikram Aliskerov",
+   "correct": true,
+   "confidence": 0.8646,
+   "log_loss": 0.14549,
+   "component_probabilities_a": {
+    "5.1": 0.3349,
+    "5.2": 0.13345386276365911,
+    "5.3": 0.1354,
+    "round-preview": 0.19258085100886205
+   }
+  },
+  {
+   "order": 5,
+   "fighters": [
+    "Aleksandre Topuria",
+    "Santiago Luna"
+   ],
+   "locked": 0.4472,
+   "replay": 0.44722294647446104,
+   "factors": {
+    "v5_1": 0.4551,
+    "ages": [
+     30,
+     22
+    ],
+    "heavy_division": false,
+    "age_effect": 0.0,
+    "start_effect": -0.0167,
+    "prior_market_effect": 0.0065
+   },
+   "profiles": [
+    {
+     "name": "Aleksandre Topuria",
+     "division": "Bantamweight",
+     "career": {
+      "win": 2,
+      "loss": 0,
+      "other": 0
+     },
+     "rating_bouts": 2,
+     "last_bout": "2025-11-22"
+    },
+    {
+     "name": "Santiago Luna",
+     "division": "Bantamweight",
+     "career": {
+      "win": 2,
+      "loss": 1,
+      "other": 0
+     },
+     "rating_bouts": 3,
+     "last_bout": "2026-06-06"
+    }
+   ],
+   "winner": "Santiago Luna",
+   "correct": true,
+   "confidence": 0.5528,
+   "log_loss": 0.59276,
+   "component_probabilities_a": {
+    "5.1": 0.4551,
+    "5.2": 0.44072294647446103,
+    "5.3": 0.4472,
+    "round-preview": 0.4544760967697363
+   }
+  },
+  {
+   "order": 6,
+   "fighters": [
+    "Shamil Gaziev",
+    "Tallison Teixeira"
+   ],
+   "locked": 0.5333,
+   "replay": 0.5333243326517243,
+   "factors": {
+    "v5_1": 0.5364,
+    "ages": [
+     36,
+     26
+    ],
+    "heavy_division": true,
+    "age_effect": -0.06,
+    "start_effect": 0.0,
+    "prior_market_effect": 0.0588
+   },
+   "profiles": [
+    {
+     "name": "Shamil Gaziev",
+     "division": "Heavyweight",
+     "career": {
+      "win": 4,
+      "loss": 3,
+      "other": 0
+     },
+     "rating_bouts": 7,
+     "last_bout": "2026-08-22"
+    },
+    {
+     "name": "Tallison Teixeira",
+     "division": "Heavyweight",
+     "career": {
+      "win": 2,
+      "loss": 2,
+      "other": 0
+     },
+     "rating_bouts": 4,
+     "last_bout": "2026-05-30"
+    }
+   ],
+   "winner": "Tallison Teixeira",
+   "correct": false,
+   "confidence": 0.5333,
+   "log_loss": 0.76207,
+   "component_probabilities_a": {
+    "5.1": 0.5364,
+    "5.2": 0.4745243326517243,
+    "5.3": 0.5333,
+    "round-preview": 0.5261484518256168
+   }
+  },
+  {
+   "order": 7,
+   "fighters": [
+    "Amir Albazi",
+    "Alessandro Costa"
+   ],
+   "locked": 0.3531,
+   "replay": 0.35307635502613754,
+   "factors": {
+    "v5_1": 0.398,
+    "ages": [
+     33,
+     30
+    ],
+    "heavy_division": false,
+    "age_effect": -0.0295,
+    "start_effect": 0.0224,
+    "prior_market_effect": -0.0427
+   },
+   "profiles": [
+    {
+     "name": "Amir Albazi",
+     "division": "Flyweight",
+     "career": {
+      "win": 5,
+      "loss": 2,
+      "other": 0
+     },
+     "rating_bouts": 7,
+     "last_bout": "2026-02-07"
+    },
+    {
+     "name": "Alessandro Costa",
+     "division": "Flyweight",
+     "career": {
+      "win": 5,
+      "loss": 3,
+      "other": 0
+     },
+     "rating_bouts": 8,
+     "last_bout": "2026-07-11"
+    }
+   ],
+   "winner": "Amir Albazi",
+   "correct": false,
+   "confidence": 0.6469,
+   "log_loss": 1.041,
+   "component_probabilities_a": {
+    "5.1": 0.398,
+    "5.2": 0.39577635502613756,
+    "5.3": 0.3531,
+    "round-preview": 0.3719545863497112
+   }
+  },
+  {
+   "order": 8,
+   "fighters": [
+    "Jake Matthews",
+    "Tahir Abdullayev"
+   ],
+   "locked": 0.5543,
+   "replay": 0.5542581868290969,
+   "factors": {
+    "v5_1": 0.556,
+    "ages": [
+     32,
+     null
+    ],
+    "heavy_division": false,
+    "age_effect": -0.0074,
+    "start_effect": 0.0008,
+    "prior_market_effect": 0.0076
+   },
+   "profiles": [
+    {
+     "name": "Jake Matthews",
+     "division": "Welterweight",
+     "career": {
+      "win": 16,
+      "loss": 8,
+      "other": 0
+     },
+     "rating_bouts": 24,
+     "last_bout": "2026-05-30"
+    },
+    {
+     "name": "Tahir Abdullayev",
+     "division": "Welterweight",
+     "career": {
+      "win": 1,
+      "loss": 0,
+      "other": 0
+     },
+     "rating_bouts": 1,
+     "last_bout": "2026-06-27"
+    }
+   ],
+   "winner": "Tahir Abdullayev",
+   "correct": false,
+   "confidence": 0.5543,
+   "log_loss": 0.80811,
+   "component_probabilities_a": {
+    "5.1": 0.556,
+    "5.2": 0.5466581868290968,
+    "5.3": 0.5543,
+    "round-preview": 0.5728781433487007
+   }
+  }
+ ],
+ "limitations": [
+  "Nine bouts are insufficient to choose new model weights. All ablations are descriptive; no fit uses this card.",
+  "5.1 and 5.2 reconstructions use the four-decimal saved decomposition and can differ at rounding precision.",
+  "Only two of nine forecasts have frozen market quotes, dated November 10; no full-card market comparison is claimed.",
+  "Published lock timestamp is after the scheduled event start. The November 19 review snapshot has identical picks and model metadata; local timestamps do not prove external publication.",
+  "The card had 12 bouts; 11 have reviewed UPSET identities and one debutant bout remains separate pending identity review. Fight and round stats have been collected but are not admitted to the serving model."
+ ],
+ "recommended_research": [
+  {
+   "priority": 1,
+   "area": "Division changes and matchup size",
+   "evidence": "Hooker was modeled from lightweight history against Ortega from featherweight; base forecast Hooker 50.46% became 44.60%. The model has no size term.",
+   "test": "Evaluate first bouts after a one-class move with pre-bout size and division indicators, using dated information and event-grouped held-out windows."
+  },
+  {
+   "priority": 2,
+   "area": "Age adjustment by division and activity",
+   "evidence": "Horiguchi 52.12% became 46.07%; age effect was -9.51 points. Age also correctly flipped Sterling-Vallejos, so disabling age is not supported by this card.",
+   "test": "Compare regularized age curves and age-by-activity interactions across held-out periods; include cases where older fighters win and lose."
+  },
+  {
+   "priority": 3,
+   "area": "Opponent quality, recent form, and rematches",
+   "evidence": "Albazi received 35.31% despite an earlier win over Costa; the base model already favored Costa at 60.2%. Earlier resume experiments did not establish a reliable gain.",
+   "test": "Test opponent-adjusted recent results and rematch interactions; shrink sparse histories and keep Qatar outside fitting."
+  },
+  {
+   "priority": 4,
+   "area": "Past-market influence near 50%",
+   "evidence": "Historical market effect added 5.88 points to Gaziev, restoring him to a losing 53.33% pick; it lowered Hooker a further 2.89 points.",
+   "test": "Ablate the residual by age of evidence, market sample count and division changes, with date-grouped uncertainty estimates."
+  },
+  {
+   "priority": 5,
+   "area": "Data coverage and forecast publication",
+   "evidence": "Abdullayev birth date is missing, both debutants lack reviewed IDs, and the publication timestamp is late.",
+   "test": "Review official identity/birth evidence, import paired statistics through the normal reviewed pipeline, and lock the final full card before its first bout."
+  }
+ ],
+ "generated_at": "2026-11-24T02:45:20Z",
+ "provenance": {
+  "published_lock": {
+   "path": "data/published/picks/ufc-fight-night-november-21-2026",
+   "sha256": "aad9198001449cb51be5eeb7fc8af112aabee93f221f295b829a45dd5cd0ba8e",
+   "frozen_at": "2026-11-21T18:15:04Z"
+  },
+  "earlier_review": {
+   "path": "outputs/forecast-review-2026-11-19/ufc-fight-night-november-21-2026",
+   "sha256": "f61e07b81c8c3e11672573e9dea823e90afe331e7ad272eaeda2504d54564c49",
+   "frozen_at": "2026-11-19T23:30:23Z",
+   "identical_picks": true,
+   "identical_model_metadata": true
+  },
+  "release": {
+   "historical_results": "data/processed/official_results_2026_11_23_v1",
+   "updated_at": "2026-11-24T02:44:24Z",
+   "note": "Written by Update UPSET.command; read by Start UPSET.command.",
+   "rating_snapshot": "data/processed/overall_rating_v5_1_interim_2026_11_23_v1",
+   "insights": "data/published/insights/insights_2026_11_16_v2"
+  },
+  "sources": [
+   {
+    "url": "https://www.ufc.com/news/ufc-qatar-results-prochazka-vs-stirling",
+    "role": "main card results"
+   },
+   {
+    "url": "https://www.ufc.com/news/ufc-qatar-prelim-results-prochazka-vs-stirling",
+    "role": "prelim results"
+   },
+   {
+    "url": "https://www.ufc.com.br/news/ufc-fight-night-qatar-prochazka-stirling-resultados",
+    "role": "Teixeira winner cross-check"
+   },
+   {
+    "url": "https://us.ufcespanol.com/news/ufc-qatar-official-scorecards-prochazka-vs-stirling",
+    "role": "retained conflicting heavyweight headline; not used as winner authority"
+   }
+  ],
+  "input_sha256": {
+   "data/raw/quick_update/2026-11-23-review/events-ufc-fight-night-december-05-2026-bouts.json": "b0600cdbc556eb2b94244608f546d5fb0ade0d81b784404aadc8a59fb44255b3",
+   "data/raw/quick_update/2026-11-23-review/events-page-1-limit-50.json": "91aceb9b6208a96033266c569ef3d66ec77495ab37c48b01ad9f1621204ab638",
+   "data/raw/quick_update/2026-11-23-review/events-ufc-fight-night-november-21-2026-bouts.json": "e36a4076daff0590c698c2efa8c92a08492de409c17128da074a034af9f3f1f7",
+   "data/mappings/ufc_fight_night_november_21_2026_official_results.json": "7954ebc4c936769d733c9c661e872df2042418df306e82d3d0a453f8bb2853c3"
+  }
+ }
+}

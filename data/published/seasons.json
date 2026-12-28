@@ -1,0 +1,38 @@
+{
+ "version": "upset_seasons_v1",
+ "seasons": [
+  {
+   "season": 1,
+   "label": "Season 1",
+   "first_card": "2026-11-14",
+   "last_card": "2026-12-12",
+   "forecasts": "UPSET 5.2 and 5.3",
+   "closed_on": "2026-12-28",
+   "closed_reason": "UPSET did worse than a coin flip on log loss, so the forecast was replaced. The record stays here in full, and none of it carries into Season 2.",
+   "missed_cards": [
+    {
+     "slug": "ufc-fight-night-december-05-2026",
+     "name": "UFC Fight Night: Adesanya vs Kopylov",
+     "date": "2026-12-05",
+     "reason": "No picks were locked before this card, so it has no grade."
+    }
+   ]
+  },
+  {
+   "season": 2,
+   "label": "Season 2",
+   "first_card": "2027-01-16",
+   "forecasts": "UPSET 6.0",
+   "minimum_priced_fights": 400,
+   "rules": [
+    "Two forecasts are locked for each fight. UPSET never sees that fight’s price. UPSET + market does. They are scored separately.",
+    "The main score is log loss against the market price saved at the lock.",
+    "Every lock is made before the first fight. A card with no lock, or a late one, is listed here as missed.",
+    "UPSET won’t claim to beat the market before 400 graded fights with a price, and only if the 95% range leaves out zero.",
+    "The model refits each January 1 by a fixed recipe. Any other change gets a new version number and keeps every earlier grade.",
+    "No new season before 400 graded fights."
+   ],
+   "missed_cards": []
+  }
+ ]
+}

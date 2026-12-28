@@ -16,8 +16,9 @@ What it does, in order, and what it never does:
      otherwise prints where to download it by hand.
   6. Carries the UPSET ratings forward through the new official results (upset.ratings.interim_v5):
      wins and losses move the results part of the rating now; the skills part waits for the stats.
-  7. Rebuilds the Insights pages (judges' corner, prospect watch with the new card, age curves).
-  8. Writes data/published/current.json, which tells Start UPSET.command which results folder, odds
+  7. Rebuilds the 6.0 forecast on the new results, odds and ratings (upset.ratings.build_forecast_v6).
+  8. Rebuilds the Insights pages (judges' corner, prospect watch with the new card, age curves).
+  9. Writes data/published/current.json, which tells Start UPSET.command which results folder, odds
      archive and insights to use. Restart UPSET afterwards.
 
 It does not rebuild fight statistics, skill profiles or the full rating model: that is the reviewed Cito refresh
@@ -52,7 +53,7 @@ HISTORICAL_SOURCES = [Path("data/mappings/ufc_1_reviewed_results.json")]
 PAGE_LIMIT = 50
 METHODS = {"KO/TKO": "KO/TKO", "TKO": "KO/TKO", "KO": "KO/TKO", "SUB": "Submission", "Submission": "Submission",
            "U-DEC": "Decision - Unanimous", "S-DEC": "Decision - Split", "M-DEC": "Decision - Majority",
-           "DQ": "DQ"}
+           "DQ": "DQ", "No Contest": "No Contest"}
 NOT_UFC = ("contender series", "road to ufc", "ultimate fighter")
 
 
@@ -164,10 +165,10 @@ def results_from_card(event, bouts, fighters):
                "fighters": [{k: s[k] for k in ("id", "name", "source_fighter_id")} for s in sides],
                "winner_id": winner, "method": method, "round": int(bout["resultRound"]), "time": bout["resultTime"]}
         if winner is None:
-            if not method.startswith("Decision"):
+            if method != "No Contest" and not method.startswith("Decision"):
                 skipped.append({"bout": names, "reason": "no winner and not a decision"})
                 continue
-            row["result"] = "draw"
+            row["result"] = "nc" if method == "No Contest" else "draw"
         cards = []
         for card in bout.get("scorecards") or []:
             by_slug = {s.get("fighterSlug"): s.get("score") for s in card.get("scores", [])}
@@ -203,6 +204,7 @@ def schedule_from_card(event, bouts, fighters):
     title = event.get("title") or slug
     return {"slug": slug, "name": title.split(":")[0].strip(), "headline": event.get("shortTitle") or title,
             "date": event["eventDate"], "venue": event.get("locationText"), "starts_at": event.get("startsAt"),
+            "starts_at_basis": "main card",      # Cito gives the main card's time; picks close four hours earlier
             "source_url": f"https://www.ufc.com/event/{slug}", "schedule_reviewed_on": date.today().isoformat(),
             "schedule_source": "Cito API", "bouts": rows}
 
@@ -289,6 +291,10 @@ def main():
         schedule = schedule_from_card(nxt, rows_of(client.fetch(f"/events/{nxt['slug']}/bouts", fresh=True)), fighters)
         notes = json.loads(EVENTS_FILE.read_text())
         if notes["scheduled"]["slug"] != schedule["slug"] or notes["scheduled"]["bouts"] != schedule["bouts"]:
+            if notes["scheduled"]["slug"] == schedule["slug"] and notes["scheduled"].get("starts_at"):
+                # Same card, new bouts: keep a start time that was already reviewed.
+                schedule["starts_at"] = notes["scheduled"]["starts_at"]
+                schedule["starts_at_basis"] = notes["scheduled"].get("starts_at_basis", "first fight")
             notes.setdefault("previous_schedules", []).append(notes["scheduled"])
             notes["scheduled"] = schedule
             EVENTS_FILE.write_text(json.dumps(notes, indent=1, ensure_ascii=False) + "\n")
@@ -306,6 +312,24 @@ def main():
     else:
         state.pop("rating_snapshot", None)
         report["ratings"] = "Ratings not carried forward: " + (carried.stderr or carried.stdout).strip()[-300:]
+    if not args.skip_odds:
+        odds, problem = download_odds()
+        if odds:
+            state["market_archive"] = str(odds)
+        report["odds"] = str(odds) if odds else problem
+    forecast = next_version(f"data/processed/forecast_v6_{date.today().strftime('%Y_%m_%d')}")
+    command = [sys.executable, "-m", "upset.ratings.build_forecast_v6", "--database", str(args.database),
+               "--rating-snapshot", str(rating), "--results", str(results), "--output", str(forecast)]
+    if state.get("market_archive"):
+        command += ["--market-archive", state["market_archive"]]
+    rebuilt = subprocess.run(command, capture_output=True, text=True)
+    if rebuilt.returncode == 0:
+        state["forecast_v6"] = str(forecast)
+        report["forecast"] = str(forecast)
+    else:
+        state.pop("forecast_v6", None)
+        report["forecast"] = "Forecast 6.0 not rebuilt, so the site falls back to 5.3. Don't lock picks: " + (
+            rebuilt.stderr or rebuilt.stdout).strip()[-300:]
     insights = next_version(f"data/published/insights/insights_{date.today().strftime('%Y_%m_%d')}")
     built = subprocess.run([sys.executable, "-m", "upset.data.insights", "--database", str(args.database),
                             "--bridge", "data/processed/cito_archive_bridge_v2", "--current", str(args.registry.parent),
@@ -320,11 +344,6 @@ def main():
         report["insights"] = str(insights)
     else:
         report["insights"] = "Insights not rebuilt: " + (built.stderr or built.stdout).strip()[-300:]
-    if not args.skip_odds:
-        odds, problem = download_odds()
-        if odds:
-            state["market_archive"] = str(odds)
-        report["odds"] = str(odds) if odds else problem
     STATE.write_text(json.dumps(state, indent=1) + "\n")
     report["cito_requests"] = client.calls
     (client.root / "report.json").write_text(json.dumps(report, indent=1) + "\n")

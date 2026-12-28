@@ -1,0 +1,915 @@
+[
+ {
+  "slug": "ufc-335",
+  "date": "2026-12-12",
+  "book": "DraftKings",
+  "source": "https://dknetwork.draftkings.com/2026/12/12/ufc-335-oliveira-vs-lopes-fight-card-odds-betting-splits/",
+  "bouts": [
+   {
+    "source_bout_id": "335-nilson-rojas-roque-conceicao",
+    "fighters": [
+     "Roque Conceicao",
+     "Nilson Rojas"
+    ],
+    "moneyline": [
+     -225,
+     185
+    ],
+    "scorecards": {
+     "source": "https://ufc.com/images/styles/inline/s3/2026-12/121226-official-scorecard-conceicao-vs-rojas.jpg?itok=BI0dweP_",
+     "judges": [
+      {
+       "name": "Junichiro Kamijo",
+       "rounds": [
+        [
+         9,
+         10
+        ],
+        [
+         10,
+         8
+        ],
+        [
+         10,
+         9
+        ]
+       ],
+       "total": [
+        29,
+        27
+       ]
+      },
+      {
+       "name": "Chris Lee",
+       "rounds": [
+        [
+         9,
+         10
+        ],
+        [
+         10,
+         8
+        ],
+        [
+         10,
+         9
+        ]
+       ],
+       "total": [
+        29,
+        27
+       ]
+      },
+      {
+       "name": "Tony Weeks",
+       "rounds": [
+        [
+         10,
+         9
+        ],
+        [
+         10,
+         9
+        ],
+        [
+         10,
+         9
+        ]
+       ],
+       "total": [
+        30,
+        27
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "source_bout_id": "13310",
+    "fighters": [
+     "Angela Hill",
+     "Shanelle Dyer"
+    ],
+    "moneyline": [
+     240,
+     -298
+    ],
+    "scorecards": {
+     "source": "https://ufc.com/images/styles/inline/s3/2026-12/121226-official-scorecard-hill-vs-dyer.jpg?itok=6_xpudIU",
+     "judges": [
+      {
+       "name": "Mike Bell",
+       "rounds": [
+        [
+         10,
+         9
+        ],
+        [
+         10,
+         9
+        ],
+        [
+         9,
+         10
+        ]
+       ],
+       "total": [
+        29,
+        28
+       ]
+      },
+      {
+       "name": "Derek Cleary",
+       "rounds": [
+        [
+         10,
+         9
+        ],
+        [
+         10,
+         9
+        ],
+        [
+         9,
+         10
+        ]
+       ],
+       "total": [
+        29,
+        28
+       ]
+      },
+      {
+       "name": "Sal D'Amato",
+       "rounds": [
+        [
+         10,
+         9
+        ],
+        [
+         10,
+         9
+        ],
+        [
+         9,
+         10
+        ]
+       ],
+       "total": [
+        29,
+        28
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "source_bout_id": "335-john-yannis-malcolm-wellmaker",
+    "fighters": [
+     "Malcolm Wellmaker",
+     "John Yannis"
+    ],
+    "moneyline": [
+     -162,
+     136
+    ],
+    "scorecards": {
+     "source": "https://ufc.com/images/styles/inline/s3/2026-12/121226-official-scorecard-wellmaker-vs-yannis.jpg?itok=-ANW0_-u",
+     "judges": [
+      {
+       "name": "Ben Cartlidge",
+       "rounds": [
+        [
+         10,
+         9
+        ],
+        [
+         9,
+         10
+        ],
+        [
+         9,
+         10
+        ]
+       ],
+       "total": [
+        28,
+        29
+       ]
+      },
+      {
+       "name": "Mark Smith",
+       "rounds": [
+        [
+         10,
+         9
+        ],
+        [
+         10,
+         9
+        ],
+        [
+         9,
+         10
+        ]
+       ],
+       "total": [
+        29,
+        28
+       ]
+      },
+      {
+       "name": "Clemens Werner",
+       "rounds": [
+        [
+         10,
+         9
+        ],
+        [
+         9,
+         10
+        ],
+        [
+         9,
+         10
+        ]
+       ],
+       "total": [
+        28,
+        29
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "source_bout_id": "335-jacqueline-cavalcanti-michelle-montague",
+    "fighters": [
+     "Jacqueline Cavalcanti",
+     "Michelle Montague"
+    ],
+    "moneyline": [
+     136,
+     -162
+    ]
+   },
+   {
+    "source_bout_id": "335-junior-tafa-quentin-pasley",
+    "fighters": [
+     "Quentin Pasley",
+     "Junior Tafa"
+    ],
+    "moneyline": [
+     -360,
+     285
+    ]
+   },
+   {
+    "source_bout_id": "13306",
+    "fighters": [
+     "Chris Gutierrez",
+     "Cody Haddon"
+    ],
+    "moneyline": [
+     310,
+     -395
+    ]
+   },
+   {
+    "source_bout_id": "13305",
+    "fighters": [
+     "Chase Hooper",
+     "Chris Padilla"
+    ],
+    "moneyline": [
+     145,
+     -175
+    ]
+   },
+   {
+    "source_bout_id": "335-ethyn-ewing-kyler-phillips",
+    "fighters": [
+     "Kyler Phillips",
+     "Ethyn Ewing"
+    ],
+    "moneyline": [
+     225,
+     -278
+    ],
+    "scorecards": {
+     "source": "https://ufc.com/images/styles/inline/s3/2026-12/121226-official-scorecard-phillips-vs-ewing.jpg?itok=unUZ1vTd",
+     "judges": [
+      {
+       "name": "Mike Bell",
+       "rounds": [
+        [
+         10,
+         9
+        ],
+        [
+         9,
+         10
+        ],
+        [
+         9,
+         10
+        ]
+       ],
+       "total": [
+        28,
+        29
+       ]
+      },
+      {
+       "name": "Sal D'Amato",
+       "rounds": [
+        [
+         9,
+         10
+        ],
+        [
+         9,
+         10
+        ],
+        [
+         9,
+         10
+        ]
+       ],
+       "total": [
+        27,
+        30
+       ]
+      },
+      {
+       "name": "Ron McCarthy",
+       "rounds": [
+        [
+         10,
+         9
+        ],
+        [
+         9,
+         10
+        ],
+        [
+         9,
+         10
+        ]
+       ],
+       "total": [
+        28,
+        29
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "source_bout_id": "13270",
+    "fighters": [
+     "Damian Pinas",
+     "Chris Ewert"
+    ],
+    "moneyline": [
+     -1000,
+     650
+    ]
+   },
+   {
+    "source_bout_id": "13311",
+    "fighters": [
+     "King Green",
+     "Jared Gordon"
+    ],
+    "moneyline": [
+     -225,
+     185
+    ],
+    "scorecards": {
+     "source": "https://ufc.com/images/styles/inline/s3/2026-12/121226-official-scorecard-green-vs-gordon.jpg?itok=NXDO6RuL",
+     "judges": [
+      {
+       "name": "Mike Bell",
+       "rounds": [
+        [
+         9,
+         9
+        ],
+        [
+         9,
+         10
+        ],
+        [
+         9,
+         10
+        ]
+       ],
+       "total": [
+        27,
+        29
+       ]
+      },
+      {
+       "name": "Eric Colon",
+       "rounds": [
+        [
+         9,
+         9
+        ],
+        [
+         9,
+         10
+        ],
+        [
+         9,
+         10
+        ]
+       ],
+       "total": [
+        27,
+        29
+       ]
+      },
+      {
+       "name": "Clemens Werner",
+       "rounds": [
+        [
+         9,
+         9
+        ],
+        [
+         9,
+         10
+        ],
+        [
+         9,
+         10
+        ]
+       ],
+       "total": [
+        27,
+        29
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "source_bout_id": "335-brandon-moreno-charles-johnson",
+    "fighters": [
+     "Brandon Moreno",
+     "Charles Johnson"
+    ],
+    "moneyline": [
+     -245,
+     200
+    ],
+    "scorecards": {
+     "source": "https://ufc.com/images/styles/inline/s3/2026-12/121226-official-scorecard-moreno-vs-johnson.jpg?itok=yIyNoDsQ",
+     "judges": [
+      {
+       "name": "Ben Cartlidge",
+       "rounds": [
+        [
+         9,
+         10
+        ],
+        [
+         10,
+         9
+        ],
+        [
+         10,
+         9
+        ]
+       ],
+       "total": [
+        29,
+        28
+       ]
+      },
+      {
+       "name": "Derek Cleary",
+       "rounds": [
+        [
+         9,
+         10
+        ],
+        [
+         10,
+         9
+        ],
+        [
+         10,
+         9
+        ]
+       ],
+       "total": [
+        29,
+        28
+       ]
+      },
+      {
+       "name": "Sal D'Amato",
+       "rounds": [
+        [
+         9,
+         10
+        ],
+        [
+         10,
+         9
+        ],
+        [
+         10,
+         9
+        ]
+       ],
+       "total": [
+        29,
+        28
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "source_bout_id": "13208",
+    "fighters": [
+     "Alex Pereira",
+     "Sergei Pavlovich"
+    ],
+    "moneyline": [
+     150,
+     -180
+    ]
+   },
+   {
+    "source_bout_id": "13207",
+    "fighters": [
+     "Charles Oliveira",
+     "Diego Lopes"
+    ],
+    "moneyline": [
+     -162,
+     136
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "ufc-fight-night-december-05-2026",
+  "date": "2026-12-05",
+  "book": "DraftKings",
+  "source": "https://dknetwork.draftkings.com/2026/12/05/ufc-fight-night-adesanya-vs-kopylov-fight-card-odds-betting-splits/",
+  "bouts": [
+   {
+    "source_bout_id": "13245",
+    "fighters": [
+     "Israel Adesanya",
+     "Roman Kopylov"
+    ],
+    "moneyline": [
+     -170,
+     142
+    ],
+    "scorecards": {
+     "source": "https://www.ufcalendar.com/events/ufc-fight-night-2026-12-05/israel-adesanya-vs-roman-kopylov",
+     "judges": [
+      {
+       "name": "Vito Paolillo",
+       "rounds": [
+        [
+         10,
+         9
+        ],
+        [
+         9,
+         10
+        ],
+        [
+         9,
+         10
+        ],
+        [
+         9,
+         10
+        ],
+        [
+         9,
+         10
+        ]
+       ]
+      },
+      {
+       "name": "Sal D'Amato",
+       "rounds": [
+        [
+         10,
+         9
+        ],
+        [
+         9,
+         10
+        ],
+        [
+         10,
+         9
+        ],
+        [
+         9,
+         10
+        ],
+        [
+         9,
+         10
+        ]
+       ]
+      },
+      {
+       "name": "Cezary Wojciechowski",
+       "rounds": [
+        [
+         10,
+         9
+        ],
+        [
+         9,
+         10
+        ],
+        [
+         10,
+         9
+        ],
+        [
+         9,
+         10
+        ],
+        [
+         9,
+         10
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "source_bout_id": "13246",
+    "fighters": [
+     "Ian Machado Garry",
+     "Yaroslav Amosov"
+    ],
+    "moneyline": [
+     -148,
+     124
+    ]
+   },
+   {
+    "source_bout_id": "fight-night-december-05-2026-gabriel-santos-luke-riley",
+    "fighters": [
+     "Luke Riley",
+     "Gabriel Santos"
+    ],
+    "moneyline": [
+     -120,
+     100
+    ]
+   },
+   {
+    "source_bout_id": "13248",
+    "fighters": [
+     "Levan Chokheli",
+     "Islam Dulatov"
+    ],
+    "moneyline": [
+     136,
+     -162
+    ],
+    "scorecards": {
+     "source": "https://www.ufcalendar.com/events/ufc-fight-night-2026-12-05/levan-chokheli-vs-islam-dulatov",
+     "judges": [
+      {
+       "name": "Scott Manhardt",
+       "rounds": [
+        [
+         9,
+         10
+        ],
+        [
+         9,
+         10
+        ],
+        [
+         10,
+         9
+        ]
+       ]
+      },
+      {
+       "name": "David Lethaby",
+       "rounds": [
+        [
+         10,
+         9
+        ],
+        [
+         10,
+         9
+        ],
+        [
+         10,
+         9
+        ]
+       ]
+      },
+      {
+       "name": "Cezary Wojciechowski",
+       "rounds": [
+        [
+         9,
+         10
+        ],
+        [
+         10,
+         9
+        ],
+        [
+         10,
+         9
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "source_bout_id": "13249",
+    "fighters": [
+     "Mairon Santos",
+     "Akbar Abdullaev"
+    ],
+    "moneyline": [
+     250,
+     -310
+    ]
+   },
+   {
+    "source_bout_id": "13250",
+    "fighters": [
+     "Magomed Tuchalov",
+     "Ion Cutelaba"
+    ],
+    "moneyline": [
+     -185,
+     154
+    ]
+   },
+   {
+    "source_bout_id": "13252",
+    "fighters": [
+     "Uran Satybaldiev",
+     "Ivan Gnizditskiy"
+    ],
+    "moneyline": [
+     -148,
+     124
+    ]
+   },
+   {
+    "source_bout_id": "13256",
+    "fighters": [
+     "Abdul Hussein",
+     "Hecher Sosa"
+    ],
+    "moneyline": [
+     -205,
+     170
+    ]
+   },
+   {
+    "source_bout_id": "fight-night-december-05-2026-elves-brener-mateusz-rebecki",
+    "fighters": [
+     "Mateusz Rebecki",
+     "Elves Brener"
+    ],
+    "moneyline": [
+     -142,
+     120
+    ]
+   },
+   {
+    "source_bout_id": "13255",
+    "fighters": [
+     "Modestino Rodrigues",
+     "Matthieu Duclos"
+    ],
+    "moneyline": [
+     100,
+     -120
+    ]
+   },
+   {
+    "source_bout_id": "13251",
+    "fighters": [
+     "Bruno Silva",
+     "Jafel Filho"
+    ],
+    "moneyline": [
+     110,
+     -130
+    ]
+   },
+   {
+    "source_bout_id": "13254",
+    "fighters": [
+     "Pavel Andrusca",
+     "Mahammadali Osmanli"
+    ],
+    "moneyline": [
+     -130,
+     110
+    ]
+   },
+   {
+    "source_bout_id": "13253",
+    "fighters": [
+     "Marco Tulio",
+     "JunYong Park"
+    ],
+    "moneyline": [
+     -192,
+     160
+    ],
+    "scorecards": {
+     "source": "https://www.ufcalendar.com/events/ufc-fight-night-2026-12-05/marco-tulio-vs-junyong-park",
+     "judges": [
+      {
+       "name": "David Lethaby",
+       "rounds": [
+        [
+         9,
+         10
+        ],
+        [
+         10,
+         9
+        ],
+        [
+         9,
+         10
+        ]
+       ]
+      },
+      {
+       "name": "Scott Manhardt",
+       "rounds": [
+        [
+         10,
+         9
+        ],
+        [
+         10,
+         9
+        ],
+        [
+         9,
+         10
+        ]
+       ]
+      },
+      {
+       "name": "Vito Paolillo",
+       "rounds": [
+        [
+         9,
+         10
+        ],
+        [
+         10,
+         9
+        ],
+        [
+         9,
+         10
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "source_bout_id": "13304",
+    "fighters": [
+     "Anvarbek Daniyalbekov",
+     "Robert Bryczek"
+    ],
+    "moneyline": [
+     -290,
+     235
+    ]
+   }
+  ]
+ }
+]

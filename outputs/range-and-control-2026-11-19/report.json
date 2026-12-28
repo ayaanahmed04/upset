@@ -1,0 +1,429 @@
+{
+  "generated_utc": "2026-11-19T23:42:42.871474+00:00",
+  "inputs": {
+    "data/processed/forecast_adjustment_2026_11_19_v1/manifest.json": "085c187845ca01f261080570f6c4f16fa765d733a9b41176f8c160732a4b4660",
+    "data/processed/forecast_adjustment_2026_11_19_v1/forecasts.jsonl": "cc60d76d86af011c266b676f53d408f1cc9908342280ee28d07e319d24b9372a",
+    "data/processed/research_2026_11_10_reviewed_v3/upset.sqlite": "622e9bff6dcf9794797f943131a0dc45b5f5acc6c9c15bf1773129e0abb5d58f",
+    "data/processed/overall_rating_v5_1_2026_11_10_reviewed_v3/forecasts.jsonl": "ed5422fe49ae9501e0658b7c897402d38e3382411f4bb7e8d8b83871642eeca7"
+  },
+  "fit_bouts": 2702,
+  "fit_matching": 148,
+  "weights": {
+    "rule_only": {
+      "matchup": 0.16920775147544226
+    },
+    "separate": {
+      "edge": 0.10130429846791243,
+      "opponent_low_control": -0.041003510912630534
+    },
+    "combined": {
+      "edge": 0.042837789143008446,
+      "opponent_low_control": -0.06125713697163806,
+      "matchup": 0.15031377727727485
+    }
+  },
+  "comparison": {
+    "all": {
+      "base": {
+        "bouts": 3177,
+        "log_loss": 0.63713,
+        "brier": 0.22341,
+        "accuracy": 0.6308
+      },
+      "rule_only": {
+        "bouts": 3177,
+        "log_loss": 0.63686,
+        "brier": 0.22333,
+        "accuracy": 0.6336
+      },
+      "separate": {
+        "bouts": 3177,
+        "log_loss": 0.63749,
+        "brier": 0.2236,
+        "accuracy": 0.6289
+      },
+      "combined": {
+        "bouts": 3177,
+        "log_loss": 0.63747,
+        "brier": 0.22362,
+        "accuracy": 0.6292
+      },
+      "rule_vs_base_95pct": [
+        -0.0012,
+        0.0006
+      ],
+      "interaction_vs_separate_95pct": [
+        -0.0005,
+        0.0005
+      ]
+    },
+    "matching": {
+      "base": {
+        "bouts": 378,
+        "log_loss": 0.60391,
+        "brier": 0.20876,
+        "accuracy": 0.6349
+      },
+      "rule_only": {
+        "bouts": 378,
+        "log_loss": 0.60161,
+        "brier": 0.20812,
+        "accuracy": 0.6587
+      },
+      "separate": {
+        "bouts": 378,
+        "log_loss": 0.602,
+        "brier": 0.20809,
+        "accuracy": 0.6481
+      },
+      "combined": {
+        "bouts": 378,
+        "log_loss": 0.60183,
+        "brier": 0.20821,
+        "accuracy": 0.6667
+      },
+      "rule_vs_base_95pct": [
+        -0.0099,
+        0.0052
+      ],
+      "interaction_vs_separate_95pct": [
+        -0.0041,
+        0.0037
+      ],
+      "range_fighter": {
+        "y": 0.6349206349206349,
+        "base": 0.6029105476190476,
+        "rule_only": 0.6395721809229602,
+        "wins": 240
+      }
+    },
+    "matching_2019_22": {
+      "base": {
+        "bouts": 178,
+        "log_loss": 0.60023,
+        "brier": 0.20754,
+        "accuracy": 0.618
+      },
+      "rule_only": {
+        "bouts": 178,
+        "log_loss": 0.59792,
+        "brier": 0.20722,
+        "accuracy": 0.6629
+      },
+      "separate": {
+        "bouts": 178,
+        "log_loss": 0.59868,
+        "brier": 0.20716,
+        "accuracy": 0.6517
+      },
+      "combined": {
+        "bouts": 178,
+        "log_loss": 0.59871,
+        "brier": 0.20753,
+        "accuracy": 0.6573
+      },
+      "rule_vs_base_95pct": [
+        -0.013,
+        0.0086
+      ],
+      "interaction_vs_separate_95pct": [
+        -0.0055,
+        0.0056
+      ],
+      "range_fighter": {
+        "y": 0.6348314606741573,
+        "base": 0.6025333707865168,
+        "rule_only": 0.6396376118939282,
+        "wins": 113
+      }
+    },
+    "matching_2023_on": {
+      "base": {
+        "bouts": 200,
+        "log_loss": 0.60718,
+        "brier": 0.20985,
+        "accuracy": 0.65
+      },
+      "rule_only": {
+        "bouts": 200,
+        "log_loss": 0.60489,
+        "brier": 0.20892,
+        "accuracy": 0.655
+      },
+      "separate": {
+        "bouts": 200,
+        "log_loss": 0.60497,
+        "brier": 0.20891,
+        "accuracy": 0.645
+      },
+      "combined": {
+        "bouts": 200,
+        "log_loss": 0.6046,
+        "brier": 0.20881,
+        "accuracy": 0.675
+      },
+      "rule_vs_base_95pct": [
+        -0.0135,
+        0.0084
+      ],
+      "interaction_vs_separate_95pct": [
+        -0.0062,
+        0.0052
+      ],
+      "range_fighter": {
+        "y": 0.635,
+        "base": 0.603246235,
+        "rule_only": 0.6395139473587986,
+        "wins": 127
+      }
+    }
+  },
+  "examples": [
+    {
+      "fighters": [
+        "Jiri Prochazka",
+        "Navajo Stirling"
+      ],
+      "cutoff": "2026-11-21",
+      "profile": [
+        {
+          "minutes": 92.3,
+          "distance_margin": 0.15167930660888407,
+          "control_share": 0.12170458649331889
+        },
+        {
+          "minutes": 65.4,
+          "distance_margin": 2.599388379204893,
+          "control_share": 0.1875637104994903
+        }
+      ],
+      "diff": {
+        "edge": -1,
+        "opponent_low_control": 0,
+        "matchup": -1
+      },
+      "base": 0.3077,
+      "rule_only": 0.27287157350465113
+    },
+    {
+      "fighters": [
+        "Aljamain Sterling",
+        "Kevin Vallejos"
+      ],
+      "cutoff": "2026-11-21",
+      "profile": [
+        {
+          "minutes": 330.6666666666667,
+          "distance_margin": 1.1310483870967742,
+          "control_share": 0.33130040322580645
+        },
+        null
+      ],
+      "diff": {
+        "edge": 0,
+        "opponent_low_control": 0,
+        "matchup": 0
+      },
+      "base": 0.3718,
+      "rule_only": 0.3718
+    },
+    {
+      "fighters": [
+        "Dan Hooker",
+        "Brian Ortega"
+      ],
+      "cutoff": "2026-11-21",
+      "profile": [
+        {
+          "minutes": 245.71666666666667,
+          "distance_margin": 0.2075561283320898,
+          "control_share": 0.17364172827782676
+        },
+        {
+          "minutes": 193.33333333333334,
+          "distance_margin": -2.1,
+          "control_share": 0.08603448275862069
+        }
+      ],
+      "diff": {
+        "edge": 1,
+        "opponent_low_control": 0,
+        "matchup": 1
+      },
+      "base": 0.446,
+      "rule_only": 0.488092755937818
+    },
+    {
+      "fighters": [
+        "Kyoji Horiguchi",
+        "Asu Almabayev"
+      ],
+      "cutoff": "2026-11-21",
+      "profile": [
+        {
+          "minutes": 152.63333333333333,
+          "distance_margin": 0.995850622406639,
+          "control_share": 0.21729635291548374
+        },
+        {
+          "minutes": 104.36666666666666,
+          "distance_margin": 0.0,
+          "control_share": 0.48914084956882786
+        }
+      ],
+      "diff": {
+        "edge": 0,
+        "opponent_low_control": 0,
+        "matchup": 0
+      },
+      "base": 0.4607,
+      "rule_only": 0.46069999999999994
+    },
+    {
+      "fighters": [
+        "Jared Cannonier",
+        "Ikram Aliskerov"
+      ],
+      "cutoff": "2026-11-21",
+      "profile": [
+        {
+          "minutes": 293.01666666666665,
+          "distance_margin": -0.4436607701495933,
+          "control_share": 0.12428189522780274
+        },
+        {
+          "minutes": 41.0,
+          "distance_margin": 1.0,
+          "control_share": 0.3796747967479675
+        }
+      ],
+      "diff": {
+        "edge": -1,
+        "opponent_low_control": -1,
+        "matchup": -1
+      },
+      "base": 0.1354,
+      "rule_only": 0.11678424273877798
+    },
+    {
+      "fighters": [
+        "Aleksandre Topuria",
+        "Santiago Luna"
+      ],
+      "cutoff": "2026-11-21",
+      "profile": [
+        {
+          "minutes": 30.0,
+          "distance_margin": 0.2,
+          "control_share": 0.24555555555555555
+        },
+        {
+          "minutes": 32.666666666666664,
+          "distance_margin": 1.4081632653061225,
+          "control_share": 0.1653061224489796
+        }
+      ],
+      "diff": {
+        "edge": -1,
+        "opponent_low_control": 1,
+        "matchup": 0
+      },
+      "base": 0.4472,
+      "rule_only": 0.44719999999999993
+    },
+    {
+      "fighters": [
+        "Shamil Gaziev",
+        "Tallison Teixeira"
+      ],
+      "cutoff": "2026-11-21",
+      "profile": [
+        {
+          "minutes": 55.56666666666667,
+          "distance_margin": -2.6634673065386925,
+          "control_share": 0.4034193161367726
+        },
+        null
+      ],
+      "diff": {
+        "edge": 0,
+        "opponent_low_control": 0,
+        "matchup": 0
+      },
+      "base": 0.5333,
+      "rule_only": 0.5333
+    },
+    {
+      "fighters": [
+        "Amir Albazi",
+        "Alessandro Costa"
+      ],
+      "cutoff": "2026-11-21",
+      "profile": [
+        {
+          "minutes": 101.48333333333333,
+          "distance_margin": -1.6061750697979964,
+          "control_share": 0.24273279684677287
+        },
+        {
+          "minutes": 70.35,
+          "distance_margin": 0.0,
+          "control_share": 0.09357972044539209
+        }
+      ],
+      "diff": {
+        "edge": 0,
+        "opponent_low_control": 1,
+        "matchup": 0
+      },
+      "base": 0.3531,
+      "rule_only": 0.3531
+    },
+    {
+      "fighters": [
+        "Jake Matthews",
+        "Tahir Abdullayev"
+      ],
+      "cutoff": "2026-11-21",
+      "profile": [
+        {
+          "minutes": 275.68333333333334,
+          "distance_margin": 0.5332204824375794,
+          "control_share": 0.2643733752493803
+        },
+        null
+      ],
+      "diff": {
+        "edge": 0,
+        "opponent_low_control": 0,
+        "matchup": 0
+      },
+      "base": 0.5543,
+      "rule_only": 0.5543
+    },
+    {
+      "fighters": [
+        "Stephen Thompson",
+        "Charles Radtke"
+      ],
+      "cutoff": "2026-11-14",
+      "profile": [
+        {
+          "minutes": 319.51666666666665,
+          "distance_margin": 1.539825778519639,
+          "control_share": 0.06040373480778259
+        },
+        {
+          "minutes": 60.333333333333336,
+          "distance_margin": -0.03314917127071823,
+          "control_share": 0.5138121546961326
+        }
+      ],
+      "diff": {
+        "edge": 1,
+        "opponent_low_control": -1,
+        "matchup": 0
+      }
+    }
+  ]
+}

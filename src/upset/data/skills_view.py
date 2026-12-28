@@ -7,8 +7,9 @@ opponent-adjusted and built only from recorded UFC fights. Descriptive, not a pr
 
 import json
 import math
-from bisect import bisect_left
 from pathlib import Path
+
+from upset.data import profile_skill_rates as rates
 
 # Each skill blends related measurements from the model (side, key, weight), so one narrow stat does not
 # decide it: power counts knockdowns and KO/TKO wins, submissions count attempts and submission wins.
@@ -40,7 +41,7 @@ def division_index(label):
 
 
 class SkillProfiles:
-    def __init__(self, path, women=frozenset(), divisions=None):
+    def __init__(self, path, women=frozenset(), divisions=None, db=None, finishes=None, recent_rows=()):
         self.women = women
         self.divisions = divisions or {}
         data = json.loads(Path(path).read_text())
@@ -51,8 +52,45 @@ class SkillProfiles:
                 values = [f[side][key][0] for f in self.fighters.values()]
                 mean = sum(values) / len(values)
                 self.scale[(side, key)] = (mean, math.sqrt(sum((v - mean) ** 2 for v in values) / len(values)) or 1.0)
-        self.sorted = [sorted(self._blend(f, parts) for f in self.fighters.values()) for parts, _, _ in SKILLS]
-        self.shape = {uid: self._vector(f) for uid, f in self.fighters.items()}
+        models = {}
+        power, evidence = {}, {}
+        self.grade_version = 2
+        if db is not None:
+            rows = rates.observations(db, finishes) + list(recent_rows)
+            models = {key: rates.fit(rows, key) for key in rates.FIELDS}
+            if finishes:
+                fit = rates.fit(rows, "strike_finishes", rates.FINISH_SETTINGS)
+                if fit is not None and models["knockdowns"] is not None:
+                    power, evidence = rates.power_profiles(rows, models["knockdowns"], fit, self.fighters)
+                    self.grade_version = 3
+        self.skills = {uid: [] for uid in self.fighters}
+        adjusted = {
+            1: ("striking", "defense", "Significant strikes avoided per opponent attempt, adjusted for opponent accuracy and weight class"),
+            2: ("knockdowns", "offense", "Knockdowns per significant strike landed, adjusted for opponent durability and weight class"),
+            3: ("knockdowns", "defense", "Resistance to knockdowns per significant strike absorbed, adjusted for opponent power and weight class"),
+            5: ("takedowns", "defense", "Takedowns stopped per opponent attempt, adjusted for opponent wrestling and weight class"),
+        }
+        for i, (parts, label, about) in enumerate(SKILLS):
+            counts = [None] * len(self.fighters)
+            if i == 2 and power:
+                about = ("How often a fighter wins by strikes, with knockdowns per significant strike landed "
+                         "as a second signal. Both account for opponents and weight class")
+                means, deviations, counts = zip(*(power[uid] for uid in self.fighters))
+            elif i in adjusted and models.get(adjusted[i][0]) is not None:
+                key, role, about = adjusted[i]
+                model = models[key]
+                effects = getattr(model, role)
+                means, deviations, counts = zip(*(effects.get(uid, (0., model.prior_sd, 0))
+                                                  for uid in self.fighters))
+            else:
+                means = [self._blend(f, parts) for f in self.fighters.values()]
+                deviations = [self._blend(f, parts, 1) - mean for f, mean in zip(self.fighters.values(), means)]
+            for uid, (point, low, high), count in zip(self.fighters, rates.ranked(means, deviations), counts):
+                self.skills[uid].append({"label": label, "about": about, "percentile": int(point),
+                                         "low": int(low), "high": int(high), "opportunities": count})
+                if i == 2 and power:
+                    self.skills[uid][-1]["evidence"] = evidence[uid]
+        self.shape = {uid: [k["percentile"] for k in skills] for uid, skills in self.skills.items()}
         self.style = {uid: [w * self._blend(f, parts) for w, parts in STYLE] for uid, f in self.fighters.items()}
 
     def _z(self, f, side, key, shift=0.0):
@@ -62,14 +100,6 @@ class SkillProfiles:
     def _blend(self, f, parts, shift=0.0):
         """Weighted mix of standardized measurements (each in league standard deviations)."""
         return sum(weight * self._z(f, side, key, shift) for side, key, weight in parts)
-
-    def _pct(self, index, value):
-        values = self.sorted[index]
-        return round(100 * bisect_left(values, value) / len(values))
-
-    def _vector(self, f):
-        """Percentile on each skill, so no single noisy skill dominates the comparison."""
-        return [self._pct(i, self._blend(f, parts)) for i, (parts, _, _) in enumerate(SKILLS)]
 
     def _similar(self, uid, f):
         mine_div = division_index(self.divisions.get(uid))
@@ -94,11 +124,7 @@ class SkillProfiles:
         if f is None:
             return {"status": "unavailable",
                     "message": f"Skill profiles cover fighters with {MIN_FIGHTS}+ UFC fights who fought in the last two years."}
-        skills = []
-        for i, (parts, label, about) in enumerate(SKILLS):
-            skills.append({"label": label, "about": about, "percentile": self._pct(i, self._blend(f, parts)),
-                           "low": self._pct(i, self._blend(f, parts, -1)), "high": self._pct(i, self._blend(f, parts, 1))})
-        return {"status": "available", "fights": f["fights"], "compared_with": len(self.fighters), "skills": skills,
+        return {"status": "available", "fights": f["fights"], "compared_with": len(self.fighters), "skills": self.skills[uid], "grade_version": self.grade_version,
                 "similar": self._similar(uid, f),
                 "label": "Opponent-adjusted skills from recorded UFC fights, ranked among active fighters. "
-                         "The band shows how sure the estimate is. A description, not a prediction."}
+                         "Ranks account for uncertainty in both fighters. Ranges are approximate."}

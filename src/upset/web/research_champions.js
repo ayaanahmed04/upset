@@ -32,6 +32,8 @@ function championBadges(r) {
       '. Title status is independent of the L3/L5/L10 stat window.',
     text:title.division + ' ' + title.label
   }));
+  if (status.bmf_win) badges.push(h('a',{class:'badge champion-status',href:fightUrl(status.bmf_win.fight_id),
+    text:'Won BMF title · '+status.bmf_win.date}));
   if (!titles.length && status.pending_review && status.pending_divisions.includes(r.summary.division)) {
     badges.push(h('span', {class:'badge',text:'Title status under review',
       title:'A new or amended championship result needs verification.'}));

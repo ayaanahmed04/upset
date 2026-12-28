@@ -1,0 +1,364 @@
+{
+  "event": {
+    "slug": "ufc-fight-night-december-05-2026",
+    "name": "UFC Fight Night",
+    "headline": "Adesanya vs Magomedov",
+    "date": "2026-12-05",
+    "venue": "The Venue, Riyadh Saudi Arabia",
+    "starts_at": "2026-12-05T15:00:00.000Z",
+    "source_url": "https://www.ufc.com/event/ufc-fight-night-december-05-2026",
+    "schedule_reviewed_on": "2026-11-23",
+    "schedule_source": "Cito API",
+    "status": "scheduled"
+  },
+  "observed_date_local": "2026-11-25",
+  "bouts": [
+    {
+      "names": [
+        "Shara Magomedov",
+        "Israel Adesanya"
+      ],
+      "ids": [
+        "4bd721bc-ce08-489c-b26a-423fc66f83ed",
+        "6c244fea-8d06-4753-9481-2f5089510fc6"
+      ],
+      "division": "Middleweight",
+      "rounds": 5,
+      "group": "Main card",
+      "status": "scheduled",
+      "grade_gap": 1,
+      "revision": "5.3",
+      "probabilities": [
+        0.5882315598622672,
+        0.41176844013773284
+      ],
+      "factors": {
+        "v5_1": 0.4616,
+        "ages": [
+          32,
+          37
+        ],
+        "heavy_division": false,
+        "age_effect": 0.1387,
+        "start_effect": -0.0037,
+        "prior_market_effect": -0.0103
+      },
+      "market": {
+        "fighter_ids": [
+          "4bd721bc-ce08-489c-b26a-423fc66f83ed",
+          "6c244fea-8d06-4753-9481-2f5089510fc6"
+        ],
+        "probabilities": [
+          0.4156,
+          0.5844
+        ],
+        "american": [
+          "+130",
+          "-154"
+        ],
+        "books": 5,
+        "observed": "2026-11-10"
+      }
+    },
+    {
+      "names": [
+        "Yaroslav Amosov",
+        "Ian Machado Garry"
+      ],
+      "ids": [
+        "9dad8aa9-80a7-47e6-920f-9906936f502e",
+        "e53e654c-4667-480f-8895-3ab5a85c9751"
+      ],
+      "division": "Welterweight",
+      "rounds": 3,
+      "group": "Main card",
+      "status": "scheduled",
+      "grade_gap": null,
+      "revision": "5.3",
+      "probabilities": [
+        0.6992528684427047,
+        0.30074713155729527
+      ],
+      "factors": {
+        "v5_1": 0.5456,
+        "ages": [
+          33,
+          29
+        ],
+        "heavy_division": false,
+        "age_effect": -0.0359,
+        "start_effect": 0.1243,
+        "prior_market_effect": 0.0675
+      },
+      "market": null
+    },
+    {
+      "names": [
+        "Mario Pinto",
+        "Serghei Spivac"
+      ],
+      "ids": [
+        "c4bd5f43-a038-47df-96d6-3c563c231a84",
+        "e09f84a5-06e0-489c-ae99-02b74a31a72d"
+      ],
+      "division": "Heavyweight",
+      "rounds": 3,
+      "group": "Main card",
+      "status": "scheduled",
+      "grade_gap": null,
+      "revision": "5.3",
+      "probabilities": [
+        0.8031693339312839,
+        0.19683066606871613
+      ],
+      "factors": {
+        "v5_1": 0.7912,
+        "ages": [
+          28,
+          31
+        ],
+        "heavy_division": true,
+        "age_effect": 0.0,
+        "start_effect": 0.0008,
+        "prior_market_effect": 0.0223
+      },
+      "market": null
+    },
+    {
+      "names": [
+        "Islam Dulatov",
+        "Levan Chokheli"
+      ],
+      "ids": [
+        "08076676-4f30-41ae-a440-778d62e0728e",
+        "ae81bf09-ff4f-4bd3-9453-0cdbf95d0ff5"
+      ],
+      "division": "Welterweight",
+      "rounds": 3,
+      "group": "Main card",
+      "status": "scheduled",
+      "grade_gap": null,
+      "revision": "5.3",
+      "probabilities": [
+        0.35365684597172004,
+        0.64634315402828
+      ],
+      "factors": {
+        "v5_1": 0.4933,
+        "ages": [
+          28,
+          null
+        ],
+        "heavy_division": false,
+        "age_effect": 0.0,
+        "start_effect": -0.0863,
+        "prior_market_effect": -0.0536
+      },
+      "market": null
+    },
+    {
+      "names": [
+        "Akbar Abdullaev",
+        "Mairon Santos"
+      ],
+      "ids": [
+        null,
+        "0c41f9e5-290c-4f8f-9196-e80d0030a375"
+      ],
+      "division": "Lightweight",
+      "rounds": 3,
+      "group": "Main card",
+      "status": "scheduled",
+      "grade_gap": null,
+      "revision": null,
+      "probabilities": null,
+      "factors": null,
+      "market": null
+    },
+    {
+      "names": [
+        "Ion Cutelaba",
+        "Magomed Tuchalov"
+      ],
+      "ids": [
+        "029560ea-cbae-4843-a3a7-54810ad4d5f6",
+        "1ad2b6ff-70ac-4638-b925-adc050c9e8ca"
+      ],
+      "division": "Light Heavyweight",
+      "rounds": 3,
+      "group": "Main card",
+      "status": "scheduled",
+      "grade_gap": null,
+      "revision": "5.3",
+      "probabilities": [
+        0.3400885952313245,
+        0.6599114047686755
+      ],
+      "factors": {
+        "v5_1": 0.4999,
+        "ages": [
+          32,
+          null
+        ],
+        "heavy_division": true,
+        "age_effect": -0.0123,
+        "start_effect": -0.0767,
+        "prior_market_effect": -0.0709
+      },
+      "market": null
+    },
+    {
+      "names": [
+        "Jafel Filho",
+        "Bruno Silva"
+      ],
+      "ids": [
+        "8d3a092d-7fbc-4159-9334-d0634c6b5a2b",
+        null
+      ],
+      "division": "Flyweight",
+      "rounds": 3,
+      "group": "Prelims",
+      "status": "scheduled",
+      "grade_gap": null,
+      "revision": null,
+      "probabilities": null,
+      "factors": null,
+      "market": null
+    },
+    {
+      "names": [
+        "Ivan Gnizditskiy",
+        "Uran Satybaldiev"
+      ],
+      "ids": [
+        "c58e6389-ee4f-4d8e-b67c-463ab8ed110c",
+        "bf7f9019-fea3-4a6b-b3be-98c6ba918978"
+      ],
+      "division": "Light Heavyweight",
+      "rounds": 3,
+      "group": "Prelims",
+      "status": "scheduled",
+      "grade_gap": null,
+      "revision": null,
+      "probabilities": null,
+      "factors": null,
+      "market": null
+    },
+    {
+      "names": [
+        "JunYong Park",
+        "Marco Tulio"
+      ],
+      "ids": [
+        "c6f214e6-cb09-4ba5-bfa7-0a2634e98016",
+        "d6af94e3-c4e3-494f-8ee6-8b16d66dad56"
+      ],
+      "division": "Middleweight",
+      "rounds": 3,
+      "group": "Prelims",
+      "status": "scheduled",
+      "grade_gap": null,
+      "revision": "5.3",
+      "probabilities": [
+        0.3665300245526641,
+        0.6334699754473359
+      ],
+      "factors": {
+        "v5_1": 0.4846,
+        "ages": [
+          35,
+          32
+        ],
+        "heavy_division": false,
+        "age_effect": -0.094,
+        "start_effect": -0.0033,
+        "prior_market_effect": -0.0215
+      },
+      "market": null
+    },
+    {
+      "names": [
+        "Mahammadali Osmanli",
+        "Pavel Andrusca"
+      ],
+      "ids": [
+        "f2754245-5d28-4a5a-a4e0-af8ed3da5317",
+        "0920a854-92e6-4ccb-a92e-fe90639649e9"
+      ],
+      "division": "Bantamweight",
+      "rounds": 3,
+      "group": "Prelims",
+      "status": "scheduled",
+      "grade_gap": null,
+      "revision": "5.3",
+      "probabilities": [
+        0.40301994989431633,
+        0.5969800501056837
+      ],
+      "factors": {
+        "v5_1": 0.3629,
+        "ages": [
+          null,
+          null
+        ],
+        "heavy_division": false,
+        "age_effect": 0.0,
+        "start_effect": 0.0155,
+        "prior_market_effect": 0.0182
+      },
+      "market": null
+    },
+    {
+      "names": [
+        "Matthieu Duclos",
+        "Modestino Rodrigues"
+      ],
+      "ids": [
+        "c0fb04c6-8e3a-4798-b77a-f1118c005fe9",
+        null
+      ],
+      "division": "Middleweight",
+      "rounds": 3,
+      "group": "Prelims",
+      "status": "scheduled",
+      "grade_gap": null,
+      "revision": null,
+      "probabilities": null,
+      "factors": null,
+      "market": null
+    },
+    {
+      "names": [
+        "Hecher Sosa",
+        "Abdul Hussein"
+      ],
+      "ids": [
+        "e08d8d22-1f7a-40e6-ae69-e4b539a11688",
+        "d6ee5ff4-430f-45a0-98af-a91c80b13911"
+      ],
+      "division": "Bantamweight",
+      "rounds": 3,
+      "group": "Prelims",
+      "status": "scheduled",
+      "grade_gap": null,
+      "revision": "5.3",
+      "probabilities": [
+        0.29568226643349554,
+        0.7043177335665045
+      ],
+      "factors": {
+        "v5_1": 0.3872,
+        "ages": [
+          31,
+          null
+        ],
+        "heavy_division": false,
+        "age_effect": 0.0,
+        "start_effect": -0.0834,
+        "prior_market_effect": -0.0135
+      },
+      "market": null
+    }
+  ]
+}

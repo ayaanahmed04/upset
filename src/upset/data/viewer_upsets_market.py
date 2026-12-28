@@ -8,6 +8,8 @@ said going in, and how many of them UPSET saw coming.
 import json
 from datetime import date, timedelta
 
+from upset.data.audit_cito_archive import _name
+from upset.data.build_market_odds import american, fair
 from upset.data.viewer_events import reviewed_bout
 
 LIST_LIMIT = 60
@@ -22,23 +24,17 @@ def side(estimate, fighter, day):
             "prior_bouts": grade.get("bouts", 0) if available else 0}
 
 
-def american(decimal):
-    if decimal >= 2:
-        return "+" + str(round((decimal - 1) * 100))
-    return "-" + str(round(100 / (decimal - 1)))
-
-
 def results_only_entries(historical, record):
     """Recent cards known only from official results (statistics not imported yet), priced from the line
     frozen with UPSET's locked picks. The locked pick is also what UPSET said before the fight."""
     locked = {}
     for event in (record or {}).get("events", []):
         for pick in event.get("picks", []):
-            locked[frozenset(f["id"] for f in pick["fighters"])] = (pick, event)
+            locked[event["event"]["slug"], frozenset(f["id"] for f in pick["fighters"])] = (pick, event)
     out = []
     for key, bout in (historical or {}).get("bouts", {}).items():
-        found = locked.get(frozenset(f["id"] for f in bout["fighters"]))
-        if found is None or not found[0].get("market") or found[1]["event"]["slug"] != bout["event"]["slug"]:
+        found = locked.get((bout["event"]["slug"], frozenset(f["id"] for f in bout["fighters"])))
+        if found is None or not found[0].get("market") or found[1]["event"]["date"] != bout["date"]:
             continue
         pick, event = found
         order = [f["id"] for f in pick["fighters"]]
@@ -58,10 +54,79 @@ def results_only_entries(historical, record):
     return out
 
 
+def matched_scorecards(sheet, bout, order, won):
+    """Publish staged round cards only if each named card agrees with its reviewed total."""
+    if sheet is None:
+        return None
+    totals = {_name(name): [int(p) for p in total.split("-")]
+              for name, total in zip(bout["judges"], bout["scorecards"], strict=True)}
+    judges = sheet["judges"]
+    if len(judges) != 3 or {_name(j["name"]) for j in judges} != set(totals):
+        raise ValueError("Tracker scorecard judges differ from reviewed totals.")
+    output = []
+    for judge in judges:
+        rounds = judge["rounds"]
+        if len(rounds) != bout["round"] or any(
+                len(p) != 2 or any(type(n) is not int or not 0 <= n <= 10 for n in p) for p in rounds):
+            raise ValueError("Tracker scorecard round rows are incomplete or invalid.")
+        oriented = [[p[i] for i in order] for p in rounds]
+        total = list(map(sum, zip(*oriented)))
+        if total != totals[_name(judge["name"])]:
+            raise ValueError("Tracker scorecard round scores disagree with the reviewed total.")
+        output.append({"name": judge["name"], "rounds": [p[::1 if won == 0 else -1] for p in oriented]})
+    return {"judges": output, "source": sheet["source"], "official_source": bout["scorecard_source"]}
+
+
+def reviewed_market_entries(historical, reviews):
+    """Join published prices by reviewed event, provider bout ID and both fighter names."""
+    out = []
+    for review in reviews:
+        event = historical.get("events", {}).get(review["slug"])
+        if event is None:
+            continue
+        if event["date"] != review["date"]:
+            raise ValueError("Tracker odds review date differs from the reviewed event.")
+        by_source = {bout["source_bout_id"]: bout for bout in event["bouts"] if "source_bout_id" in bout}
+        seen = set()
+        for quote in review["bouts"]:
+            source_id = quote["source_bout_id"]
+            bout = by_source.get(source_id)
+            if not bout or source_id in seen:
+                raise ValueError("Tracker odds reference an unknown or duplicate bout.")
+            seen.add(source_id)
+            sides = [_name(f["name"]) for f in bout["fighters"]]
+            price_names = list(map(_name, quote["fighters"]))
+            if len(set(sides)) != 2 or set(sides) != set(price_names):
+                raise ValueError("Tracker odds participants differ from the reviewed result.")
+            order = [price_names.index(name) for name in sides]
+            lines = [quote["moneyline"][i] for i in order]
+            if any(type(odd) is not int or abs(odd) < 100 for odd in lines):
+                raise ValueError("Invalid moneyline in the tracker odds review.")
+            odds = [1 + (odd / 100 if odd > 0 else 100 / -odd) for odd in lines]
+            chance = fair(*odds)
+            if chance is None:
+                raise ValueError("Tracker odds fail the two-way price check.")
+            winner = next((i for i, fighter in enumerate(bout["fighters"])
+                           if fighter["id"] == bout.get("winner_id") and fighter["id"]), None)
+            if bout.get("identity_pending"):
+                winner = sides.index(_name(bout["winner_name"]))
+            if winner is None:
+                continue
+            key = bout.get("id") or f"{event['slug']}:pending:{source_id}"
+            result = {**bout, "outcome": "decisive", "winner_side": winner, "event_slug": event["slug"],
+                      "title": bool(bout.get("title")), "finish_round": bout["round"], "finish_time": bout["time"],
+                      "tracker_scorecards": matched_scorecards(quote.get("scorecards"), bout, order, winner)}
+            out.append({"id": key, "bout": result, "forecast_a": None,
+                        "market": {"fighter_ids": [f["id"] for f in bout["fighters"]], "probability_a": chance,
+                                   "american": [f"{odd:+d}" for odd in lines], "books": 1, "date": event["date"],
+                                   "basis": f"{review['book']} pre-fight preview", "source_url": review["source"]}})
+    return out
+
+
 def add_market_upsets(index, db, snapshot, market, estimate, extra=()):
     """Adds index["market"]: lists and counts for the market-based tracker. `extra` adds results-only bouts
     (see results_only_entries)."""
-    decided, upsets = 0, []
+    eligible, upsets = {}, []
     market = dict(market)
     extra_bouts, extra_forecast = {}, {}
     for item in extra:
@@ -81,19 +146,23 @@ def add_market_upsets(index, db, snapshot, market, estimate, extra=()):
             continue
         else:
             bout = reviewed_bout(payloads[fid], fid)
-        if bout["outcome"] != "decisive" or bout["winner_id"] is None:
+        if bout["outcome"] != "decisive":
             continue
-        decided += 1
         ids_ = [f["id"] for f in bout["fighters"]]
         if ids_ != entry["fighter_ids"]:
             continue
-        won = ids_.index(bout["winner_id"])
+        won = bout.get("winner_side")
+        if won is None:
+            if bout.get("winner_id") is None:
+                continue
+            won = ids_.index(bout["winner_id"])
+        eligible[fid] = entry
         chance = entry["probability_a"] if won == 0 else 1 - entry["probability_a"]
         if chance >= UPSET_LINE:
             continue
         forecast = snapshot.forecasts.get(fid)
         upset_chance = None
-        if fid in extra_forecast:
+        if extra_forecast.get(fid) is not None:
             upset_chance = extra_forecast[fid] if won == 0 else 1 - extra_forecast[fid]
         elif forecast is not None and bout["winner_id"] in forecast["fighter_ids"] and min(forecast["prior_decisive_bouts"]) >= 1:
             p = forecast["forecast"]
@@ -102,25 +171,32 @@ def add_market_upsets(index, db, snapshot, market, estimate, extra=()):
         winner = side(estimate, bout["fighters"][won], day)
         loser = side(estimate, bout["fighters"][1 - won], day)
         upsets.append({"id": fid, "date": day, "method": bout["method"], "title": bout["title"],
-                       "winner": winner, "opponent": loser,
+                       "winner": winner, "opponent": loser, "event_slug": bout.get("event_slug"),
+                       "identity_pending": bool(bout.get("identity_pending")),
+                       "finish_round": bout.get("finish_round") or bout.get("round"),
+                       "finish_time": bout.get("finish_time") or bout.get("time"),
+                       "scorecards": bout.get("tracker_scorecards"),
                        "gap": (loser["grade"] - winner["grade"]) if winner["grade"] is not None and loser["grade"] is not None else None,
                        "market_chance": round(chance, 4), "winner_line": entry["american"][won],
                        "favorite_line": entry["american"][1 - won], "market_basis": entry["basis"],
+                       "market_source_url": entry.get("source_url"), "forecast_source":
+                       "Saved pick" if extra_forecast.get(fid) is not None else "Historical replay" if upset_chance is not None else None,
                        "books": entry["books"], "upset_chance": None if upset_chance is None else round(upset_chance, 4),
                        "upset_saw_it": upset_chance is not None and upset_chance > .5})
     upsets.sort(key=lambda u: (u["date"], u["id"]), reverse=True)
     shocks = sorted(upsets, key=lambda u: (u["market_chance"], u["date"]))
-    latest = upsets[0]["date"] if upsets else None
+    latest = max((r["date"] for r in eligible.values()), default=None)
     recent_since = (date.fromisoformat(latest) - timedelta(days=364)).isoformat() if latest else None
     wins, chances = {}, {}
-    for fid, entry in market.items():
+    for entry in eligible.values():
         if recent_since and entry["date"] >= recent_since:
             p_a = entry["probability_a"]
             if min(p_a, 1 - p_a) < UPSET_LINE:
                 uid = entry["fighter_ids"][0 if p_a < .5 else 1]
-                chances[uid] = chances.get(uid, 0) + 1
+                if uid is not None:
+                    chances[uid] = chances.get(uid, 0) + 1
     for upset in upsets:
-        if recent_since and upset["date"] >= recent_since:
+        if upset["winner"]["id"] is not None and recent_since and upset["date"] >= recent_since:
             wins.setdefault(upset["winner"]["id"], []).append(upset)
     repeat = [{"fighter": rows[0]["winner"], "wins": len(rows), "opportunities": chances.get(uid, len(rows)),
                "recent_results": [{"id": r["id"], "date": r["date"], "opponent": r["opponent"], "winner_chance": r["market_chance"]}
@@ -129,7 +205,7 @@ def add_market_upsets(index, db, snapshot, market, estimate, extra=()):
     repeat.sort(key=lambda row: (-row["wins"], row["opportunities"], row["fighter"]["name"]))
     index["market"] = {
         "first": min((u["date"] for u in upsets), default=None), "latest": latest, "recent_since": recent_since,
-        "decided_bouts": decided, "upsets": len(upsets), "upset_line": UPSET_LINE,
+        "decided_bouts": len(eligible), "upsets": len(upsets), "upset_line": UPSET_LINE,
         "upset_saw_it": sum(u["upset_saw_it"] for u in upsets),
         "with_upset_forecast": sum(u["upset_chance"] is not None for u in upsets),
         "shocks": shocks[:LIST_LIMIT], "latest_upsets": upsets[:LIST_LIMIT],
@@ -139,7 +215,6 @@ def add_market_upsets(index, db, snapshot, market, estimate, extra=()):
         "repeat_winners": repeat[:8],
         "recent_shock": min((u for u in upsets if recent_since and u["date"] >= recent_since),
                             key=lambda u: u["market_chance"], default=None),
-        "source": "UFC Betting Odds Daily (Kaggle, CC0 public domain): one archived pre-fight line per bout for "
-                  "2010-2024 and the median of 20+ sportsbooks from the day before the fight for 2025-26, "
-                  "with the bookmaker margin removed."}
+        "source": "UFC Betting Odds Daily, saved pre-fight lines, and reviewed sportsbook previews. "
+                  "The bookmaker margin is removed in each case."}
     return index

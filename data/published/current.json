@@ -1,7 +1,10 @@
 {
- "historical_results": "data/processed/official_results_2026_11_16_v1",
- "updated_at": "2026-11-16T21:30:00Z",
- "note": "Written by Update UPSET.command; read by Start UPSET.command.",
- "rating_snapshot": "data/processed/overall_rating_v5_1_interim_2026_11_16_v1",
- "insights": "data/published/insights/insights_2026_11_16_v2"
+ "historical_results": "data/processed/official_results_2026_12_13_v1",
+ "updated_at": "2026-12-13T22:56:07.512529+00:00",
+ "note": "UFC 335 reviewed results, profile statistics, forecast grades and Dallas schedule.",
+ "rating_snapshot": "data/processed/overall_rating_v5_1_interim_2026_12_13_v1",
+ "insights": "data/published/insights/insights_2026_12_13_v2",
+ "round_profiles": "data/published/rounds/rounds_2026_12_13_v1",
+ "skill_profiles": "data/published/skills/skills_2026_12_13_v1.json",
+ "forecast_v6": "data/processed/forecast_v6_2026_12_28_v1"
 }

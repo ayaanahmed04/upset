@@ -1,0 +1,316 @@
+{
+ "version": "upset_published_grades_v1",
+ "slug": "ufc-335",
+ "picks_sha256": "d72db763d4cddeec2db9c43ed1470b51acdea48d7618e51bc37a3b504802eb81",
+ "graded_at": "2026-12-13T22:56:07Z",
+ "database": "research_2026_11_10_reviewed_v3",
+ "database_sha256": "622e9bff6dcf9794797f943131a0dc45b5f5acc6c9c15bf1773129e0abb5d58f",
+ "results": [
+  {
+   "order": 0,
+   "fighters": [
+    "b23f038d-6c50-48db-8112-0485813ca615",
+    "e0e10e1e-9482-4b06-a7c2-2c6bdb13e05a"
+   ],
+   "status": "graded",
+   "fight_id": "ufc:ufc-335:13",
+   "winner_id": "e0e10e1e-9482-4b06-a7c2-2c6bdb13e05a",
+   "method": "KO/TKO",
+   "round": 1,
+   "time": "0:58",
+   "correct": true,
+   "log_loss": 0.58196,
+   "brier": 0.19466,
+   "upset": false,
+   "published_market": {
+    "probabilities": [
+     0.593369754159424,
+     0.4066302458405761
+    ],
+    "book": "DraftKings",
+    "published_at": "2026-12-12T18:00:00+00:00",
+    "source_url": "https://dknetwork.draftkings.com/2026/12/12/ufc-335-oliveira-vs-lopes-fight-card-odds-betting-splits/"
+   },
+   "market": {
+    "correct": false,
+    "log_loss": 0.89985,
+    "brier": 0.35209
+   }
+  },
+  {
+   "order": 1,
+   "fighters": [
+    "bb826765-47c1-4238-9c17-f77e59518192",
+    "4acdfb7f-6cb9-4a8b-b4ff-496ca5dec879"
+   ],
+   "status": "graded",
+   "fight_id": "ufc:ufc-335:12",
+   "winner_id": "bb826765-47c1-4238-9c17-f77e59518192",
+   "method": "KO/TKO",
+   "round": 2,
+   "time": "2:28",
+   "correct": false,
+   "log_loss": 0.8169,
+   "brier": 0.31159,
+   "upset": true,
+   "published_market": {
+    "probabilities": [
+     0.3835616438356164,
+     0.6164383561643836
+    ],
+    "book": "DraftKings",
+    "published_at": "2026-12-12T18:00:00+00:00",
+    "source_url": "https://dknetwork.draftkings.com/2026/12/12/ufc-335-oliveira-vs-lopes-fight-card-odds-betting-splits/"
+   },
+   "market": {
+    "correct": false,
+    "log_loss": 0.95825,
+    "brier": 0.38
+   }
+  },
+  {
+   "order": 2,
+   "fighters": [
+    "30b06395-5469-42b4-884a-aad790f0ea27",
+    "4b6f0dbc-4752-47e7-874e-7fd7cc039289"
+   ],
+   "status": "graded",
+   "fight_id": "ufc:ufc-335:11",
+   "winner_id": "30b06395-5469-42b4-884a-aad790f0ea27",
+   "method": "Decision - Unanimous",
+   "round": 3,
+   "time": "5:00",
+   "correct": true,
+   "log_loss": 0.42786,
+   "brier": 0.12117,
+   "upset": false,
+   "published_market": {
+    "probabilities": [
+     0.6805555555555556,
+     0.3194444444444444
+    ],
+    "book": "DraftKings",
+    "published_at": "2026-12-12T18:00:00+00:00",
+    "source_url": "https://dknetwork.draftkings.com/2026/12/12/ufc-335-oliveira-vs-lopes-fight-card-odds-betting-splits/"
+   },
+   "market": {
+    "correct": true,
+    "log_loss": 0.38485,
+    "brier": 0.10204
+   }
+  },
+  {
+   "order": 3,
+   "fighters": [
+    "2f1e8b72-5466-4eee-acf2-34d5f32a460a",
+    "c3e2e8f2-7a6b-4034-9579-e8fc2234bed9"
+   ],
+   "status": "graded",
+   "fight_id": "ufc:ufc-335:10",
+   "winner_id": "c3e2e8f2-7a6b-4034-9579-e8fc2234bed9",
+   "method": "Decision - Unanimous",
+   "round": 3,
+   "time": "5:00",
+   "correct": false,
+   "log_loss": 0.82075,
+   "brier": 0.31349,
+   "upset": true,
+   "published_market": {
+    "probabilities": [
+     0.6636481241914618,
+     0.33635187580853815
+    ],
+    "book": "DraftKings",
+    "published_at": "2026-12-12T18:00:00+00:00",
+    "source_url": "https://dknetwork.draftkings.com/2026/12/12/ufc-335-oliveira-vs-lopes-fight-card-odds-betting-splits/"
+   },
+   "market": {
+    "correct": false,
+    "log_loss": 1.0896,
+    "brier": 0.44043
+   }
+  },
+  {
+   "order": 5,
+   "fighters": [
+    "816e703a-0290-4446-98ea-8ae3e1cad540",
+    "2aa833da-ae96-43ab-813e-a3d1be66e353"
+   ],
+   "status": "graded",
+   "fight_id": "ufc:ufc-335:8",
+   "winner_id": "2aa833da-ae96-43ab-813e-a3d1be66e353",
+   "method": "Decision - Unanimous",
+   "round": 3,
+   "time": "5:00",
+   "correct": true,
+   "log_loss": 0.47917,
+   "brier": 0.14493,
+   "upset": false,
+   "published_market": {
+    "probabilities": [
+     0.2949668357393679,
+     0.705033164260632
+    ],
+    "book": "DraftKings",
+    "published_at": "2026-12-12T18:00:00+00:00",
+    "source_url": "https://dknetwork.draftkings.com/2026/12/12/ufc-335-oliveira-vs-lopes-fight-card-odds-betting-splits/"
+   },
+   "market": {
+    "correct": true,
+    "log_loss": 0.34951,
+    "brier": 0.08701
+   }
+  },
+  {
+   "order": 6,
+   "fighters": [
+    "31877e6e-9e54-477a-a391-ef1cf8c0bcd4",
+    "98f9ba12-11cb-4fdb-a9af-cf5d7e3a9cba"
+   ],
+   "status": "void",
+   "outcome": "nc",
+   "fight_id": "ufc:ufc-335:7"
+  },
+  {
+   "order": 7,
+   "fighters": [
+    "45be406a-baa2-4151-adf7-558b6fad9f29",
+    "c4086ed4-788f-4d19-9544-352f5fe59be2"
+   ],
+   "status": "graded",
+   "fight_id": "ufc:ufc-335:6",
+   "winner_id": "c4086ed4-788f-4d19-9544-352f5fe59be2",
+   "method": "Submission",
+   "round": 2,
+   "time": "1:36",
+   "correct": true,
+   "log_loss": 0.20567,
+   "brier": 0.03456,
+   "upset": false,
+   "published_market": {
+    "probabilities": [
+     0.23409789548356585,
+     0.7659021045164341
+    ],
+    "book": "DraftKings",
+    "published_at": "2026-12-12T18:00:00+00:00",
+    "source_url": "https://dknetwork.draftkings.com/2026/12/12/ufc-335-oliveira-vs-lopes-fight-card-odds-betting-splits/"
+   },
+   "market": {
+    "correct": true,
+    "log_loss": 0.2667,
+    "brier": 0.0548
+   }
+  },
+  {
+   "order": 9,
+   "fighters": [
+    "22b79de7-84b8-439b-9c5c-2d0653537a30",
+    "2a6e63b1-d09b-44c7-9782-972c8e1b44c9"
+   ],
+   "status": "graded",
+   "fight_id": "ufc:ufc-335:4",
+   "winner_id": "2a6e63b1-d09b-44c7-9782-972c8e1b44c9",
+   "method": "Submission",
+   "round": 2,
+   "time": "2:20",
+   "correct": true,
+   "log_loss": 0.55792,
+   "brier": 0.18284,
+   "upset": false,
+   "published_market": {
+    "probabilities": [
+     0.4066302458405761,
+     0.593369754159424
+    ],
+    "book": "DraftKings",
+    "published_at": "2026-12-12T18:00:00+00:00",
+    "source_url": "https://dknetwork.draftkings.com/2026/12/12/ufc-335-oliveira-vs-lopes-fight-card-odds-betting-splits/"
+   },
+   "market": {
+    "correct": true,
+    "log_loss": 0.52194,
+    "brier": 0.16535
+   }
+  },
+  {
+   "order": 10,
+   "fighters": [
+    "db78cf59-113d-4a96-8b17-c42f6c9a0a63",
+    "8320d98a-3593-4f79-b03c-517632166807"
+   ],
+   "status": "graded",
+   "fight_id": "ufc:ufc-335:3",
+   "winner_id": "8320d98a-3593-4f79-b03c-517632166807",
+   "method": "Decision - Split",
+   "round": 3,
+   "time": "5:00",
+   "correct": false,
+   "log_loss": 0.9198,
+   "brier": 0.36168,
+   "upset": true,
+   "published_market": {
+    "probabilities": [
+     0.593369754159424,
+     0.4066302458405761
+    ],
+    "book": "DraftKings",
+    "published_at": "2026-12-12T18:00:00+00:00",
+    "source_url": "https://dknetwork.draftkings.com/2026/12/12/ufc-335-oliveira-vs-lopes-fight-card-odds-betting-splits/"
+   },
+   "market": {
+    "correct": false,
+    "log_loss": 0.89985,
+    "brier": 0.35209
+   }
+  },
+  {
+   "order": 11,
+   "fighters": [
+    "8f45d7be-1802-49bf-a0ab-4ef8c4c07cae",
+    "eede92aa-7175-4ee7-a109-2f7fa12968c2"
+   ],
+   "status": "graded",
+   "fight_id": "ufc:ufc-335:2",
+   "winner_id": "8f45d7be-1802-49bf-a0ab-4ef8c4c07cae",
+   "method": "Decision - Unanimous",
+   "round": 3,
+   "time": "5:00",
+   "correct": false,
+   "log_loss": 2.34549,
+   "brier": 0.81758,
+   "upset": true,
+   "published_market": {
+    "probabilities": [
+     0.2820294784580499,
+     0.7179705215419501
+    ],
+    "book": "DraftKings",
+    "published_at": "2026-12-12T18:00:00+00:00",
+    "source_url": "https://dknetwork.draftkings.com/2026/12/12/ufc-335-oliveira-vs-lopes-fight-card-odds-betting-splits/"
+   },
+   "market": {
+    "correct": false,
+    "log_loss": 1.26574,
+    "brier": 0.51548
+   }
+  }
+ ],
+ "summary": {
+  "picks": 10,
+  "graded": 9,
+  "pending": 0,
+  "void": 1,
+  "correct": 5,
+  "log_loss": 0.7951,
+  "market_bouts": 9,
+  "upset_correct_on_market_bouts": 5,
+  "market_correct": 4,
+  "upset_log_loss_on_market_bouts": 0.7951,
+  "market_log_loss": 0.7374
+ },
+ "official_results": {
+  "folder": "official_results_2026_12_13_v1",
+  "results_sha256": "67b548fc2f82ab1a91648269b3a51d8883bd146ec4948e6fe6194659ee4d5d0a"
+ }
+}

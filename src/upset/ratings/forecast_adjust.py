@@ -69,7 +69,7 @@ class ForecastAdjustment:
         self.manifest = json.loads((folder / "manifest.json").read_text())
         inputs = self.manifest["inputs"]
         db_manifest = json.loads((Path(database).parent / "manifest.json").read_text())
-        if (self.manifest.get("version") != VERSION or inputs["database_sha256"] != db_manifest["database_sha256"]
+        if (self.manifest.get("version") not in (VERSION, "forecast_adjustment_v2") or inputs["database_sha256"] != db_manifest["database_sha256"]
                 or inputs["rating_manifest_sha256"] not in (_sha(Path(rating_snapshot) / "manifest.json"),
                                                             json.loads((Path(rating_snapshot) / "manifest.json").read_text())
                                                             .get("interim", {}).get("base_manifest_sha256"))):
@@ -78,6 +78,12 @@ class ForecastAdjustment:
             if _sha(folder / name) != expected:
                 raise ValueError(f"Forecast adjustment file {name} fails its hash check.")
         model = self.manifest["model"]
+        self.histories, self.history_weights = {}, {}
+        if self.manifest["version"] == "forecast_adjustment_v2":
+            if "histories.json" not in self.manifest["output_sha256"]:
+                raise ValueError("Forecast history has no saved hash.")
+            self.histories = json.loads((folder / "histories.json").read_text())
+            self.history_weights = model["history_weights"]
         self.w = model["weights"]
         self.pivot, self.decay = model["age_pivot"], model["decay"]
         self.revision = self.manifest["revision"]
@@ -104,6 +110,22 @@ class ForecastAdjustment:
                         self.classes.setdefault(uid, []).append((day, (p.get("weight_class") or "").lower()))
 
     # ------------------------------------------------------------------ features
+    def history_before(self, uid, day):
+        rows = self.histories.get(uid, ())
+        pos = bisect_left(rows, day, key=lambda row: row[0])
+        return rows[pos - 1][1] if pos else {}
+
+    def wrestling_pace(self, uid, day):
+        history = self.history_before(uid, day)
+        pairs = history.get("pairs", 0)
+        if not self.histories:
+            return None
+        data = {"pairs": pairs}
+        if pairs >= 3:
+            for key in ("before", "after"):
+                data[key] = round(history[key + "_attempts"] / (5 * pairs), 1)
+        return data
+
     def age(self, uid, day):
         born = self.births.get(uid)
         return (date.fromisoformat(day) - born).days / 365.25 if born else None
@@ -136,9 +158,18 @@ class ForecastAdjustment:
         age_part = (self.w["age_heavy"] if heavy else self.w["age_light"]) * (term(ages[0]) - term(ages[1]))
         start_part = self.w["start"] * (self.start(a, day) - self.start(b, day))
         p_base, p_age, p_full = _sigmoid(base), _sigmoid(base + age_part), _sigmoid(base + age_part + start_part)
-        return p_full, {"v5_1": round(p, 4), "ages": [self.age_years(a, day), self.age_years(b, day)],
+        factors = {"v5_1": round(p, 4), "ages": [self.age_years(a, day), self.age_years(b, day)],
                         "heavy_division": heavy, "age_effect": round(p_age - p_base, 4),
                         "start_effect": round(p_full - p_age, 4)}
+
+        if self.history_weights:
+            left, right = (self.history_before(uid, day) for uid in (a, b))
+            for key, weight in self.history_weights.items():
+                difference = left.get(key, 0) - right.get(key, 0)
+                adjusted = _sigmoid(_logit(p_full) + weight * difference)
+                factors[key + "_effect"] = round(adjusted - p_full, 4)
+                p_full = adjusted
+        return p_full, factors
 
     # ------------------------------------------------------------------ apply
     def apply(self, snapshot):
@@ -165,7 +196,9 @@ class ForecastAdjustment:
             out.update(probabilities=[p, 1 - p], favorite=None if abs(p - .5) < .01 else (0 if p > .5 else 1),
                        odds="even" if ratio < 1.05 else f"{ratio:.1f}-to-1", factors=factors, revision=self.revision,
                        record={"since_2019": metrics["test"]["adjusted"], "since_2025": metrics["recent"]["adjusted"]},
-                       label="UPSET forecast · includes age and a starting point from debut odds · walk-forward tested, not betting advice")
+                       label=("UPSET forecast · includes age and odds from earlier fights · walk-forward tested"
+                              if self.history_weights else
+                              "UPSET forecast · includes age and a starting point from debut odds · walk-forward tested, not betting advice"))
             return out
 
         snapshot.matchup = matchup

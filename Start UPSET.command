@@ -37,6 +37,9 @@ case "$task_release" in
         --skill-profiles "data/published/skills/skills_2026_11_12.json"
         --round-profiles "data/published/rounds/rounds_2026_11_14_v3"
         --insights "data/published/insights/insights_2026_11_16_v1")
+      if [[ "${UPSET_PROFILE_POWER:-1}" == "1" ]]; then
+        task_event_names+=(--power-finishes "data/processed/power_finishes_2026_11_19_v2")
+      fi
     fi
     if [[ "$task_release" == "nov10-coverage" || "$task_release" == "nov10-records" ]]; then
       task_professional=(--professional-records "data/roster/pro_records_2026_11_10_$task_history_version.json")
@@ -115,6 +118,23 @@ if [[ "$task_release" == "nov10-coverage" && -f data/published/current.json ]]; 
     done
     task_event_names=("${task_swapped[@]}")
   fi
+  for task_feature in round_profiles skill_profiles; do
+    task_current_feature="$(.venv/bin/python -c 'import json,sys;print(json.load(open("data/published/current.json")).get(sys.argv[1],""))' "$task_feature")"
+    [[ -n "$task_current_feature" ]] || continue
+    case "$task_feature" in
+      round_profiles) task_old_feature="data/published/rounds/rounds_2026_11_14_v3" ;;
+      skill_profiles) task_old_feature="data/published/skills/skills_2026_11_12.json" ;;
+    esac
+    task_swapped=()
+    for task_arg in "${task_event_names[@]}"; do
+      if [[ "$task_arg" == "$task_old_feature" ]]; then
+        task_swapped+=("$task_current_feature")
+      else
+        task_swapped+=("$task_arg")
+      fi
+    done
+    task_event_names=("${task_swapped[@]}")
+  done
   if [[ -n "$task_current_odds" && -f "$task_current_odds" ]]; then
     task_swapped=()
     for task_arg in "${task_event_names[@]}"; do
@@ -129,7 +149,18 @@ if [[ "$task_release" == "nov10-coverage" && -f data/published/current.json ]]; 
 fi
 task_forecast=()
 if [[ "$task_release" == "nov10-coverage" && "$task_rating_version" == "v5" ]]; then
-  task_forecast=(--forecast-adjustment "data/processed/forecast_adjustment_2026_11_12_v1")
+  task_adjustment="${UPSET_FORECAST_FOLDER:-data/processed/forecast_adjustment_2026_11_19_v1}"
+  task_forecast=(--forecast-adjustment "$task_adjustment")
+  if [[ "$task_adjustment" == "data/processed/forecast_adjustment_2026_11_19_v1" && "${UPSET_ROUND_MODEL:-1}" == "1" && -d data/processed/round_matchup_2026_11_19_v1 ]]; then
+    task_forecast+=(--round-matchup data/processed/round_matchup_2026_11_19_v1)
+  fi
+  # Forecast 6.0 sits on top of 5.3. Set UPSET_FORECAST_VERSION=5.3 to go back.
+  if [[ -z "${UPSET_FORECAST_FOLDER:-}" && "${UPSET_FORECAST_VERSION:-6.0}" == "6.0" && -f data/published/current.json ]]; then
+    task_v6="$(.venv/bin/python -c 'import json;print(json.load(open("data/published/current.json")).get("forecast_v6",""))')"
+    if [[ -n "$task_v6" && -d "$task_v6" ]]; then
+      task_forecast+=(--forecast-v6 "$task_v6")
+    fi
+  fi
 fi
 if [[ -n "${UPSET_PORTRAIT_SOURCE:-}" ]]; then
   .venv/bin/python scripts/import_fighter_portraits.py --archive "$UPSET_PORTRAIT_SOURCE" \

@@ -1,8 +1,12 @@
 import json
 import sqlite3
 from contextlib import closing
+from types import SimpleNamespace
+
+import pytest
 
 from upset.data.viewer_upsets import build_upset_index
+from upset.data.viewer_upsets_market import add_market_upsets, reviewed_market_entries
 
 
 def test_tracker_uses_pre_bout_grades_and_reviewed_decisions():
@@ -43,3 +47,27 @@ def test_tracker_uses_pre_bout_grades_and_reviewed_decisions():
     assert tracker["biggest"][0]["gap"] == 10
     repeat, = tracker["repeat_winners"]
     assert (repeat["fighter"]["id"], repeat["wins"], repeat["opportunities"]) == ("lower", 2, 3)
+
+
+def test_tracker_matches_source_prices_for_unlinked_results_without_guessing_identity():
+    slug, day = "ufc-test", "2026-12-05"
+    bout = {"source_bout_id": "123", "fighters": [{"id": None, "name": name}
+            for name in ("Favorite", "Winner")], "date": day, "identity_pending": True,
+            "winner_name": "Winner", "method": "KO/TKO", "round": 2, "time": "0:44"}
+    history = {"events": {slug: {"slug": slug, "date": day, "bouts": [bout]}}}
+    quote = {"source_bout_id": "123", "fighters": ["Winner", "Favorite"], "moneyline": [250, -310]}
+    review = {"slug": slug, "date": day, "book": "Example", "source": "https://example.com/preview", "bouts": [quote]}
+    index = {}
+    with closing(sqlite3.connect(":memory:")) as db:
+        db.execute("CREATE TABLE fights (id TEXT, payload TEXT)")
+        add_market_upsets(index, db, SimpleNamespace(forecasts={}), {}, None, reviewed_market_entries(history, [review]))
+    market = index["market"]
+    row, = market["latest_upsets"]
+    assert market["decided_bouts"] == market["upsets"] == 1
+    assert row["market_chance"] == pytest.approx(.2742)
+    assert row["winner"]["name"] == "Winner" and row["winner"]["id"] is None
+    assert row["identity_pending"] and row["event_slug"] == slug and row["upset_chance"] is None
+    assert market["repeat_winners"] == []
+    quote["fighters"][1] = "A different fighter"
+    with pytest.raises(ValueError, match="participants differ"):
+        reviewed_market_entries(history, [review])

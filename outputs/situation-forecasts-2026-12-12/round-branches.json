@@ -1,0 +1,402 @@
+{
+  "training_bouts": 1981,
+  "training_dates": "2010\u20132018",
+  "holdout_dates": "2019\u20132026-11-07",
+  "method": "Result of decided bouts conditional on an audited completed first round. Control requires a net control advantage of 60 seconds. Range-led means the majority of significant attempts were at distance.",
+  "qualification": "Conditional scores use first-round information. They cannot measure pre-fight accuracy. The round simulator uses inferred scoring rather than three judges' cards.",
+  "sample_coverage": {
+    "round_audit": {
+      "kept": 8931,
+      "missing a corner": 8
+    },
+    "excluded_or_history_only": {
+      "no_decided_winner": 151,
+      "nonstandard_format": 44,
+      "unsupported_result": 23,
+      "incomplete_or_missing_stats": 9,
+      "unsupported_length": 1,
+      "unknown_schedule_history_only": 387
+    }
+  },
+  "max_pool_reconciliation_error": 2.220446049250313e-16,
+  "cohorts": {
+    "all": {
+      "bouts": 2159,
+      "5.3_before_round": {
+        "log_loss": 0.6437305106838541,
+        "brier": 0.2264802840630329,
+        "delta_vs_prefight_5.3_95": [
+          0.0,
+          0.0
+        ],
+        "delta_vs_simple_model_given_round_one_95": [
+          0.00940627935833289,
+          0.02465720038052779
+        ]
+      },
+      "round_model_before_round": {
+        "log_loss": 0.6453577340409548,
+        "brier": 0.2271432017689247,
+        "delta_vs_prefight_5.3_95": [
+          -0.0019472224013371352,
+          0.005368636271922761
+        ],
+        "delta_vs_simple_model_given_round_one_95": [
+          0.010269249394663036,
+          0.0270124001358684
+        ]
+      },
+      "round_model_given_round_one": {
+        "log_loss": 0.6253680584647078,
+        "brier": 0.2185254993097718,
+        "delta_vs_prefight_5.3_95": [
+          -0.0290037959674791,
+          -0.007862880757519975
+        ],
+        "delta_vs_simple_model_given_round_one_95": [
+          -0.006679009497820003,
+          0.003922412549583365
+        ]
+      },
+      "simple_model_given_round_one": {
+        "log_loss": 0.6268343428024329,
+        "brier": 0.21901068974520263,
+        "delta_vs_prefight_5.3_95": [
+          -0.024657200380527787,
+          -0.00940627935833289
+        ],
+        "delta_vs_simple_model_given_round_one_95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "2019\u201322": {
+      "bouts": 1177,
+      "5.3_before_round": {
+        "log_loss": 0.6609874034191897,
+        "brier": 0.2344266970354206,
+        "delta_vs_prefight_5.3_95": [
+          0.0,
+          0.0
+        ],
+        "delta_vs_simple_model_given_round_one_95": [
+          0.008938000098506843,
+          0.027976617715746607
+        ]
+      },
+      "round_model_before_round": {
+        "log_loss": 0.6590156662599537,
+        "brier": 0.23359836691368707,
+        "delta_vs_prefight_5.3_95": [
+          -0.007083988141788319,
+          0.003063260231348195
+        ],
+        "delta_vs_simple_model_given_round_one_95": [
+          0.0057597789938278795,
+          0.02638915683117805
+        ]
+      },
+      "round_model_given_round_one": {
+        "log_loss": 0.6401994863886481,
+        "brier": 0.22509341133422012,
+        "delta_vs_prefight_5.3_95": [
+          -0.03430708723875012,
+          -0.007922938282761012
+        ],
+        "delta_vs_simple_model_given_round_one_95": [
+          -0.009665043009054046,
+          0.004292292542178428
+        ]
+      },
+      "simple_model_given_round_one": {
+        "log_loss": 0.6428027432492305,
+        "brier": 0.22596543264399951,
+        "delta_vs_prefight_5.3_95": [
+          -0.027976617715746603,
+          -0.008938000098506841
+        ],
+        "delta_vs_simple_model_given_round_one_95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "2023\u201326": {
+      "bouts": 982,
+      "5.3_before_round": {
+        "log_loss": 0.6230468418961859,
+        "brier": 0.216955917394499,
+        "delta_vs_prefight_5.3_95": [
+          0.0,
+          0.0
+        ],
+        "delta_vs_simple_model_given_round_one_95": [
+          0.003232128752444896,
+          0.027139560047220096
+        ]
+      },
+      "round_model_before_round": {
+        "log_loss": 0.628987686971951,
+        "brier": 0.21940620647830822,
+        "delta_vs_prefight_5.3_95": [
+          0.0006525418547319529,
+          0.011196322840443649
+        ],
+        "delta_vs_simple_model_given_round_one_95": [
+          0.008331483697871843,
+          0.034560694350028114
+        ]
+      },
+      "round_model_given_round_one": {
+        "log_loss": 0.6075914895579076,
+        "brier": 0.2106533685024646,
+        "delta_vs_prefight_5.3_95": [
+          -0.03190061062193301,
+          0.0011274942708549432
+        ],
+        "delta_vs_simple_model_given_round_one_95": [
+          -0.008493472311195287,
+          0.007772995218776594
+        ]
+      },
+      "simple_model_given_round_one": {
+        "log_loss": 0.6076950278066274,
+        "brier": 0.21067491337872202,
+        "delta_vs_prefight_5.3_95": [
+          -0.027139560047220096,
+          -0.003232128752444893
+        ],
+        "delta_vs_simple_model_given_round_one_95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "3_rounds": {
+      "bouts": 1867,
+      "5.3_before_round": {
+        "log_loss": 0.6451204755858714,
+        "brier": 0.22707250972337814,
+        "delta_vs_prefight_5.3_95": [
+          0.0,
+          0.0
+        ],
+        "delta_vs_simple_model_given_round_one_95": [
+          0.008240058243224513,
+          0.025279770964579507
+        ]
+      },
+      "round_model_before_round": {
+        "log_loss": 0.6466329347868744,
+        "brier": 0.22765357081321508,
+        "delta_vs_prefight_5.3_95": [
+          -0.0023806279397958216,
+          0.005624757139942129
+        ],
+        "delta_vs_simple_model_given_round_one_95": [
+          0.009366873549590558,
+          0.02702927201615642
+        ]
+      },
+      "round_model_given_round_one": {
+        "log_loss": 0.6278004646851779,
+        "brier": 0.21949606552686246,
+        "delta_vs_prefight_5.3_95": [
+          -0.029262872206457756,
+          -0.005724066871989048
+        ],
+        "delta_vs_simple_model_given_round_one_95": [
+          -0.005898995889830835,
+          0.004656685069288707
+        ]
+      },
+      "simple_model_given_round_one": {
+        "log_loss": 0.6284425338323021,
+        "brier": 0.21964225841134327,
+        "delta_vs_prefight_5.3_95": [
+          -0.025279770964579507,
+          -0.008240058243224511
+        ],
+        "delta_vs_simple_model_given_round_one_95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "5_rounds": {
+      "bouts": 292,
+      "5.3_before_round": {
+        "log_loss": 0.6348433035877366,
+        "brier": 0.22269369054294866,
+        "delta_vs_prefight_5.3_95": [
+          0.0,
+          0.0
+        ],
+        "delta_vs_simple_model_given_round_one_95": [
+          -0.0026633014440292113,
+          0.03822976872516072
+        ]
+      },
+      "round_model_before_round": {
+        "log_loss": 0.6372043100935849,
+        "brier": 0.2238799859960132,
+        "delta_vs_prefight_5.3_95": [
+          -0.006698887302819877,
+          0.011312540744514347
+        ],
+        "delta_vs_simple_model_given_round_one_95": [
+          -0.004054673996026222,
+          0.044234328053609245
+        ]
+      },
+      "round_model_given_round_one": {
+        "log_loss": 0.6098156529386196,
+        "brier": 0.2123198584628259,
+        "delta_vs_prefight_5.3_95": [
+          -0.0429638750852059,
+          -0.006872083436280566
+        ],
+        "delta_vs_simple_model_given_round_one_95": [
+          -0.026036948738075216,
+          0.011567551194981011
+        ]
+      },
+      "simple_model_given_round_one": {
+        "log_loss": 0.616551833717618,
+        "brier": 0.21497254351340608,
+        "delta_vs_prefight_5.3_95": [
+          -0.03822976872516072,
+          0.002663301444029212
+        ],
+        "delta_vs_simple_model_given_round_one_95": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "simple_model_coefficients": {
+    "confidence": 0.027802898353774967,
+    "control_margin": 0.5931357021504196,
+    "range_confidence": -0.22284434368785622,
+    "mixed_confidence": -0.5455971609876012,
+    "five_round_confidence": 0.35721234670965946
+  },
+  "examples": {
+    "Oliveira\u2013Lopes": {
+      "fighter_names": [
+        "Charles Oliveira",
+        "Diego Lopes"
+      ],
+      "published_chance_first_fighter": 0.4412,
+      "3": {
+        "state_probability": {
+          "control_a": 0.19466678725422082,
+          "control_b": 0.2074018806289577,
+          "range": 0.24384927851128635,
+          "mixed": 0.02824315922782212,
+          "finish_a": 0.13515089212922135,
+          "finish_b": 0.19068800224849156
+        },
+        "win_a_given_state": {
+          "control_a": 0.6775580069674358,
+          "control_b": 0.32921393789971054,
+          "range": 0.5234890571143914,
+          "mixed": 0.4705392072931524,
+          "finish_a": 1.0,
+          "finish_b": 0.0
+        },
+        "win_a_pooled": 0.4762704650140215,
+        "simple_model_given_r1": {
+          "control_a": 0.5866837118342995,
+          "control_b": 0.3023781764751645,
+          "range": 0.4525912587750875,
+          "mixed": 0.4715452773957637
+        }
+      },
+      "5": {
+        "state_probability": {
+          "control_a": 0.14332017232559083,
+          "control_b": 0.1526961722215885,
+          "range": 0.31909350064911546,
+          "mixed": 0.021417367347550394,
+          "finish_a": 0.15076061310363378,
+          "finish_b": 0.21271217435252096
+        },
+        "win_a_given_state": {
+          "control_a": 0.6157551846043132,
+          "control_b": 0.4117675576126484,
+          "range": 0.528269241299384,
+          "mixed": 0.4902889650701355,
+          "finish_a": 1.0,
+          "finish_b": 0.0
+        },
+        "win_a_pooled": 0.48095406252681383,
+        "simple_model_given_r1": {
+          "control_a": 0.5660776906216098,
+          "control_b": 0.284875261712731,
+          "range": 0.43177490281217706,
+          "mixed": 0.4505747101570681
+        }
+      }
+    },
+    "Amosov\u2013Garry": {
+      "fighter_names": [
+        "Yaroslav Amosov",
+        "Ian Machado Garry"
+      ],
+      "published_chance_first_fighter": 0.6992528684427047,
+      "3": {
+        "state_probability": {
+          "control_a": 0.2520239032265486,
+          "control_b": 0.1810063080789113,
+          "range": 0.3004508738910778,
+          "mixed": 0.017043238052017316,
+          "finish_a": 0.1612946579795508,
+          "finish_b": 0.08818101877189408
+        },
+        "win_a_given_state": {
+          "control_a": 0.7974003909260233,
+          "control_b": 0.4221451280238406,
+          "range": 0.5740321071247898,
+          "mixed": 0.6270448986274907,
+          "finish_a": 1.0,
+          "finish_b": 0.0
+        },
+        "win_a_pooled": 0.621824871735989,
+        "simple_model_given_r1": {
+          "control_a": 0.8115841835060339,
+          "control_b": 0.5680906824713047,
+          "range": 0.6635551745671123,
+          "mixed": 0.6003341348687045
+        }
+      },
+      "5": {
+        "state_probability": {
+          "control_a": 0.1849591475494869,
+          "control_b": 0.1328396712166647,
+          "range": 0.39191201365654127,
+          "mixed": 0.012883193884942752,
+          "finish_a": 0.17935256146342954,
+          "finish_b": 0.09805341222893493
+        },
+        "win_a_given_state": {
+          "control_a": 0.735560376255306,
+          "control_b": 0.5074676914095282,
+          "range": 0.598325441469727,
+          "mixed": 0.6303125741542648,
+          "finish_a": 1.0,
+          "finish_b": 0.0
+        },
+        "win_a_pooled": 0.6254243905959989,
+        "simple_model_given_r1": {
+          "control_a": 0.8534264595075756,
+          "control_b": 0.6400222426288865,
+          "range": 0.7272219206380703,
+          "mixed": 0.6700149800481546
+        }
+      }
+    }
+  }
+}

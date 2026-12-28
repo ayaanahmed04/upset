@@ -1,0 +1,350 @@
+{
+ "version": "upset_published_picks_v1",
+ "frozen_at": "2026-12-09T00:44:50Z",
+ "event": {
+  "slug": "ufc-335",
+  "name": "UFC 335",
+  "headline": "Oliveira vs Lopes",
+  "date": "2026-12-12",
+  "venue": "T-Mobile Arena, Las Vegas",
+  "starts_at": "2026-12-12T22:00:00Z",
+  "source_url": "https://www.ufc.com/event/ufc-335",
+  "schedule_reviewed_on": "2026-12-08"
+ },
+ "model": {
+  "name": "UPSET forecast",
+  "label": "UPSET forecast · includes age and odds from earlier fights · walk-forward tested",
+  "record_before_publishing": {
+   "since_2019": {
+    "bouts": 3177,
+    "log_loss": 0.63713,
+    "brier": 0.22341,
+    "accuracy": 0.6308
+   },
+   "since_2025": {
+    "bouts": 804,
+    "log_loss": 0.62342,
+    "brier": 0.2167,
+    "accuracy": 0.6654
+   }
+  },
+  "data_through": "2026-11-07",
+  "forecast_revision": "5.3",
+  "snapshot": "overall_rating_v5_1_interim_2026_12_08_v1",
+  "revision": "5.1+interim",
+  "snapshot_manifest_sha256": "be2920032c6da3d5ca1e2bb4acf10137ab1555bfa99f94210366d3f7db8ae8e9",
+  "forecast_adjustment": {
+   "folder": "forecast_adjustment_2026_11_19_v1",
+   "revision": "5.3",
+   "manifest_sha256": "085c187845ca01f261080570f6c4f16fa765d733a9b41176f8c160732a4b4660"
+  }
+ },
+ "rules": "A pick is the fighter UPSET gave the higher chance. It is graded right when that fighter wins. Draws, no contests and bouts that were cancelled or changed are not graded. Log loss scores the probability itself: lower is better, and always picking 50% scores 0.693.",
+ "picks": [
+  {
+   "order": 0,
+   "group": "Main Card",
+   "division": "Lightweight",
+   "title": true,
+   "rounds": 5,
+   "fighters": [
+    {
+     "id": "b23f038d-6c50-48db-8112-0485813ca615",
+     "name": "Charles Oliveira"
+    },
+    {
+     "id": "e0e10e1e-9482-4b06-a7c2-2c6bdb13e05a",
+     "name": "Diego Lopes"
+    }
+   ],
+   "probabilities": [
+    0.4412,
+    0.5588
+   ],
+   "pick": "e0e10e1e-9482-4b06-a7c2-2c6bdb13e05a",
+   "pick_name": "Diego Lopes",
+   "rating_gap": 4,
+   "provisional": false,
+   "inactive": false
+  },
+  {
+   "order": 1,
+   "group": "Main Card",
+   "division": "Heavyweight",
+   "title": false,
+   "rounds": 5,
+   "fighters": [
+    {
+     "id": "bb826765-47c1-4238-9c17-f77e59518192",
+     "name": "Alex Pereira"
+    },
+    {
+     "id": "4acdfb7f-6cb9-4a8b-b4ff-496ca5dec879",
+     "name": "Sergei Pavlovich"
+    }
+   ],
+   "probabilities": [
+    0.4418,
+    0.5582
+   ],
+   "pick": "4acdfb7f-6cb9-4a8b-b4ff-496ca5dec879",
+   "pick_name": "Sergei Pavlovich",
+   "rating_gap": 2,
+   "provisional": false,
+   "inactive": false
+  },
+  {
+   "order": 2,
+   "group": "Main Card",
+   "division": "Flyweight",
+   "title": false,
+   "rounds": 3,
+   "fighters": [
+    {
+     "id": "30b06395-5469-42b4-884a-aad790f0ea27",
+     "name": "Brandon Moreno"
+    },
+    {
+     "id": "4b6f0dbc-4752-47e7-874e-7fd7cc039289",
+     "name": "Charles Johnson"
+    }
+   ],
+   "probabilities": [
+    0.6519,
+    0.3481
+   ],
+   "pick": "30b06395-5469-42b4-884a-aad790f0ea27",
+   "pick_name": "Brandon Moreno",
+   "rating_gap": 2,
+   "provisional": false,
+   "inactive": false
+  },
+  {
+   "order": 3,
+   "group": "Main Card",
+   "division": "Catchweight",
+   "title": false,
+   "rounds": 3,
+   "fighters": [
+    {
+     "id": "2f1e8b72-5466-4eee-acf2-34d5f32a460a",
+     "name": "King Green"
+    },
+    {
+     "id": "c3e2e8f2-7a6b-4034-9579-e8fc2234bed9",
+     "name": "Jared Gordon"
+    }
+   ],
+   "probabilities": [
+    0.5599,
+    0.4401
+   ],
+   "pick": "2f1e8b72-5466-4eee-acf2-34d5f32a460a",
+   "pick_name": "King Green",
+   "rating_gap": 5,
+   "provisional": false,
+   "inactive": false
+  },
+  {
+   "order": 5,
+   "group": "Prelims",
+   "division": "Bantamweight",
+   "title": false,
+   "rounds": 3,
+   "fighters": [
+    {
+     "id": "816e703a-0290-4446-98ea-8ae3e1cad540",
+     "name": "Kyler Phillips"
+    },
+    {
+     "id": "2aa833da-ae96-43ab-813e-a3d1be66e353",
+     "name": "Ethyn Ewing"
+    }
+   ],
+   "probabilities": [
+    0.3807,
+    0.6193
+   ],
+   "pick": "2aa833da-ae96-43ab-813e-a3d1be66e353",
+   "pick_name": "Ethyn Ewing",
+   "rating_gap": -3,
+   "provisional": true,
+   "inactive": false
+  },
+  {
+   "order": 6,
+   "group": "Prelims",
+   "division": "Lightweight",
+   "title": false,
+   "rounds": 3,
+   "fighters": [
+    {
+     "id": "31877e6e-9e54-477a-a391-ef1cf8c0bcd4",
+     "name": "Chase Hooper"
+    },
+    {
+     "id": "98f9ba12-11cb-4fdb-a9af-cf5d7e3a9cba",
+     "name": "Chris Padilla"
+    }
+   ],
+   "probabilities": [
+    0.4045,
+    0.5955
+   ],
+   "pick": "98f9ba12-11cb-4fdb-a9af-cf5d7e3a9cba",
+   "pick_name": "Chris Padilla",
+   "rating_gap": -6,
+   "provisional": false,
+   "inactive": false
+  },
+  {
+   "order": 7,
+   "group": "Prelims",
+   "division": "Bantamweight",
+   "title": false,
+   "rounds": 3,
+   "fighters": [
+    {
+     "id": "45be406a-baa2-4151-adf7-558b6fad9f29",
+     "name": "Chris Gutierrez"
+    },
+    {
+     "id": "c4086ed4-788f-4d19-9544-352f5fe59be2",
+     "name": "Cody Haddon"
+    }
+   ],
+   "probabilities": [
+    0.1859,
+    0.8141
+   ],
+   "pick": "c4086ed4-788f-4d19-9544-352f5fe59be2",
+   "pick_name": "Cody Haddon",
+   "rating_gap": 1,
+   "provisional": true,
+   "inactive": false
+  },
+  {
+   "order": 9,
+   "group": "Early Prelims",
+   "division": "Women's Bantamweight",
+   "title": false,
+   "rounds": 3,
+   "fighters": [
+    {
+     "id": "22b79de7-84b8-439b-9c5c-2d0653537a30",
+     "name": "Jacqueline Cavalcanti"
+    },
+    {
+     "id": "2a6e63b1-d09b-44c7-9782-972c8e1b44c9",
+     "name": "Michelle Montague"
+    }
+   ],
+   "probabilities": [
+    0.4276,
+    0.5724
+   ],
+   "pick": "2a6e63b1-d09b-44c7-9782-972c8e1b44c9",
+   "pick_name": "Michelle Montague",
+   "rating_gap": 1,
+   "provisional": true,
+   "inactive": false
+  },
+  {
+   "order": 10,
+   "group": "Early Prelims",
+   "division": "Featherweight",
+   "title": false,
+   "rounds": 3,
+   "fighters": [
+    {
+     "id": "db78cf59-113d-4a96-8b17-c42f6c9a0a63",
+     "name": "Malcolm Wellmaker"
+    },
+    {
+     "id": "8320d98a-3593-4f79-b03c-517632166807",
+     "name": "John Yannis"
+    }
+   ],
+   "probabilities": [
+    0.6014,
+    0.3986
+   ],
+   "pick": "db78cf59-113d-4a96-8b17-c42f6c9a0a63",
+   "pick_name": "Malcolm Wellmaker",
+   "rating_gap": -3,
+   "provisional": true,
+   "inactive": false
+  },
+  {
+   "order": 11,
+   "group": "Early Prelims",
+   "division": "Women's Strawweight",
+   "title": false,
+   "rounds": 3,
+   "fighters": [
+    {
+     "id": "8f45d7be-1802-49bf-a0ab-4ef8c4c07cae",
+     "name": "Angela Hill"
+    },
+    {
+     "id": "eede92aa-7175-4ee7-a109-2f7fa12968c2",
+     "name": "Shanelle Dyer"
+    }
+   ],
+   "probabilities": [
+    0.0958,
+    0.9042
+   ],
+   "pick": "eede92aa-7175-4ee7-a109-2f7fa12968c2",
+   "pick_name": "Shanelle Dyer",
+   "rating_gap": -1,
+   "provisional": true,
+   "inactive": false
+  }
+ ],
+ "not_picked": [
+  {
+   "order": 4,
+   "fighters": [
+    {
+     "id": "9b27b9c7-1b5f-43df-aac0-99e4ab997cbf",
+     "name": "Damian Pinas"
+    },
+    {
+     "id": "a8204d52-cf33-4827-a698-676b1b086325",
+     "name": "Chris Ewert"
+    }
+   ],
+   "reason": "Not enough UFC fights to forecast"
+  },
+  {
+   "order": 8,
+   "fighters": [
+    {
+     "id": "c96cc37e-f1b3-4081-af88-0c53987c73ec",
+     "name": "Quentin Pasley"
+    },
+    {
+     "id": "a1637466-d212-4742-bea7-d0df2a455cd4",
+     "name": "Junior Tafa"
+    }
+   ],
+   "reason": "Not enough UFC fights to forecast"
+  },
+  {
+   "order": 12,
+   "fighters": [
+    {
+     "id": "f795f689-3c5a-47e9-bcbf-654f5200baf2",
+     "name": "Roque Conceicao"
+    },
+    {
+     "id": "9a5875ac-dec5-4a7b-bbf5-2b0b525c412a",
+     "name": "Nilson Rojas"
+    }
+   ],
+   "reason": "Not enough UFC fights to forecast"
+  }
+ ],
+ "market_source": null
+}

@@ -111,11 +111,26 @@ def load_event_archive(db, archive, manifest):
     return events, dict(round_index)
 
 
-def events_index(events):
-    archived = [{key: value for key, value in event.items() if key != "bouts"} for event in events.values()]
-    upcoming = None if SCHEDULE["slug"] in events else {
-        key: value for key, value in SCHEDULE.items() if key != "bouts"}
-    return {"scheduled": upcoming, "archived": sorted(archived, key=lambda event: event["date"], reverse=True)}
+def events_index(events, official_events=None):
+    """List completed cards by event date, including recent cards awaiting paired statistics."""
+    def summary(event):
+        return {key: value for key, value in event.items() if key != "bouts"}
+
+    def newest_first(cards):
+        return sorted(cards, key=lambda card: (card["date"], card["slug"]), reverse=True)
+
+    completed = dict(events)
+    historical = []
+    for slug, event in (official_events or {}).items():
+        if slug in completed:
+            continue
+        if event.get("kind") == "recent":
+            completed[slug] = event
+        else:
+            historical.append(summary(event))
+    return {"scheduled": None if SCHEDULE["slug"] in completed else summary(SCHEDULE),
+            "archived": newest_first(summary(event) for event in completed.values()),
+            "historical": newest_first(historical)}
 
 
 def event_detail(db, events, slug):
@@ -177,21 +192,32 @@ def fight_detail(db, key, events, round_index):
             "rounds": paired_rounds(fight, round_index.get(key, []), paired)}
 
 
-def draw_time_machine_fight(db, exclude=""):
+def draw_time_machine_fight(db, exclude="", official=()):
+    # Add reviewed title fights to the same randomized candidate pool as the archive.
+    recent = [{"id": b["id"], "day": b["date"], "ids": [f["id"] for f in b["fighters"]],
+               "names": [f["name"] for f in b["fighters"]], "label": b.get("title_name", b.get("division") or "UFC") + " title bout"}
+              for b in official if b.get("title") and b.get("outcome") == "decisive"]
     candidates = db.execute("""
-        SELECT id, event_date, fighter_1, fighter_2, payload FROM fights
+        SELECT * FROM (
+        SELECT id, event_date, fighter_1, fighter_2, payload, NULL AS label FROM fights
         WHERE id != ? AND event_date <= ?
           AND (id LIKE 'cito:%' OR instr(json_extract(payload, '$.weight_class'), 'Title') > 0)
-        ORDER BY random()
-    """, (exclude, date.today().isoformat()))
+        UNION ALL
+        SELECT json_extract(value,'$.id'),json_extract(value,'$.day'),json_extract(value,'$.ids[0]'),
+               json_extract(value,'$.ids[1]'),json_extract(value,'$.names'),json_extract(value,'$.label')
+        FROM json_each(?) WHERE json_extract(value,'$.id') != ? AND json_extract(value,'$.day') <= ?
+        ) ORDER BY random()
+    """, (exclude, date.today().isoformat(), json.dumps(recent), exclude, date.today().isoformat()))
     for row in candidates:
         fight = json.loads(row["payload"])
+        if row["label"]:
+            fight = {"fighter_1_name": fight[0], "fighter_2_name": fight[1]}
         sides = [{"id": row[f"fighter_{side}"], "name": fight[f"fighter_{side}_name"]} for side in (1, 2)]
         slug = source_event_slug(fight)
         main = EVENT_NOTES["archived"].get(slug, {}).get("main_event")
         is_main = main and {_name(name) for name in main} == {_name(side["name"]) for side in sides}
         is_title = title_bout(fight)
-        if not (is_title or is_main):
+        if not (row["label"] or is_title or is_main):
             continue
         if all(db.execute("""
             SELECT 1 FROM fights WHERE fighter_1 = ?1 AND event_date < ?2
@@ -202,5 +228,5 @@ def draw_time_machine_fight(db, exclude=""):
             division = fight.get("weight_class") or "UFC"
             label = (division if "Title" in division else f"{division} title bout") if is_title else "UFC main event"
             return {"id": row["id"], "date": row["event_date"], "fighters": sides,
-                    "label": label}
+                    "label": row["label"] or label}
     return None

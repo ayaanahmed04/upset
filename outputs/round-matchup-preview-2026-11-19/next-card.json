@@ -1,0 +1,1952 @@
+{
+ "captured_utc": "2026-11-19T23:50:14.832101+00:00",
+ "event": {
+  "slug": "ufc-fight-night-november-21-2026",
+  "name": "UFC Fight Night",
+  "headline": "Prochazka vs Stirling",
+  "date": "2026-11-21",
+  "venue": "ABHA Arena, Doha, Qatar",
+  "starts_at": "2026-11-21T15:00:00+00:00",
+  "source_url": "https://www.ufc.com/event/ufc-fight-night-november-21-2026",
+  "schedule_reviewed_on": "2026-11-16"
+ },
+ "official_lock_sha256": "f61e07b81c8c3e11672573e9dea823e90afe331e7ad272eaeda2504d54564c49",
+ "round_manifest_sha256": "e61844cb54c081a0bd8ae4d20e02d0d05494e842dbdc5ab15c1b611dbe221ec1",
+ "bouts": [
+  {
+   "fighters": [
+    {
+     "id": "0ce16e99-1812-426c-8498-7ee9581294c9",
+     "name": "Jiri Prochazka"
+    },
+    {
+     "id": "eafca02e-f560-4d63-a43c-2d56d835aa78",
+     "name": "Navajo Stirling"
+    }
+   ],
+   "scheduled_rounds": 5,
+   "official_a": 0.30772775179986345,
+   "round_model": {
+    "history_bouts": [
+     9,
+     6
+    ],
+    "data_through": "2026-10-31",
+    "formats": {
+     "3": {
+      "scheduled_rounds": 3,
+      "win_a": 0.3084285688981373,
+      "decision": 0.4884807365105792,
+      "rounds": [
+       {
+        "round": 1,
+        "reach": 1.0,
+        "score_or_finish_a": 0.3182399634482259,
+        "states_if_completed": {
+         "control_a": 0.2039301384712301,
+         "control_b": 0.18054081260179153,
+         "range": 0.5953961203112987,
+         "mixed": 0.020132928615679488
+        },
+        "finish_if_reached": 0.2147997414369619,
+        "score_a_at_range": 0.2475811588952885,
+        "after_control": []
+       },
+       {
+        "round": 2,
+        "reach": 0.7852002585630384,
+        "score_or_finish_a": 0.35205295246061513,
+        "states_if_completed": {
+         "control_a": 0.25904762587915203,
+         "control_b": 0.27718799471686395,
+         "range": 0.4400706337750147,
+         "mixed": 0.023693745628969313
+        },
+        "finish_if_reached": 0.25422715244775995,
+        "score_a_at_range": 0.26055162896447615,
+        "after_control": [
+         {
+          "repeat": 0.548147948883522,
+          "return_to_range": 0.2945330786044273,
+          "score_a_at_range": 0.25257021472189695
+         },
+         {
+          "repeat": 0.5834457439621339,
+          "return_to_range": 0.26553337874669614,
+          "score_a_at_range": 0.3043166323682001
+         }
+        ]
+       },
+       {
+        "round": 3,
+        "reach": 0.5855810327273122,
+        "score_or_finish_a": 0.37390977919660695,
+        "states_if_completed": {
+         "control_a": 0.28048456347429623,
+         "control_b": 0.30659907095756694,
+         "range": 0.39326121539598374,
+         "mixed": 0.019655150172153215
+        },
+        "finish_if_reached": 0.16581871814476887,
+        "score_a_at_range": 0.3040932897362147,
+        "after_control": [
+         {
+          "repeat": 0.5764688455455949,
+          "return_to_range": 0.2952756896217698,
+          "score_a_at_range": 0.30473656003515265
+         },
+         {
+          "repeat": 0.5750044716122816,
+          "return_to_range": 0.28336472183035544,
+          "score_a_at_range": 0.3462916376667521
+         }
+        ]
+       }
+      ]
+     },
+     "5": {
+      "scheduled_rounds": 5,
+      "win_a": 0.299191320978808,
+      "decision": 0.29997246406111766,
+      "rounds": [
+       {
+        "round": 1,
+        "reach": 1.0,
+        "score_or_finish_a": 0.29736045331263783,
+        "states_if_completed": {
+         "control_a": 0.13934843480872192,
+         "control_b": 0.1233661676677754,
+         "range": 0.723115556247824,
+         "mixed": 0.014169841275678595
+        },
+        "finish_if_reached": 0.22071182637272463,
+        "score_a_at_range": 0.24758115889528848,
+        "after_control": []
+       },
+       {
+        "round": 2,
+        "reach": 0.7792881736272754,
+        "score_or_finish_a": 0.32961855716318494,
+        "states_if_completed": {
+         "control_a": 0.17101442285293691,
+         "control_b": 0.18411619306586727,
+         "range": 0.6446998133604747,
+         "mixed": 0.00016957072072119853
+        },
+        "finish_if_reached": 0.2820155925727529,
+        "score_a_at_range": 0.2595150265645976,
+        "after_control": [
+         {
+          "repeat": 0.4654667211565768,
+          "return_to_range": 0.455648153805389,
+          "score_a_at_range": 0.25257021472189695
+         },
+         {
+          "repeat": 0.5039702032278818,
+          "return_to_range": 0.4178574990165861,
+          "score_a_at_range": 0.3043166323682001
+         }
+        ]
+       },
+       {
+        "round": 3,
+        "reach": 0.559516757556841,
+        "score_or_finish_a": 0.3552319463260947,
+        "states_if_completed": {
+         "control_a": 0.19204986377409727,
+         "control_b": 0.21839398178024497,
+         "range": 0.5608516993275063,
+         "mixed": 0.028704455118151423
+        },
+        "finish_if_reached": 0.2368395870089459,
+        "score_a_at_range": 0.2994233466742354,
+        "after_control": [
+         {
+          "repeat": 0.4500018945851744,
+          "return_to_range": 0.4572377096828884,
+          "score_a_at_range": 0.30473656003515265
+         },
+         {
+          "repeat": 0.4527554509588707,
+          "return_to_range": 0.44260273554595725,
+          "score_a_at_range": 0.3462916376667521
+         }
+        ]
+       },
+       {
+        "round": 4,
+        "reach": 0.42700103977249454,
+        "score_or_finish_a": 0.3455519573510642,
+        "states_if_completed": {
+         "control_a": 0.20934970455060115,
+         "control_b": 0.23958615361055785,
+         "range": 0.5510246081573239,
+         "mixed": 3.953368151701931e-05
+        },
+        "finish_if_reached": 0.17550961233944162,
+        "score_a_at_range": 0.2847014961202795,
+        "after_control": [
+         {
+          "repeat": 0.440896943909137,
+          "return_to_range": 0.430042697757941,
+          "score_a_at_range": 0.2788451534697773
+         },
+         {
+          "repeat": 0.45006670818327404,
+          "return_to_range": 0.41312957986098164,
+          "score_a_at_range": 0.3288549890041523
+         }
+        ]
+       },
+       {
+        "round": 5,
+        "reach": 0.35205825281348524,
+        "score_or_finish_a": 0.35339970507294466,
+        "states_if_completed": {
+         "control_a": 0.22615589450262447,
+         "control_b": 0.2571822944809174,
+         "range": 0.495203803640134,
+         "mixed": 0.021458007376324154
+        },
+        "finish_if_reached": 0.14794650696616904,
+        "score_a_at_range": 0.28397289136178006,
+        "after_control": [
+         {
+          "repeat": 0.4263643092781173,
+          "return_to_range": 0.3685373972078265,
+          "score_a_at_range": 0.2788451534697773
+         },
+         {
+          "repeat": 0.4329470514594081,
+          "return_to_range": 0.35218464802047267,
+          "score_a_at_range": 0.3288549890041523
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "fighters": [
+    {
+     "id": "94eb4921-8cad-4c13-b366-8f26f4674859",
+     "name": "Aljamain Sterling"
+    },
+    {
+     "id": "28ef1e88-ecbc-4942-9bf0-2336babe07ac",
+     "name": "Kevin Vallejos"
+    }
+   ],
+   "scheduled_rounds": 3,
+   "official_a": 0.3718025472030918,
+   "round_model": {
+    "history_bouts": [
+     22,
+     4
+    ],
+    "data_through": "2026-10-31",
+    "formats": {
+     "3": {
+      "scheduled_rounds": 3,
+      "win_a": 0.44923893160953593,
+      "decision": 0.5198992437344158,
+      "rounds": [
+       {
+        "round": 1,
+        "reach": 1.0,
+        "score_or_finish_a": 0.4647426291234197,
+        "states_if_completed": {
+         "control_a": 0.32759949478,
+         "control_b": 0.24923322190981678,
+         "range": 0.3974023786550106,
+         "mixed": 0.025764904655172574
+        },
+        "finish_if_reached": 0.23265548938815872,
+        "score_a_at_range": 0.5136579609432576,
+        "after_control": []
+       },
+       {
+        "round": 2,
+        "reach": 0.7673445106118414,
+        "score_or_finish_a": 0.4876445516512213,
+        "states_if_completed": {
+         "control_a": 0.3021527106142901,
+         "control_b": 0.22849069327788812,
+         "range": 0.44493829590909356,
+         "mixed": 0.024418300198728173
+        },
+        "finish_if_reached": 0.21569070327193712,
+        "score_a_at_range": 0.5200089449187998,
+        "after_control": [
+         {
+          "repeat": 0.5971687371571655,
+          "return_to_range": 0.21832130380543774,
+          "score_a_at_range": 0.5167829017687898
+         },
+         {
+          "repeat": 0.48558401964885695,
+          "return_to_range": 0.32307444911613803,
+          "score_a_at_range": 0.5083144818654415
+         }
+        ]
+       },
+       {
+        "round": 3,
+        "reach": 0.6018354334661128,
+        "score_or_finish_a": 0.5055642479652295,
+        "states_if_completed": {
+         "control_a": 0.2923676183948909,
+         "control_b": 0.23478074607518967,
+         "range": 0.45544322135266097,
+         "mixed": 0.01740841417725845
+        },
+        "finish_if_reached": 0.1361438446051725,
+        "score_a_at_range": 0.5462543083900501,
+        "after_control": [
+         {
+          "repeat": 0.6515532574767007,
+          "return_to_range": 0.1987861470444802,
+          "score_a_at_range": 0.5499706483982486
+         },
+         {
+          "repeat": 0.5506383305632295,
+          "return_to_range": 0.29542219207742454,
+          "score_a_at_range": 0.5402913939680093
+         }
+        ]
+       }
+      ]
+     },
+     "5": {
+      "scheduled_rounds": 5,
+      "win_a": 0.4304476496155024,
+      "decision": 0.37363564548683104,
+      "rounds": [
+       {
+        "round": 1,
+        "reach": 1.0,
+        "score_or_finish_a": 0.4615753927528632,
+        "states_if_completed": {
+         "control_a": 0.2501319319793606,
+         "control_b": 0.19029695803288257,
+         "range": 0.5393086670491393,
+         "mixed": 0.020262442938617422
+        },
+        "finish_if_reached": 0.25967261868527447,
+        "score_a_at_range": 0.5136579609432576,
+        "after_control": []
+       },
+       {
+        "round": 2,
+        "reach": 0.7403273813147253,
+        "score_or_finish_a": 0.4923534295819224,
+        "states_if_completed": {
+         "control_a": 0.2043542663643381,
+         "control_b": 0.14724142205209037,
+         "range": 0.6482349649275535,
+         "mixed": 0.00016934665601820286
+        },
+        "finish_if_reached": 0.198984163989905,
+        "score_a_at_range": 0.5205758938044541,
+        "after_control": [
+         {
+          "repeat": 0.5376177716894993,
+          "return_to_range": 0.3580777734073065,
+          "score_a_at_range": 0.5167829017687898
+         },
+         {
+          "repeat": 0.40739495028269096,
+          "return_to_range": 0.4938085023664051,
+          "score_a_at_range": 0.5083144818654415
+         }
+        ]
+       },
+       {
+        "round": 3,
+        "reach": 0.5930139562649792,
+        "score_or_finish_a": 0.5081898011600375,
+        "states_if_completed": {
+         "control_a": 0.1818775036260412,
+         "control_b": 0.14768447042910957,
+         "range": 0.6499455112661818,
+         "mixed": 0.020492514678667466
+        },
+        "finish_if_reached": 0.17650892331650253,
+        "score_a_at_range": 0.5456294692461481,
+        "after_control": [
+         {
+          "repeat": 0.5485232679632255,
+          "return_to_range": 0.3319763134693835,
+          "score_a_at_range": 0.5499706483982486
+         },
+         {
+          "repeat": 0.4294415755102052,
+          "return_to_range": 0.4570425260373042,
+          "score_a_at_range": 0.5402913939680093
+         }
+        ]
+       },
+       {
+        "round": 4,
+        "reach": 0.4883417013329881,
+        "score_or_finish_a": 0.48957828397998276,
+        "states_if_completed": {
+         "control_a": 0.20288285657417113,
+         "control_b": 0.1602927643849499,
+         "range": 0.6367931172163732,
+         "mixed": 3.126182450576641e-05
+        },
+        "finish_if_reached": 0.13422321787552838,
+        "score_a_at_range": 0.5085812631030129,
+        "after_control": [
+         {
+          "repeat": 0.5204876074910788,
+          "return_to_range": 0.3198393377597673,
+          "score_a_at_range": 0.48103356193496033
+         },
+         {
+          "repeat": 0.38578575371512014,
+          "return_to_range": 0.4549386557729048,
+          "score_a_at_range": 0.483869604371703
+         }
+        ]
+       },
+       {
+        "round": 5,
+        "reach": 0.4227949067572643,
+        "score_or_finish_a": 0.49384574479208976,
+        "states_if_completed": {
+         "control_a": 0.2192053536151196,
+         "control_b": 0.17742776581768196,
+         "range": 0.585707379867815,
+         "mixed": 0.01765950069938347
+        },
+        "finish_if_reached": 0.11627212268821528,
+        "score_a_at_range": 0.5087428606847754,
+        "after_control": [
+         {
+          "repeat": 0.4912150158088748,
+          "return_to_range": 0.2674972676333372,
+          "score_a_at_range": 0.48103356193496033
+         },
+         {
+          "repeat": 0.3691733461290638,
+          "return_to_range": 0.38580088915114236,
+          "score_a_at_range": 0.483869604371703
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "fighters": [
+    {
+     "id": "051fb686-c3ed-4b06-89eb-5cf09bf89077",
+     "name": "Dan Hooker"
+    },
+    {
+     "id": "9f49e384-dfaa-4651-9a71-f3d115b96982",
+     "name": "Brian Ortega"
+    }
+   ],
+   "scheduled_rounds": 3,
+   "official_a": 0.44595690644634056,
+   "round_model": {
+    "history_bouts": [
+     24,
+     13
+    ],
+    "data_through": "2026-10-31",
+    "formats": {
+     "3": {
+      "scheduled_rounds": 3,
+      "win_a": 0.5237113458451937,
+      "decision": 0.4938672258352278,
+      "rounds": [
+       {
+        "round": 1,
+        "reach": 1.0,
+        "score_or_finish_a": 0.5623996149939839,
+        "states_if_completed": {
+         "control_a": 0.21291680633841573,
+         "control_b": 0.2050382033507608,
+         "range": 0.5614255763045232,
+         "mixed": 0.020619414006300265
+        },
+        "finish_if_reached": 0.250530543173756,
+        "score_a_at_range": 0.6633059597202092,
+        "after_control": []
+       },
+       {
+        "round": 2,
+        "reach": 0.749469456826244,
+        "score_or_finish_a": 0.5190025807307397,
+        "states_if_completed": {
+         "control_a": 0.2531721544799993,
+         "control_b": 0.22647479804086174,
+         "range": 0.4985201152331315,
+         "mixed": 0.02183293224600745
+        },
+        "finish_if_reached": 0.21768314629751193,
+        "score_a_at_range": 0.5853583762917054,
+        "after_control": [
+         {
+          "repeat": 0.526109839779287,
+          "return_to_range": 0.34193123895182476,
+          "score_a_at_range": 0.5674863276977212
+         },
+         {
+          "repeat": 0.4894995303323323,
+          "return_to_range": 0.35845766554116154,
+          "score_a_at_range": 0.5141705290557582
+         }
+        ]
+       },
+       {
+        "round": 3,
+        "reach": 0.5863225874104198,
+        "score_or_finish_a": 0.5266697471647369,
+        "states_if_completed": {
+         "control_a": 0.29394842670378685,
+         "control_b": 0.2230947951179882,
+         "range": 0.4650342916660696,
+         "mixed": 0.017922486512155434
+        },
+        "finish_if_reached": 0.15768684945864836,
+        "score_a_at_range": 0.5765435529142111,
+        "after_control": [
+         {
+          "repeat": 0.6026068690796262,
+          "return_to_range": 0.28279805875540426,
+          "score_a_at_range": 0.5557104700019933
+         },
+         {
+          "repeat": 0.5023792068443975,
+          "return_to_range": 0.36157361639439184,
+          "score_a_at_range": 0.4988611236811293
+         }
+        ]
+       }
+      ]
+     },
+     "5": {
+      "scheduled_rounds": 5,
+      "win_a": 0.513894440491836,
+      "decision": 0.33932502206207643,
+      "rounds": [
+       {
+        "round": 1,
+        "reach": 1.0,
+        "score_or_finish_a": 0.5786013928820887,
+        "states_if_completed": {
+         "control_a": 0.148161256426912,
+         "control_b": 0.14267881594880136,
+         "range": 0.694381154621848,
+         "mixed": 0.014778773002438659
+        },
+        "finish_if_reached": 0.2605955645208687,
+        "score_a_at_range": 0.6633059597202092,
+        "after_control": []
+       },
+       {
+        "round": 2,
+        "reach": 0.7394044354791313,
+        "score_or_finish_a": 0.5354106878844288,
+        "states_if_completed": {
+         "control_a": 0.15961422948235293,
+         "control_b": 0.14336085239003052,
+         "range": 0.6968783144483569,
+         "mixed": 0.00014660367925978485
+        },
+        "finish_if_reached": 0.21712996192891637,
+        "score_a_at_range": 0.5889353617346286,
+        "after_control": [
+         {
+          "repeat": 0.4292987021998435,
+          "return_to_range": 0.5083076269866829,
+          "score_a_at_range": 0.5674863276977212
+         },
+         {
+          "repeat": 0.39755041168129296,
+          "return_to_range": 0.5303743290373375,
+          "score_a_at_range": 0.5141705290557582
+         }
+        ]
+       },
+       {
+        "round": 3,
+        "reach": 0.5788575785534755,
+        "score_or_finish_a": 0.5310061031647715,
+        "states_if_completed": {
+         "control_a": 0.19521099919939733,
+         "control_b": 0.14535598918652137,
+         "range": 0.6340485934194505,
+         "mixed": 0.0253844181946308
+        },
+        "finish_if_reached": 0.20461431604137123,
+        "score_a_at_range": 0.5851576446351381,
+        "after_control": [
+         {
+          "repeat": 0.4749283558317916,
+          "return_to_range": 0.44212624280269336,
+          "score_a_at_range": 0.5557104700019933
+         },
+         {
+          "repeat": 0.373530078694427,
+          "return_to_range": 0.5332937621027861,
+          "score_a_at_range": 0.4988611236811293
+         }
+        ]
+       },
+       {
+        "round": 4,
+        "reach": 0.4604150310323919,
+        "score_or_finish_a": 0.53730107334375,
+        "states_if_completed": {
+         "control_a": 0.24344643228675464,
+         "control_b": 0.16500447775249832,
+         "range": 0.591515264667234,
+         "mixed": 3.382529351299761e-05
+        },
+        "finish_if_reached": 0.15103686232469057,
+        "score_a_at_range": 0.5640752273430251,
+        "after_control": [
+         {
+          "repeat": 0.4648256397297677,
+          "return_to_range": 0.4341341584088527,
+          "score_a_at_range": 0.5300556875387423
+         },
+         {
+          "repeat": 0.39204724176859745,
+          "return_to_range": 0.4793937572848896,
+          "score_a_at_range": 0.4711177246039871
+         }
+        ]
+       },
+       {
+        "round": 5,
+        "reach": 0.39087538937813443,
+        "score_or_finish_a": 0.5414722000598624,
+        "states_if_completed": {
+         "control_a": 0.27026510061297937,
+         "control_b": 0.18026025837821516,
+         "range": 0.5302058546406783,
+         "mixed": 0.019268786368127244
+        },
+        "finish_if_reached": 0.13188440284785494,
+        "score_a_at_range": 0.5639233706003557,
+        "after_control": [
+         {
+          "repeat": 0.45657208167793173,
+          "return_to_range": 0.37789353894768524,
+          "score_a_at_range": 0.5300556875387423
+         },
+         {
+          "repeat": 0.3808677545234187,
+          "return_to_range": 0.41271894930198516,
+          "score_a_at_range": 0.4711177246039871
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "fighters": [
+    {
+     "id": "98b93334-a937-4b9e-96a5-18e2a4917467",
+     "name": "Kyoji Horiguchi"
+    },
+    {
+     "id": "7e7eb5fe-680e-4b8d-8150-2bb9580acd14",
+     "name": "Asu Almabayev"
+    }
+   ],
+   "scheduled_rounds": 3,
+   "official_a": 0.460656012438394,
+   "round_model": {
+    "history_bouts": [
+     11,
+     7
+    ],
+    "data_through": "2026-10-31",
+    "formats": {
+     "3": {
+      "scheduled_rounds": 3,
+      "win_a": 0.47263959006686573,
+      "decision": 0.5440097213945777,
+      "rounds": [
+       {
+        "round": 1,
+        "reach": 1.0,
+        "score_or_finish_a": 0.4750982220308438,
+        "states_if_completed": {
+         "control_a": 0.19295106407500381,
+         "control_b": 0.3598600238794657,
+         "range": 0.42695624194354864,
+         "mixed": 0.020232670101981855
+        },
+        "finish_if_reached": 0.19444130251736186,
+        "score_a_at_range": 0.5650149207322039,
+        "after_control": []
+       },
+       {
+        "round": 2,
+        "reach": 0.8055586974826382,
+        "score_or_finish_a": 0.48499931659969825,
+        "states_if_completed": {
+         "control_a": 0.25946086885547415,
+         "control_b": 0.35130875636834,
+         "range": 0.3663102846944667,
+         "mixed": 0.022920090081719136
+        },
+        "finish_if_reached": 0.20931648685340806,
+        "score_a_at_range": 0.5823075864333143,
+        "after_control": [
+         {
+          "repeat": 0.6183758589742487,
+          "return_to_range": 0.23913792099762274,
+          "score_a_at_range": 0.5876554347760146
+         },
+         {
+          "repeat": 0.6835394070611425,
+          "return_to_range": 0.17669871026661588,
+          "score_a_at_range": 0.5928776423452622
+         }
+        ]
+       },
+       {
+        "round": 3,
+        "reach": 0.636941980971365,
+        "score_or_finish_a": 0.4633343269055835,
+        "states_if_completed": {
+         "control_a": 0.2700100177605635,
+         "control_b": 0.36740615705469504,
+         "range": 0.3444158775735616,
+         "mixed": 0.018167947611180037
+        },
+        "finish_if_reached": 0.14590380655246105,
+        "score_a_at_range": 0.5092427516713243,
+        "after_control": [
+         {
+          "repeat": 0.6140887864960154,
+          "return_to_range": 0.2512533614292568,
+          "score_a_at_range": 0.5049640836253679
+         },
+         {
+          "repeat": 0.7249145621422515,
+          "return_to_range": 0.16715312129378568,
+          "score_a_at_range": 0.49546897139813034
+         }
+        ]
+       }
+      ]
+     },
+     "5": {
+      "scheduled_rounds": 5,
+      "win_a": 0.48661153927158274,
+      "decision": 0.3588472883007971,
+      "rounds": [
+       {
+        "round": 1,
+        "reach": 1.0,
+        "score_or_finish_a": 0.49469910958716945,
+        "states_if_completed": {
+         "control_a": 0.1448021146806313,
+         "control_b": 0.27006066380910726,
+         "range": 0.5694978866841266,
+         "mixed": 0.015639334826134978
+        },
+        "finish_if_reached": 0.2153514309779385,
+        "score_a_at_range": 0.5650149207322039,
+        "after_control": []
+       },
+       {
+        "round": 2,
+        "reach": 0.7846485690220611,
+        "score_or_finish_a": 0.5079419305585395,
+        "states_if_completed": {
+         "control_a": 0.17983124270566,
+         "control_b": 0.25060259853284256,
+         "range": 0.5693984492107873,
+         "mixed": 0.00016770955071015024
+        },
+        "finish_if_reached": 0.2107475896944835,
+        "score_a_at_range": 0.5817058026912386,
+        "after_control": [
+         {
+          "repeat": 0.5428717735000849,
+          "return_to_range": 0.3824704431110233,
+          "score_a_at_range": 0.5876554347760146
+         },
+         {
+          "repeat": 0.627795994640506,
+          "return_to_range": 0.29566033044078055,
+          "score_a_at_range": 0.5928776423452622
+         }
+        ]
+       },
+       {
+        "round": 3,
+        "reach": 0.6192857743434365,
+        "score_or_finish_a": 0.4758516348024061,
+        "states_if_completed": {
+         "control_a": 0.19017034485617254,
+         "control_b": 0.2553380970540295,
+         "range": 0.5319845696479579,
+         "mixed": 0.022506988441840105
+        },
+        "finish_if_reached": 0.20617620843764334,
+        "score_a_at_range": 0.5109510317321154,
+        "after_control": [
+         {
+          "repeat": 0.4958334195599265,
+          "return_to_range": 0.402431860319568,
+          "score_a_at_range": 0.5049640836253679
+         },
+         {
+          "repeat": 0.6269437375280728,
+          "return_to_range": 0.2867689213184757,
+          "score_a_at_range": 0.49546897139813034
+         }
+        ]
+       },
+       {
+        "round": 4,
+        "reach": 0.4916037814499367,
+        "score_or_finish_a": 0.49654942171716127,
+        "states_if_completed": {
+         "control_a": 0.21096983632962338,
+         "control_b": 0.2534339623974628,
+         "range": 0.5355595790649956,
+         "mixed": 3.662220791818629e-05
+        },
+        "finish_if_reached": 0.15283587377892785,
+        "score_a_at_range": 0.5427304561097881,
+        "after_control": [
+         {
+          "repeat": 0.47938859278843504,
+          "return_to_range": 0.3889747610593846,
+          "score_a_at_range": 0.5422622249142506
+         },
+         {
+          "repeat": 0.5722907589005564,
+          "return_to_range": 0.304224662183388,
+          "score_a_at_range": 0.539021567226924
+         }
+        ]
+       },
+       {
+        "round": 5,
+        "reach": 0.4164690879590105,
+        "score_or_finish_a": 0.49756596420722815,
+        "states_if_completed": {
+         "control_a": 0.23048381058901493,
+         "control_b": 0.25842340372669165,
+         "range": 0.49157767227538945,
+         "mixed": 0.019515113408904043
+        },
+        "finish_if_reached": 0.1383579269726848,
+        "score_a_at_range": 0.5429141498126301,
+        "after_control": [
+         {
+          "repeat": 0.46133316413916703,
+          "return_to_range": 0.33172227516492936,
+          "score_a_at_range": 0.5422622249142506
+         },
+         {
+          "repeat": 0.5475659616320968,
+          "return_to_range": 0.25795286737592904,
+          "score_a_at_range": 0.539021567226924
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "fighters": [
+    {
+     "id": "2d871d5d-5cf3-46db-ab1c-0092e5ad0662",
+     "name": "Jared Cannonier"
+    },
+    {
+     "id": "900d4c7d-7e35-494f-877b-a59472c6a45b",
+     "name": "Ikram Aliskerov"
+    }
+   ],
+   "scheduled_rounds": 3,
+   "official_a": 0.13535386276365913,
+   "round_model": {
+    "history_bouts": [
+     21,
+     6
+    ],
+    "data_through": "2026-10-31",
+    "formats": {
+     "3": {
+      "scheduled_rounds": 3,
+      "win_a": 0.19258085100886205,
+      "decision": 0.49911653018862717,
+      "rounds": [
+       {
+        "round": 1,
+        "reach": 1.0,
+        "score_or_finish_a": 0.22678131825677827,
+        "states_if_completed": {
+         "control_a": 0.21697854518376822,
+         "control_b": 0.2766079664537968,
+         "range": 0.48305750737414116,
+         "mixed": 0.0233559809882937
+        },
+        "finish_if_reached": 0.2855733187124671,
+        "score_a_at_range": 0.19475107721930435,
+        "after_control": []
+       },
+       {
+        "round": 2,
+        "reach": 0.7144266812875328,
+        "score_or_finish_a": 0.28134481982271564,
+        "states_if_completed": {
+         "control_a": 0.24747385854954823,
+         "control_b": 0.28168346947419676,
+         "range": 0.4490369854876004,
+         "mixed": 0.02180568648865466
+        },
+        "finish_if_reached": 0.1990754183485195,
+        "score_a_at_range": 0.26375769733035237,
+        "after_control": [
+         {
+          "repeat": 0.6345281075909724,
+          "return_to_range": 0.23902707039915427,
+          "score_a_at_range": 0.2759866243793869
+         },
+         {
+          "repeat": 0.6157424164918853,
+          "return_to_range": 0.2498635603438735,
+          "score_a_at_range": 0.2857756328882164
+         }
+        ]
+       },
+       {
+        "round": 3,
+        "reach": 0.5722018908308728,
+        "score_or_finish_a": 0.28776814959475033,
+        "states_if_completed": {
+         "control_a": 0.27231481076786673,
+         "control_b": 0.3080825545880588,
+         "range": 0.4031758962908691,
+         "mixed": 0.01642673835320542
+        },
+        "finish_if_reached": 0.12772652767036682,
+        "score_a_at_range": 0.24738812022091658,
+        "after_control": [
+         {
+          "repeat": 0.688907403278551,
+          "return_to_range": 0.20611782262481146,
+          "score_a_at_range": 0.24155182527220292
+         },
+         {
+          "repeat": 0.6794528907418276,
+          "return_to_range": 0.2134544871750417,
+          "score_a_at_range": 0.2505421124913632
+         }
+        ]
+       }
+      ]
+     },
+     "5": {
+      "scheduled_rounds": 5,
+      "win_a": 0.1639902270370879,
+      "decision": 0.3461343903426612,
+      "rounds": [
+       {
+        "round": 1,
+        "reach": 1.0,
+        "score_or_finish_a": 0.2119470827326188,
+        "states_if_completed": {
+         "control_a": 0.15766253004723094,
+         "control_b": 0.20099089421670446,
+         "range": 0.6238663449355653,
+         "mixed": 0.01748023080049946
+        },
+        "finish_if_reached": 0.3055909808378652,
+        "score_a_at_range": 0.19475107721930435,
+        "after_control": []
+       },
+       {
+        "round": 2,
+        "reach": 0.6944090191621347,
+        "score_or_finish_a": 0.270584996054112,
+        "states_if_completed": {
+         "control_a": 0.16157990680709783,
+         "control_b": 0.18592515573861568,
+         "range": 0.6523432795703598,
+         "mixed": 0.00015165788392676937
+        },
+        "finish_if_reached": 0.19693540070895166,
+        "score_a_at_range": 0.26265730849896723,
+        "after_control": [
+         {
+          "repeat": 0.5546861301128039,
+          "return_to_range": 0.38066962614557287,
+          "score_a_at_range": 0.2759866243793869
+         },
+         {
+          "repeat": 0.535605359754133,
+          "return_to_range": 0.39596195670923207,
+          "score_a_at_range": 0.2857756328882164
+         }
+        ]
+       },
+       {
+        "round": 3,
+        "reach": 0.5576553007175298,
+        "score_or_finish_a": 0.26712375676561273,
+        "states_if_completed": {
+         "control_a": 0.17743384646199453,
+         "control_b": 0.20638886282200852,
+         "range": 0.5936653489011959,
+         "mixed": 0.02251194181480106
+        },
+        "finish_if_reached": 0.1781014857450943,
+        "score_a_at_range": 0.24771138134142387,
+        "after_control": [
+         {
+          "repeat": 0.5767214124138154,
+          "return_to_range": 0.34229189650542907,
+          "score_a_at_range": 0.24155182527220292
+         },
+         {
+          "repeat": 0.5653978542107437,
+          "return_to_range": 0.3523513513637813,
+          "score_a_at_range": 0.2505421124913632
+         }
+        ]
+       },
+       {
+        "round": 4,
+        "reach": 0.4583360631261103,
+        "score_or_finish_a": 0.2724814437737191,
+        "states_if_completed": {
+         "control_a": 0.19154899666671044,
+         "control_b": 0.22038861732821843,
+         "range": 0.5880287705708817,
+         "mixed": 3.3615434189492326e-05
+        },
+        "finish_if_reached": 0.14122044243851317,
+        "score_a_at_range": 0.25025527557878496,
+        "after_control": [
+         {
+          "repeat": 0.5455369424382134,
+          "return_to_range": 0.34077885906028216,
+          "score_a_at_range": 0.24759600792009084
+         },
+         {
+          "repeat": 0.5035108502475143,
+          "return_to_range": 0.3776588212119671,
+          "score_a_at_range": 0.2567351045261499
+         }
+        ]
+       },
+       {
+        "round": 5,
+        "reach": 0.3936096415059146,
+        "score_or_finish_a": 0.2802186321376746,
+        "states_if_completed": {
+         "control_a": 0.2054024867243532,
+         "control_b": 0.23568441327136014,
+         "range": 0.5403521602780539,
+         "mixed": 0.01856093972623279
+        },
+        "finish_if_reached": 0.12061506161692953,
+        "score_a_at_range": 0.25033937433788056,
+        "after_control": [
+         {
+          "repeat": 0.5266440921294412,
+          "return_to_range": 0.29153582368530767,
+          "score_a_at_range": 0.24759600792009084
+         },
+         {
+          "repeat": 0.48692672720822333,
+          "return_to_range": 0.3236537514153117,
+          "score_a_at_range": 0.2567351045261499
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "fighters": [
+    {
+     "id": "eabfec43-b257-48a1-9e67-61f7378293bc",
+     "name": "Aleksandre Topuria"
+    },
+    {
+     "id": "b33e5b92-f821-4f66-944e-a4b0140446b6",
+     "name": "Santiago Luna"
+    }
+   ],
+   "scheduled_rounds": 3,
+   "official_a": 0.44722294647446104,
+   "round_model": {
+    "history_bouts": [
+     1,
+     3
+    ],
+    "data_through": "2026-10-31",
+    "formats": {
+     "3": {
+      "scheduled_rounds": 3,
+      "win_a": 0.4544760967697363,
+      "decision": 0.5032781100765191,
+      "rounds": [
+       {
+        "round": 1,
+        "reach": 1.0,
+        "score_or_finish_a": 0.4810459389873714,
+        "states_if_completed": {
+         "control_a": 0.26669674125070764,
+         "control_b": 0.22960218744306568,
+         "range": 0.4807975970385336,
+         "mixed": 0.022903474267693152
+        },
+        "finish_if_reached": 0.2555559112877061,
+        "score_a_at_range": 0.4975594435889306,
+        "after_control": []
+       },
+       {
+        "round": 2,
+        "reach": 0.7444440887122936,
+        "score_or_finish_a": 0.4698189412953932,
+        "states_if_completed": {
+         "control_a": 0.28332221839235666,
+         "control_b": 0.2626018385987868,
+         "range": 0.4312111540121153,
+         "mixed": 0.022864788996741155
+        },
+        "finish_if_reached": 0.20991608918623872,
+        "score_a_at_range": 0.4414385320772036,
+        "after_control": [
+         {
+          "repeat": 0.6087351610971068,
+          "return_to_range": 0.25013585406986777,
+          "score_a_at_range": 0.4473692964001991
+         },
+         {
+          "repeat": 0.5700618798780425,
+          "return_to_range": 0.28456272110256514,
+          "score_a_at_range": 0.4156754626191226
+         }
+        ]
+       },
+       {
+        "round": 3,
+        "reach": 0.5881732969919956,
+        "score_or_finish_a": 0.4597058258850264,
+        "states_if_completed": {
+         "control_a": 0.2980459635977271,
+         "control_b": 0.27426105611161367,
+         "range": 0.40953564797284253,
+         "mixed": 0.018157332317816632
+        },
+        "finish_if_reached": 0.14433703017400318,
+        "score_a_at_range": 0.40030581346160693,
+        "after_control": [
+         {
+          "repeat": 0.6244266156668242,
+          "return_to_range": 0.25086633796261043,
+          "score_a_at_range": 0.406240857552593
+         },
+         {
+          "repeat": 0.5870223867936352,
+          "return_to_range": 0.2898120076446722,
+          "score_a_at_range": 0.38156179433616677
+         }
+        ]
+       }
+      ]
+     },
+     "5": {
+      "scheduled_rounds": 5,
+      "win_a": 0.44315248437958926,
+      "decision": 0.3416422965226503,
+      "rounds": [
+       {
+        "round": 1,
+        "reach": 1.0,
+        "score_or_finish_a": 0.47866065405981184,
+        "states_if_completed": {
+         "control_a": 0.1940387418713521,
+         "control_b": 0.1670501085743754,
+         "range": 0.6217475071319811,
+         "mixed": 0.017163642422291483
+        },
+        "finish_if_reached": 0.27453355504610955,
+        "score_a_at_range": 0.4975594435889306,
+        "after_control": []
+       },
+       {
+        "round": 2,
+        "reach": 0.7254664449538905,
+        "score_or_finish_a": 0.46139163301273967,
+        "states_if_completed": {
+         "control_a": 0.1894253287445837,
+         "control_b": 0.17422354860258535,
+         "range": 0.6361904001113635,
+         "mixed": 0.00016072254146738365
+        },
+        "finish_if_reached": 0.21163966392245095,
+        "score_a_at_range": 0.44225417582055254,
+        "after_control": [
+         {
+          "repeat": 0.5302780370408264,
+          "return_to_range": 0.39696836142808234,
+          "score_a_at_range": 0.4473692964001991
+         },
+         {
+          "repeat": 0.4852834821549007,
+          "return_to_range": 0.4413226414261521,
+          "score_a_at_range": 0.4156754626191226
+         }
+        ]
+       },
+       {
+        "round": 3,
+        "reach": 0.5719289703568339,
+        "score_or_finish_a": 0.4464829538453936,
+        "states_if_completed": {
+         "control_a": 0.20146101586289325,
+         "control_b": 0.18439450164440527,
+         "range": 0.5900918733153202,
+         "mixed": 0.024052609177381327
+        },
+        "finish_if_reached": 0.19621585904288832,
+        "score_a_at_range": 0.40143199801676877,
+        "after_control": [
+         {
+          "repeat": 0.5045162511251877,
+          "return_to_range": 0.4020795557245379,
+          "score_a_at_range": 0.406240857552593
+         },
+         {
+          "repeat": 0.45999216060816916,
+          "return_to_range": 0.45049294000443535,
+          "score_a_at_range": 0.38156179433616677
+         }
+        ]
+       },
+       {
+        "round": 4,
+        "reach": 0.45970743612675313,
+        "score_or_finish_a": 0.46379435185979073,
+        "states_if_completed": {
+         "control_a": 0.21105551943628453,
+         "control_b": 0.20074177847300934,
+         "range": 0.588167809995784,
+         "mixed": 3.489209492229082e-05
+        },
+        "finish_if_reached": 0.14743567993871037,
+        "score_a_at_range": 0.44473316687600817,
+        "after_control": [
+         {
+          "repeat": 0.48014216401425147,
+          "return_to_range": 0.393582749531182,
+          "score_a_at_range": 0.4505167873532643
+         },
+         {
+          "repeat": 0.4511300878397616,
+          "return_to_range": 0.4241174510681813,
+          "score_a_at_range": 0.41876894102972245
+         }
+        ]
+       },
+       {
+        "round": 5,
+        "reach": 0.391930157708524,
+        "score_or_finish_a": 0.46640263361257334,
+        "states_if_completed": {
+         "control_a": 0.22441543818682141,
+         "control_b": 0.21778148909373932,
+         "range": 0.538634429557011,
+         "mixed": 0.019168643162428257
+        },
+        "finish_if_reached": 0.12830822072965445,
+        "score_a_at_range": 0.44481190740255655,
+        "after_control": [
+         {
+          "repeat": 0.4633162094133474,
+          "return_to_range": 0.3365657638547646,
+          "score_a_at_range": 0.4505167873532643
+         },
+         {
+          "repeat": 0.4372512635471264,
+          "return_to_range": 0.3642853070776462,
+          "score_a_at_range": 0.41876894102972245
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "fighters": [
+    {
+     "id": "b220c68b-d2cc-46cf-8d9c-93b7baa6bf34",
+     "name": "Shamil Gaziev"
+    },
+    {
+     "id": "4820d6a3-e90b-4d27-95fa-efeb39213b24",
+     "name": "Tallison Teixeira"
+    }
+   ],
+   "scheduled_rounds": 3,
+   "official_a": 0.5333243326517243,
+   "round_model": {
+    "history_bouts": [
+     7,
+     4
+    ],
+    "data_through": "2026-10-31",
+    "formats": {
+     "3": {
+      "scheduled_rounds": 3,
+      "win_a": 0.5261484518256168,
+      "decision": 0.4332254423083338,
+      "rounds": [
+       {
+        "round": 1,
+        "reach": 1.0,
+        "score_or_finish_a": 0.5378419767151195,
+        "states_if_completed": {
+         "control_a": 0.37310675475122285,
+         "control_b": 0.27564956293217857,
+         "range": 0.32300095298242953,
+         "mixed": 0.028242729334169107
+        },
+        "finish_if_reached": 0.3469108432698916,
+        "score_a_at_range": 0.428244831836084,
+        "after_control": []
+       },
+       {
+        "round": 2,
+        "reach": 0.6530891567301084,
+        "score_or_finish_a": 0.4997095200758952,
+        "states_if_completed": {
+         "control_a": 0.32595420054224683,
+         "control_b": 0.277332331883006,
+         "range": 0.37094827680022596,
+         "mixed": 0.02576519077452113
+        },
+        "finish_if_reached": 0.2250988603647863,
+        "score_a_at_range": 0.41626098156347346,
+        "after_control": [
+         {
+          "repeat": 0.6112182620635513,
+          "return_to_range": 0.24907626796297883,
+          "score_a_at_range": 0.3792863216142484
+         },
+         {
+          "repeat": 0.6033571364776543,
+          "return_to_range": 0.24792596565308725,
+          "score_a_at_range": 0.428244831836084
+         }
+        ]
+       },
+       {
+        "round": 3,
+        "reach": 0.5060795318335616,
+        "score_or_finish_a": 0.469457715045011,
+        "states_if_completed": {
+         "control_a": 0.3128217028070934,
+         "control_b": 0.27874170823545136,
+         "range": 0.38964075312518764,
+         "mixed": 0.01879583583226751
+        },
+        "finish_if_reached": 0.1439577871511072,
+        "score_a_at_range": 0.3524154737855983,
+        "after_control": [
+         {
+          "repeat": 0.6242874120788126,
+          "return_to_range": 0.25967889501719926,
+          "score_a_at_range": 0.3236925160438167
+         },
+         {
+          "repeat": 0.6144470172335664,
+          "return_to_range": 0.24685698722310798,
+          "score_a_at_range": 0.3603135262504981
+         }
+        ]
+       }
+      ]
+     },
+     "5": {
+      "scheduled_rounds": 5,
+      "win_a": 0.5198103582962742,
+      "decision": 0.2772822784890866,
+      "rounds": [
+       {
+        "round": 1,
+        "reach": 1.0,
+        "score_or_finish_a": 0.5303132758413993,
+        "states_if_completed": {
+         "control_a": 0.29802221960572295,
+         "control_b": 0.2201774519819948,
+         "range": 0.4585644257644391,
+         "mixed": 0.023235902647843233
+        },
+        "finish_if_reached": 0.3913043362263827,
+        "score_a_at_range": 0.428244831836084,
+        "after_control": []
+       },
+       {
+        "round": 2,
+        "reach": 0.6086956637736171,
+        "score_or_finish_a": 0.48070606113681646,
+        "states_if_completed": {
+         "control_a": 0.2324971463466041,
+         "control_b": 0.19581926011990405,
+         "range": 0.5714942281521139,
+         "mixed": 0.000189365381377989
+        },
+        "finish_if_reached": 0.21792017643739434,
+        "score_a_at_range": 0.41799366603266597,
+        "after_control": [
+         {
+          "repeat": 0.5328588187811913,
+          "return_to_range": 0.3955969012339515,
+          "score_a_at_range": 0.3792863216142484
+         },
+         {
+          "repeat": 0.5272146507131683,
+          "return_to_range": 0.39467509758163344,
+          "score_a_at_range": 0.428244831836084
+         }
+        ]
+       },
+       {
+        "round": 3,
+        "reach": 0.4760485973273937,
+        "score_or_finish_a": 0.4460343154967678,
+        "states_if_completed": {
+         "control_a": 0.20948998651909165,
+         "control_b": 0.19037775970379364,
+         "range": 0.578077551640156,
+         "mixed": 0.02205470213695877
+        },
+        "finish_if_reached": 0.2010564692373174,
+        "score_a_at_range": 0.3544466169718125,
+        "after_control": [
+         {
+          "repeat": 0.5007547453711889,
+          "return_to_range": 0.4131930399126662,
+          "score_a_at_range": 0.3236925160438167
+         },
+         {
+          "repeat": 0.4977121155325502,
+          "return_to_range": 0.39665692798940405,
+          "score_a_at_range": 0.3603135262504981
+         }
+        ]
+       },
+       {
+        "round": 4,
+        "reach": 0.38033594716337044,
+        "score_or_finish_a": 0.4696637409896481,
+        "states_if_completed": {
+         "control_a": 0.2156978919255889,
+         "control_b": 0.20608268360121748,
+         "range": 0.5781834982769979,
+         "mixed": 3.59261961956632e-05
+        },
+        "finish_if_reached": 0.1574282418158609,
+        "score_a_at_range": 0.4212548944803352,
+        "after_control": [
+         {
+          "repeat": 0.48028497016367283,
+          "return_to_range": 0.39739686666319846,
+          "score_a_at_range": 0.3792863216142484
+         },
+         {
+          "repeat": 0.47533486112924667,
+          "return_to_range": 0.38964210105430047,
+          "score_a_at_range": 0.428244831836084
+         }
+        ]
+       },
+       {
+        "round": 5,
+        "reach": 0.3204603277020708,
+        "score_or_finish_a": 0.47253581080364543,
+        "states_if_completed": {
+         "control_a": 0.22857232349510329,
+         "control_b": 0.2218024814116547,
+         "range": 0.5298236327924761,
+         "mixed": 0.01980156230076594
+        },
+        "finish_if_reached": 0.13473758053797683,
+        "score_a_at_range": 0.4219286233290444,
+        "after_control": [
+         {
+          "repeat": 0.46457663906257984,
+          "return_to_range": 0.3406505090887573,
+          "score_a_at_range": 0.3792863216142484
+         },
+         {
+          "repeat": 0.4568478810804536,
+          "return_to_range": 0.3318669904857509,
+          "score_a_at_range": 0.428244831836084
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "fighters": [
+    {
+     "id": "f4407379-bc97-4ee4-9626-672db95091be",
+     "name": "Amir Albazi"
+    },
+    {
+     "id": "8a136475-488f-4d72-8976-a0509778e44c",
+     "name": "Alessandro Costa"
+    }
+   ],
+   "scheduled_rounds": 3,
+   "official_a": 0.35307635502613754,
+   "round_model": {
+    "history_bouts": [
+     7,
+     8
+    ],
+    "data_through": "2026-10-31",
+    "formats": {
+     "3": {
+      "scheduled_rounds": 3,
+      "win_a": 0.3719545863497112,
+      "decision": 0.4953071797364912,
+      "rounds": [
+       {
+        "round": 1,
+        "reach": 1.0,
+        "score_or_finish_a": 0.3876691238534219,
+        "states_if_completed": {
+         "control_a": 0.18408735649734423,
+         "control_b": 0.15725310842029513,
+         "range": 0.6380250712131569,
+         "mixed": 0.020634463869203826
+        },
+        "finish_if_reached": 0.2272578878255438,
+        "score_a_at_range": 0.33358476994469105,
+        "after_control": []
+       },
+       {
+        "round": 2,
+        "reach": 0.7727421121744562,
+        "score_or_finish_a": 0.39521217822075955,
+        "states_if_completed": {
+         "control_a": 0.32416821353080916,
+         "control_b": 0.22404427244719047,
+         "range": 0.4294182042278636,
+         "mixed": 0.022369309794136847
+        },
+        "finish_if_reached": 0.23456290716339923,
+        "score_a_at_range": 0.29346644492987733,
+        "after_control": [
+         {
+          "repeat": 0.535311821282111,
+          "return_to_range": 0.3133937289026309,
+          "score_a_at_range": 0.30266067494024634
+         },
+         {
+          "repeat": 0.5892852052120076,
+          "return_to_range": 0.26581310263166635,
+          "score_a_at_range": 0.3080014113125444
+         }
+        ]
+       },
+       {
+        "round": 3,
+        "reach": 0.5914854758552303,
+        "score_or_finish_a": 0.42144573655017087,
+        "states_if_completed": {
+         "control_a": 0.3424807281053608,
+         "control_b": 0.2545152807864215,
+         "range": 0.38390962123830397,
+         "mixed": 0.019094369869913825
+        },
+        "finish_if_reached": 0.1626046624047269,
+        "score_a_at_range": 0.29703133661497927,
+        "after_control": [
+         {
+          "repeat": 0.5826099315914887,
+          "return_to_range": 0.2839927535502013,
+          "score_a_at_range": 0.30417323580411715
+         },
+         {
+          "repeat": 0.624394812503527,
+          "return_to_range": 0.25374733507071456,
+          "score_a_at_range": 0.3100388780254744
+         }
+        ]
+       }
+      ]
+     },
+     "5": {
+      "scheduled_rounds": 5,
+      "win_a": 0.3405950183297692,
+      "decision": 0.3201327362626564,
+      "rounds": [
+       {
+        "round": 1,
+        "reach": 1.0,
+        "score_or_finish_a": 0.3746446714621569,
+        "states_if_completed": {
+         "control_a": 0.12300298230792679,
+         "control_b": 0.10507294841385323,
+         "range": 0.7577229615988283,
+         "mixed": 0.014201107679391641
+        },
+        "finish_if_reached": 0.22942652971739264,
+        "score_a_at_range": 0.33358476994469105,
+        "after_control": []
+       },
+       {
+        "round": 2,
+        "reach": 0.7705734702826074,
+        "score_or_finish_a": 0.35611306928365405,
+        "states_if_completed": {
+         "control_a": 0.2195970015725727,
+         "control_b": 0.14675683979682938,
+         "range": 0.6334840348948922,
+         "mixed": 0.00016212373570558512
+        },
+        "finish_if_reached": 0.26336022411485355,
+        "score_a_at_range": 0.29266419330975485,
+        "after_control": [
+         {
+          "repeat": 0.4478377659807053,
+          "return_to_range": 0.47764900531666554,
+          "score_a_at_range": 0.30266067494024634
+         },
+         {
+          "repeat": 0.5081882416716507,
+          "return_to_range": 0.4176189088890638,
+          "score_a_at_range": 0.3080014113125444
+         }
+        ]
+       },
+       {
+        "round": 3,
+        "reach": 0.5676350684520194,
+        "score_or_finish_a": 0.39127135953249537,
+        "states_if_completed": {
+         "control_a": 0.2490483299867491,
+         "control_b": 0.16943574678924675,
+         "range": 0.5550977181246379,
+         "mixed": 0.026418205099366075
+        },
+        "finish_if_reached": 0.22050522978974868,
+        "score_a_at_range": 0.2948983880956934,
+        "after_control": [
+         {
+          "repeat": 0.4590745670954492,
+          "return_to_range": 0.4439033839002901,
+          "score_a_at_range": 0.30417323580411715
+         },
+         {
+          "repeat": 0.5031779217314701,
+          "return_to_range": 0.4056389295860079,
+          "score_a_at_range": 0.3100388780254744
+         }
+        ]
+       },
+       {
+        "round": 4,
+        "reach": 0.4424685672462873,
+        "score_or_finish_a": 0.3727922891821546,
+        "states_if_completed": {
+         "control_a": 0.23720105772657657,
+         "control_b": 0.18540527748859598,
+         "range": 0.5773562662592896,
+         "mixed": 3.73985255378427e-05
+        },
+        "finish_if_reached": 0.15930053420207851,
+        "score_a_at_range": 0.28635845940056576,
+        "after_control": [
+         {
+          "repeat": 0.4186234435785317,
+          "return_to_range": 0.4548404894076717,
+          "score_a_at_range": 0.29186452549290415
+         },
+         {
+          "repeat": 0.472482794744169,
+          "return_to_range": 0.40138874494766297,
+          "score_a_at_range": 0.2935106891801633
+         }
+        ]
+       },
+       {
+        "round": 5,
+        "reach": 0.37198308811632536,
+        "score_or_finish_a": 0.38563617361168656,
+        "states_if_completed": {
+         "control_a": 0.24836316352722115,
+         "control_b": 0.20029610689605487,
+         "range": 0.5313331372171636,
+         "mixed": 0.02000759235956027
+        },
+        "finish_if_reached": 0.1393890031835385,
+        "score_a_at_range": 0.2858099808061972,
+        "after_control": [
+         {
+          "repeat": 0.40629707234638057,
+          "return_to_range": 0.3912059913795076,
+          "score_a_at_range": 0.29186452549290415
+         },
+         {
+          "repeat": 0.456470589461745,
+          "return_to_range": 0.3436514853301753,
+          "score_a_at_range": 0.2935106891801633
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "fighters": [
+    {
+     "id": "8d09f359-b5e4-4781-b1e4-51b80ab1a58e",
+     "name": "Jake Matthews"
+    },
+    {
+     "id": "eca5811b-6e84-4358-8d3c-b8a8764ebcd3",
+     "name": "Tahir Abdullayev"
+    }
+   ],
+   "scheduled_rounds": 3,
+   "official_a": 0.5542581868290969,
+   "round_model": {
+    "history_bouts": [
+     24,
+     1
+    ],
+    "data_through": "2026-10-31",
+    "formats": {
+     "3": {
+      "scheduled_rounds": 3,
+      "win_a": 0.5728781433487007,
+      "decision": 0.5154142519353395,
+      "rounds": [
+       {
+        "round": 1,
+        "reach": 1.0,
+        "score_or_finish_a": 0.55010217400914,
+        "states_if_completed": {
+         "control_a": 0.225099019173706,
+         "control_b": 0.24265074570275447,
+         "range": 0.5120128364912796,
+         "mixed": 0.020237398632259877
+        },
+        "finish_if_reached": 0.2200266594899053,
+        "score_a_at_range": 0.5940517789273713,
+        "after_control": []
+       },
+       {
+        "round": 2,
+        "reach": 0.7799733405100946,
+        "score_or_finish_a": 0.5668941949124002,
+        "states_if_completed": {
+         "control_a": 0.2686639886597827,
+         "control_b": 0.24431439919031547,
+         "range": 0.4644878402697302,
+         "mixed": 0.022533771880171586
+        },
+        "finish_if_reached": 0.2173114135036559,
+        "score_a_at_range": 0.6049851571651556,
+        "after_control": [
+         {
+          "repeat": 0.5814558118939119,
+          "return_to_range": 0.26771411270641954,
+          "score_a_at_range": 0.5854085761387141
+         },
+         {
+          "repeat": 0.5162955139893565,
+          "return_to_range": 0.31405168511239406,
+          "score_a_at_range": 0.5953429779555892
+         }
+        ]
+       },
+       {
+        "round": 3,
+        "reach": 0.6104762313886777,
+        "score_or_finish_a": 0.5622306149919417,
+        "states_if_completed": {
+         "control_a": 0.2973548443678857,
+         "control_b": 0.23502279517755673,
+         "range": 0.4493222783957018,
+         "mixed": 0.018300082058855794
+        },
+        "finish_if_reached": 0.15571774061882201,
+        "score_a_at_range": 0.5863087805938062,
+        "after_control": [
+         {
+          "repeat": 0.6131219401779419,
+          "return_to_range": 0.26247728278856897,
+          "score_a_at_range": 0.5641954266434398
+         },
+         {
+          "repeat": 0.519421899141049,
+          "return_to_range": 0.3385300863616345,
+          "score_a_at_range": 0.5749752529710023
+         }
+        ]
+       }
+      ]
+     },
+     "5": {
+      "scheduled_rounds": 5,
+      "win_a": 0.5800579337488283,
+      "decision": 0.35126307340742585,
+      "rounds": [
+       {
+        "round": 1,
+        "reach": 1.0,
+        "score_or_finish_a": 0.5594196402139415,
+        "states_if_completed": {
+         "control_a": 0.16094167828151013,
+         "control_b": 0.17349084146619423,
+         "range": 0.6506640252551237,
+         "mixed": 0.01490345499717192
+        },
+        "finish_if_reached": 0.23406476257810394,
+        "score_a_at_range": 0.5940517789273713,
+        "after_control": []
+       },
+       {
+        "round": 2,
+        "reach": 0.7659352374218962,
+        "score_or_finish_a": 0.5798869216820384,
+        "states_if_completed": {
+         "control_a": 0.17424649155312247,
+         "control_b": 0.15782511996253112,
+         "range": 0.6677740720708587,
+         "mixed": 0.00015431641348772444
+        },
+        "finish_if_reached": 0.21782036757135528,
+        "score_a_at_range": 0.6060359779665294,
+        "after_control": [
+         {
+          "repeat": 0.5011341241547824,
+          "return_to_range": 0.42035210031784803,
+          "score_a_at_range": 0.5854085761387141
+         },
+         {
+          "repeat": 0.43356411539995593,
+          "return_to_range": 0.4804639436150712,
+          "score_a_at_range": 0.5953429779555892
+         }
+        ]
+       },
+       {
+        "round": 3,
+        "reach": 0.5990989424708055,
+        "score_or_finish_a": 0.5663215125288309,
+        "states_if_completed": {
+         "control_a": 0.1968341550349742,
+         "control_b": 0.15195339231399066,
+         "range": 0.6267035001127503,
+         "mixed": 0.024508952538284674
+        },
+        "finish_if_reached": 0.2071510730670181,
+        "score_a_at_range": 0.5891853292529877,
+        "after_control": [
+         {
+          "repeat": 0.49074597399120407,
+          "return_to_range": 0.41675177377651373,
+          "score_a_at_range": 0.5641954266434398
+         },
+         {
+          "repeat": 0.39260899804036536,
+          "return_to_range": 0.5075900641772647,
+          "score_a_at_range": 0.5749752529710023
+         }
+        ]
+       },
+       {
+        "round": 4,
+        "reach": 0.47499495366466243,
+        "score_or_finish_a": 0.5701443405102232,
+        "states_if_completed": {
+         "control_a": 0.2102672747352329,
+         "control_b": 0.175662127508397,
+         "range": 0.614036775362699,
+         "mixed": 3.382239367108414e-05
+        },
+        "finish_if_reached": 0.15145925076670635,
+        "score_a_at_range": 0.5910503374083936,
+        "after_control": [
+         {
+          "repeat": 0.46502489250499573,
+          "return_to_range": 0.4057020056017149,
+          "score_a_at_range": 0.5682362016344799
+         },
+         {
+          "repeat": 0.41087241038036126,
+          "return_to_range": 0.4530930387213987,
+          "score_a_at_range": 0.5785450107112917
+         }
+        ]
+       },
+       {
+        "round": 5,
+        "reach": 0.4030525738646463,
+        "score_or_finish_a": 0.5663747418127929,
+        "states_if_completed": {
+         "control_a": 0.2250818313860751,
+         "control_b": 0.1946709619353693,
+         "range": 0.5613072860645363,
+         "mixed": 0.018939920614019144
+        },
+        "finish_if_reached": 0.12849316395784224,
+        "score_a_at_range": 0.5915379750983873,
+        "after_control": [
+         {
+          "repeat": 0.4489364417513353,
+          "return_to_range": 0.34708995562435985,
+          "score_a_at_range": 0.5682362016344799
+         },
+         {
+          "repeat": 0.3970836707734286,
+          "return_to_range": 0.388050877744856,
+          "score_a_at_range": 0.5785450107112917
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

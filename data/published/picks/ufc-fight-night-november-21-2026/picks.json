@@ -1,0 +1,311 @@
+{
+ "version": "upset_published_picks_v1",
+ "frozen_at": "2026-11-21T18:15:04Z",
+ "event": {
+  "slug": "ufc-fight-night-november-21-2026",
+  "name": "UFC Fight Night",
+  "headline": "Prochazka vs Stirling",
+  "date": "2026-11-21",
+  "venue": "ABHA Arena, Doha, Qatar",
+  "starts_at": "2026-11-21T15:00:00+00:00",
+  "source_url": "https://www.ufc.com/event/ufc-fight-night-november-21-2026",
+  "schedule_reviewed_on": "2026-11-16"
+ },
+ "model": {
+  "name": "UPSET forecast",
+  "label": "UPSET forecast · includes age and odds from earlier fights · walk-forward tested",
+  "record_before_publishing": {
+   "since_2019": {
+    "bouts": 3177,
+    "log_loss": 0.63713,
+    "brier": 0.22341,
+    "accuracy": 0.6308
+   },
+   "since_2025": {
+    "bouts": 804,
+    "log_loss": 0.62342,
+    "brier": 0.2167,
+    "accuracy": 0.6654
+   }
+  },
+  "data_through": "2026-11-07",
+  "forecast_revision": "5.3",
+  "snapshot": "overall_rating_v5_1_interim_2026_11_16_v1",
+  "revision": "5.1+interim",
+  "snapshot_manifest_sha256": "22914425337a4cd5a94dbc13fd18711df2b598296a380bf95c475369327feae7",
+  "forecast_adjustment": {
+   "folder": "forecast_adjustment_2026_11_19_v1",
+   "revision": "5.3",
+   "manifest_sha256": "085c187845ca01f261080570f6c4f16fa765d733a9b41176f8c160732a4b4660"
+  }
+ },
+ "rules": "A pick is the fighter UPSET gave the higher chance. It is graded right when that fighter wins. Draws, no contests and bouts that were cancelled or changed are not graded. Log loss scores the probability itself: lower is better, and always picking 50% scores 0.693.",
+ "picks": [
+  {
+   "order": 0,
+   "group": "Main card",
+   "division": "Light Heavyweight",
+   "title": false,
+   "rounds": 5,
+   "fighters": [
+    {
+     "id": "0ce16e99-1812-426c-8498-7ee9581294c9",
+     "name": "Jiri Prochazka"
+    },
+    {
+     "id": "eafca02e-f560-4d63-a43c-2d56d835aa78",
+     "name": "Navajo Stirling"
+    }
+   ],
+   "probabilities": [
+    0.3077,
+    0.6923
+   ],
+   "pick": "eafca02e-f560-4d63-a43c-2d56d835aa78",
+   "pick_name": "Navajo Stirling",
+   "rating_gap": -1,
+   "provisional": false,
+   "inactive": false,
+   "market": {
+    "probabilities": [
+     0.4373,
+     0.5627
+    ],
+    "decimal_odds": [
+     2.2,
+     1.71
+    ],
+    "book": "BetOnline.ag",
+    "observed_at": "2026-11-10T14:43:14Z"
+   }
+  },
+  {
+   "order": 1,
+   "group": "Main card",
+   "division": "Featherweight",
+   "title": false,
+   "rounds": 3,
+   "fighters": [
+    {
+     "id": "94eb4921-8cad-4c13-b366-8f26f4674859",
+     "name": "Aljamain Sterling"
+    },
+    {
+     "id": "28ef1e88-ecbc-4942-9bf0-2336babe07ac",
+     "name": "Kevin Vallejos"
+    }
+   ],
+   "probabilities": [
+    0.3718,
+    0.6282
+   ],
+   "pick": "28ef1e88-ecbc-4942-9bf0-2336babe07ac",
+   "pick_name": "Kevin Vallejos",
+   "rating_gap": 6,
+   "provisional": true,
+   "inactive": false,
+   "market": {
+    "probabilities": [
+     0.4741,
+     0.5259
+    ],
+    "decimal_odds": [
+     2.03,
+     1.83
+    ],
+    "book": "BetOnline.ag",
+    "observed_at": "2026-11-10T14:43:14Z"
+   }
+  },
+  {
+   "order": 2,
+   "group": "Main card",
+   "division": "Lightweight",
+   "title": false,
+   "rounds": 3,
+   "fighters": [
+    {
+     "id": "051fb686-c3ed-4b06-89eb-5cf09bf89077",
+     "name": "Dan Hooker"
+    },
+    {
+     "id": "9f49e384-dfaa-4651-9a71-f3d115b96982",
+     "name": "Brian Ortega"
+    }
+   ],
+   "probabilities": [
+    0.446,
+    0.554
+   ],
+   "pick": "9f49e384-dfaa-4651-9a71-f3d115b96982",
+   "pick_name": "Brian Ortega",
+   "rating_gap": -4,
+   "provisional": false,
+   "inactive": false
+  },
+  {
+   "order": 3,
+   "group": "Main card",
+   "division": "Flyweight",
+   "title": false,
+   "rounds": 3,
+   "fighters": [
+    {
+     "id": "98b93334-a937-4b9e-96a5-18e2a4917467",
+     "name": "Kyoji Horiguchi"
+    },
+    {
+     "id": "7e7eb5fe-680e-4b8d-8150-2bb9580acd14",
+     "name": "Asu Almabayev"
+    }
+   ],
+   "probabilities": [
+    0.4607,
+    0.5393
+   ],
+   "pick": "7e7eb5fe-680e-4b8d-8150-2bb9580acd14",
+   "pick_name": "Asu Almabayev",
+   "rating_gap": 1,
+   "provisional": false,
+   "inactive": false
+  },
+  {
+   "order": 4,
+   "group": "Main card",
+   "division": "Middleweight",
+   "title": false,
+   "rounds": 3,
+   "fighters": [
+    {
+     "id": "2d871d5d-5cf3-46db-ab1c-0092e5ad0662",
+     "name": "Jared Cannonier"
+    },
+    {
+     "id": "900d4c7d-7e35-494f-877b-a59472c6a45b",
+     "name": "Ikram Aliskerov"
+    }
+   ],
+   "probabilities": [
+    0.1354,
+    0.8646
+   ],
+   "pick": "900d4c7d-7e35-494f-877b-a59472c6a45b",
+   "pick_name": "Ikram Aliskerov",
+   "rating_gap": -5,
+   "provisional": false,
+   "inactive": false
+  },
+  {
+   "order": 5,
+   "group": "Prelims",
+   "division": "Bantamweight",
+   "title": false,
+   "rounds": 3,
+   "fighters": [
+    {
+     "id": "eabfec43-b257-48a1-9e67-61f7378293bc",
+     "name": "Aleksandre Topuria"
+    },
+    {
+     "id": "b33e5b92-f821-4f66-944e-a4b0140446b6",
+     "name": "Santiago Luna"
+    }
+   ],
+   "probabilities": [
+    0.4472,
+    0.5528
+   ],
+   "pick": "b33e5b92-f821-4f66-944e-a4b0140446b6",
+   "pick_name": "Santiago Luna",
+   "rating_gap": 0,
+   "provisional": true,
+   "inactive": false
+  },
+  {
+   "order": 6,
+   "group": "Prelims",
+   "division": "Heavyweight",
+   "title": false,
+   "rounds": 3,
+   "fighters": [
+    {
+     "id": "b220c68b-d2cc-46cf-8d9c-93b7baa6bf34",
+     "name": "Shamil Gaziev"
+    },
+    {
+     "id": "4820d6a3-e90b-4d27-95fa-efeb39213b24",
+     "name": "Tallison Teixeira"
+    }
+   ],
+   "probabilities": [
+    0.5333,
+    0.4667
+   ],
+   "pick": "b220c68b-d2cc-46cf-8d9c-93b7baa6bf34",
+   "pick_name": "Shamil Gaziev",
+   "rating_gap": 1,
+   "provisional": true,
+   "inactive": false
+  },
+  {
+   "order": 7,
+   "group": "Prelims",
+   "division": "Flyweight",
+   "title": false,
+   "rounds": 3,
+   "fighters": [
+    {
+     "id": "f4407379-bc97-4ee4-9626-672db95091be",
+     "name": "Amir Albazi"
+    },
+    {
+     "id": "8a136475-488f-4d72-8976-a0509778e44c",
+     "name": "Alessandro Costa"
+    }
+   ],
+   "probabilities": [
+    0.3531,
+    0.6469
+   ],
+   "pick": "8a136475-488f-4d72-8976-a0509778e44c",
+   "pick_name": "Alessandro Costa",
+   "rating_gap": -1,
+   "provisional": false,
+   "inactive": false
+  },
+  {
+   "order": 8,
+   "group": "Prelims",
+   "division": "Welterweight",
+   "title": false,
+   "rounds": 3,
+   "fighters": [
+    {
+     "id": "8d09f359-b5e4-4781-b1e4-51b80ab1a58e",
+     "name": "Jake Matthews"
+    },
+    {
+     "id": "eca5811b-6e84-4358-8d3c-b8a8764ebcd3",
+     "name": "Tahir Abdullayev"
+    }
+   ],
+   "probabilities": [
+    0.5543,
+    0.4457
+   ],
+   "pick": "8d09f359-b5e4-4781-b1e4-51b80ab1a58e",
+   "pick_name": "Jake Matthews",
+   "rating_gap": 5,
+   "provisional": true,
+   "inactive": false
+  }
+ ],
+ "not_picked": [],
+ "market_source": {
+  "name": "UFC Betting Odds Daily (Kaggle, CC0 public domain)",
+  "url": "https://www.kaggle.com/datasets/jerzyszocik/ufc-betting-odds-daily-dataset",
+  "file_sha256": "21a53600ba194a890b16e86a6de86098fdaa746e675ab71ea5c7424020b60d48",
+  "captured_through": "2026-11-10T14:43:14Z",
+  "method": "Latest BetOnline.ag or Pinnacle moneyline seen before the freeze; bookmaker margin removed proportionally. Shown for comparison, not advice."
+ }
+}

@@ -1,0 +1,341 @@
+{
+  "event": "ufc-335",
+  "prepared_at": "2026-12-12T23:13:09.147708+00:00",
+  "market_snapshot": {
+    "book": "DraftKings",
+    "published_at": "2026-12-12T18:00:00+00:00",
+    "source_url": "https://dknetwork.draftkings.com/2026/12/12/ufc-335-oliveira-vs-lopes-fight-card-odds-betting-splits/"
+  },
+  "official_forecasts_frozen_at": "2026-12-09T00:44:50Z",
+  "official_lock_sha256": "d72db763d4cddeec2db9c43ed1470b51acdea48d7618e51bc37a3b504802eb81",
+  "round_model_manifest_sha256": "e61844cb54c081a0bd8ae4d20e02d0d05494e842dbdc5ab15c1b611dbe221ec1",
+  "round_history_through": "2026-10-31",
+  "scope": "Scheduled prelims and main card. The early prelim broadcast started before this snapshot.",
+  "grading": "Score the official frozen forecasts versus the no-vig prices on the same decided bouts. Separately score the saved first-round branch after a completed, classified first round versus carrying forward the original forecast on the identical bouts.",
+  "bouts": [
+    {
+      "fighters": [
+        "Charles Oliveira",
+        "Diego Lopes"
+      ],
+      "group": "Main Card",
+      "rounds": 5,
+      "american": [
+        -162,
+        136
+      ],
+      "market_no_vig": [
+        0.593369754159424,
+        0.40663024584057605
+      ],
+      "official": [
+        0.4412,
+        0.5588
+      ],
+      "pick": "Diego Lopes",
+      "provisional": false,
+      "round_one_scenarios_first_fighter": {
+        "state_probability": {
+          "control_a": 0.14332017232559083,
+          "control_b": 0.1526961722215885,
+          "range": 0.31909350064911546,
+          "mixed": 0.021417367347550394,
+          "finish_a": 0.15076061310363378,
+          "finish_b": 0.21271217435252096
+        },
+        "win_a_given_state": {
+          "control_a": 0.6157551846043132,
+          "control_b": 0.4117675576126484,
+          "range": 0.528269241299384,
+          "mixed": 0.4902889650701355,
+          "finish_a": 1.0,
+          "finish_b": 0.0
+        },
+        "win_a_pooled": 0.48095406252681383
+      }
+    },
+    {
+      "fighters": [
+        "Alex Pereira",
+        "Sergei Pavlovich"
+      ],
+      "group": "Main Card",
+      "rounds": 5,
+      "american": [
+        150,
+        -180
+      ],
+      "market_no_vig": [
+        0.38356164383561653,
+        0.6164383561643835
+      ],
+      "official": [
+        0.4418,
+        0.5582
+      ],
+      "pick": "Sergei Pavlovich",
+      "provisional": false,
+      "round_one_scenarios_first_fighter": {
+        "state_probability": {
+          "control_a": 0.076207809042035,
+          "control_b": 0.14547727658575013,
+          "range": 0.4090220351306024,
+          "mixed": 0.012755500586107834,
+          "finish_a": 0.16163977149413944,
+          "finish_b": 0.19489760716136523
+        },
+        "win_a_given_state": {
+          "control_a": 0.5843165421382162,
+          "control_b": 0.3866963318277538,
+          "range": 0.4668816427639163,
+          "mixed": 0.46662458181165944,
+          "finish_a": 1.0,
+          "finish_b": 0.0
+        },
+        "win_a_pooled": 0.45934169399271885
+      }
+    },
+    {
+      "fighters": [
+        "Brandon Moreno",
+        "Charles Johnson"
+      ],
+      "group": "Main Card",
+      "rounds": 3,
+      "american": [
+        -245,
+        200
+      ],
+      "market_no_vig": [
+        0.6805555555555556,
+        0.3194444444444444
+      ],
+      "official": [
+        0.6519,
+        0.3481
+      ],
+      "pick": "Brandon Moreno",
+      "provisional": false,
+      "round_one_scenarios_first_fighter": {
+        "state_probability": {
+          "control_a": 0.22426840432693698,
+          "control_b": 0.12552966443784366,
+          "range": 0.4550932036761515,
+          "mixed": 0.015116217626913713,
+          "finish_a": 0.12479831560354718,
+          "finish_b": 0.05519419432860703
+        },
+        "win_a_given_state": {
+          "control_a": 0.7916058657596958,
+          "control_b": 0.4159518309107806,
+          "range": 0.6270792871341183,
+          "mixed": 0.6082979321359845,
+          "finish_a": 1.0,
+          "finish_b": 0.0
+        },
+        "win_a_pooled": 0.6491194793948469
+      }
+    },
+    {
+      "fighters": [
+        "King Green",
+        "Jared Gordon"
+      ],
+      "group": "Main Card",
+      "rounds": 3,
+      "american": [
+        -225,
+        185
+      ],
+      "market_no_vig": [
+        0.6636481241914618,
+        0.3363518758085382
+      ],
+      "official": [
+        0.5599,
+        0.4401
+      ],
+      "pick": "King Green",
+      "provisional": false,
+      "round_one_scenarios_first_fighter": {
+        "state_probability": {
+          "control_a": 0.14228212478394306,
+          "control_b": 0.1654592616477396,
+          "range": 0.3705834025565533,
+          "mixed": 0.015705480636349148,
+          "finish_a": 0.1712983599840645,
+          "finish_b": 0.13467137039135024
+        },
+        "win_a_given_state": {
+          "control_a": 0.7408175775403484,
+          "control_b": 0.36362246447199725,
+          "range": 0.5911617063989415,
+          "mixed": 0.5582501870166853,
+          "finish_a": 1.0,
+          "finish_b": 0.0
+        },
+        "win_a_pooled": 0.5647104676047536
+      }
+    },
+    {
+      "fighters": [
+        "Damian Pinas",
+        "Chris Ewert"
+      ],
+      "group": "Main Card",
+      "rounds": 3,
+      "american": [
+        -1000,
+        650
+      ],
+      "market_no_vig": [
+        0.8720930232558138,
+        0.12790697674418616
+      ],
+      "official": null,
+      "reason": "Not enough UFC fights to forecast",
+      "user_stated_pick": "Damian Pinas"
+    },
+    {
+      "fighters": [
+        "Kyler Phillips",
+        "Ethyn Ewing"
+      ],
+      "group": "Prelims",
+      "rounds": 3,
+      "american": [
+        225,
+        -278
+      ],
+      "market_no_vig": [
+        0.2949668357393679,
+        0.7050331642606321
+      ],
+      "official": [
+        0.3807,
+        0.6193
+      ],
+      "pick": "Ethyn Ewing",
+      "provisional": true,
+      "round_one_scenarios_first_fighter": {
+        "state_probability": {
+          "control_a": 0.21145691012067974,
+          "control_b": 0.13254476431545179,
+          "range": 0.44514872285032425,
+          "mixed": 0.01603403671729013,
+          "finish_a": 0.07723961767099433,
+          "finish_b": 0.11757594832525961
+        },
+        "win_a_given_state": {
+          "control_a": 0.5829202461848241,
+          "control_b": 0.22627962157950282,
+          "range": 0.3933750219676696,
+          "mixed": 0.3953378169659114,
+          "finish_a": 1.0,
+          "finish_b": 0.0
+        },
+        "win_a_pooled": 0.41194356059075915
+      }
+    },
+    {
+      "fighters": [
+        "Chase Hooper",
+        "Chris Padilla"
+      ],
+      "group": "Prelims",
+      "rounds": 3,
+      "american": [
+        145,
+        -175
+      ],
+      "market_no_vig": [
+        0.3907637655417407,
+        0.6092362344582594
+      ],
+      "official": [
+        0.4045,
+        0.5955
+      ],
+      "pick": "Chris Padilla",
+      "provisional": false,
+      "round_one_scenarios_first_fighter": {
+        "state_probability": {
+          "control_a": 0.15864620378839855,
+          "control_b": 0.1373206896024793,
+          "range": 0.38795268260212634,
+          "mixed": 0.01669197451030795,
+          "finish_a": 0.12032615859679605,
+          "finish_b": 0.1790622908998917
+        },
+        "win_a_given_state": {
+          "control_a": 0.6174412098535051,
+          "control_b": 0.2515698038012352,
+          "range": 0.38451978380450347,
+          "mixed": 0.4248693770692349,
+          "finish_a": 1.0,
+          "finish_b": 0.0
+        },
+        "win_a_pooled": 0.4090939919965135
+      }
+    },
+    {
+      "fighters": [
+        "Chris Gutierrez",
+        "Cody Haddon"
+      ],
+      "group": "Prelims",
+      "rounds": 3,
+      "american": [
+        310,
+        -395
+      ],
+      "market_no_vig": [
+        0.23409789548356588,
+        0.7659021045164341
+      ],
+      "official": [
+        0.1859,
+        0.8141
+      ],
+      "pick": "Cody Haddon",
+      "provisional": true,
+      "round_one_scenarios_first_fighter": {
+        "state_probability": {
+          "control_a": 0.1490114943642444,
+          "control_b": 0.24165233816403348,
+          "range": 0.38214437211381325,
+          "mixed": 0.01686278955866584,
+          "finish_a": 0.051571497080879755,
+          "finish_b": 0.15875750871836328
+        },
+        "win_a_given_state": {
+          "control_a": 0.43997071614364835,
+          "control_b": 0.13535652513008029,
+          "range": 0.2496898451029127,
+          "mixed": 0.2559092000612856,
+          "finish_a": 1.0,
+          "finish_b": 0.0
+        },
+        "win_a_pooled": 0.24957432382020206
+      }
+    },
+    {
+      "fighters": [
+        "Quentin Pasley",
+        "Junior Tafa"
+      ],
+      "group": "Prelims",
+      "rounds": 3,
+      "american": [
+        -360,
+        285
+      ],
+      "market_no_vig": [
+        0.7508125677139762,
+        0.2491874322860238
+      ],
+      "official": null,
+      "reason": "Not enough UFC fights to forecast"
+    }
+  ]
+}

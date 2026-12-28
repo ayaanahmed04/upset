@@ -1,0 +1,1279 @@
+{
+  "archive": {
+    "release": "https://github.com/Jadevit/fight-canon-db/releases/tag/db-2026-12-12-0408",
+    "sha256": "1131e8622dbb7eb3b515735c27856bffd36e8dcfc00ec0591b90f9d4fe8fb431",
+    "identity_join": "Exact UFCStats source ID",
+    "outside_history": "Fight Canon bouts explicitly marked professional, held strictly before the comparison date. Regional coverage is incomplete."
+  },
+  "rankings": {
+    "documentation": "https://github.com/nlbair/ufc-data/blob/main/METHODS.md",
+    "source": "N. Bair, UFC Data, version 0.1.1",
+    "license": "CC BY 4.0",
+    "csv_sha256": "d63add2ae5c5bafafab56c5cddde9620ec7501cca48ca912d35565f73e31dd61",
+    "ranked_training_bouts": 1797,
+    "joined_fights": 6658,
+    "training_start": "2014-01-01",
+    "meaning": "Opponents ranked 0\u201315 on a board dated before the bout. Counts are limited to observed boards beginning in 2013."
+  },
+  "inputs": {
+    "upset.sqlite": "622e9bff6dcf9794797f943131a0dc45b5f5acc6c9c15bf1773129e0abb5d58f",
+    "forecasts.jsonl_v51": "ed5422fe49ae9501e0658b7c897402d38e3382411f4bb7e8d8b83871642eeca7",
+    "forecasts.jsonl_v53": "cc60d76d86af011c266b676f53d408f1cc9908342280ee28d07e319d24b9372a",
+    "case.json": "e4a70342ce50c00418d09345e68a6fe8f1d7849b498189645d7e9bf62df56038",
+    "career-inputs.json.gz": "159c62d2da31ba87437b143203335678a914b374220c4b3d198d1818576bd61c"
+  },
+  "method": {
+    "model_baseline": "published 5.3 archived forecast",
+    "trained_bouts": 2702,
+    "training": "2010\u20132018",
+    "held_out": "2019\u20132026-11-07",
+    "ridge": 12,
+    "bootstrap_draws": 4000,
+    "cluster": "event date",
+    "held_out_bouts": 3177,
+    "source_bouts": 8968,
+    "pre_fight_only": "No same-date bouts enter the inputs.",
+    "coverage_definition": "The archive marks pro bouts. A matched identity is not a certification of a complete career."
+  },
+  "coverage": {
+    "overlapping_outside_and_ufc_fighter_dates": 0,
+    "upset_fighters_seen": 2762,
+    "fighters_matched_by_ufcstats_id": 2691,
+    "fighters_with_ufc_debut_dates_agreeing_within_one_day": 2677,
+    "holdout_both_fighters_matched": 3165,
+    "holdout_both_fighters_have_archived_outside_bouts": 3159
+  },
+  "models": {
+    "5.3": {
+      "metrics": {
+        "all": {
+          "bouts": 3177,
+          "log_loss": 0.637129027936595,
+          "brier": 0.22340711536486682,
+          "accuracy": 0.6307837582625118,
+          "delta_log_loss": 0.0,
+          "delta_log_loss_event_date_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "2019\u201322": {
+          "bouts": 1555,
+          "log_loss": 0.6505085924620131,
+          "brier": 0.22968479764756977,
+          "accuracy": 0.6077170418006431,
+          "delta_log_loss": 0.0,
+          "delta_log_loss_event_date_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "2023\u201324": {
+          "bouts": 818,
+          "log_loss": 0.6251670912616734,
+          "brier": 0.21806937187885575,
+          "accuracy": 0.6405867970660146,
+          "delta_log_loss": 0.0,
+          "delta_log_loss_event_date_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "2025\u201326": {
+          "bouts": 804,
+          "log_loss": 0.6234221142090587,
+          "brier": 0.2166962673822226,
+          "accuracy": 0.6654228855721394,
+          "delta_log_loss": 0.0,
+          "delta_log_loss_event_date_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "early_ufc_vs_veteran": {
+          "bouts": 519,
+          "log_loss": 0.6481019306715062,
+          "brier": 0.22924354429367247,
+          "accuracy": 0.5953757225433526,
+          "delta_log_loss": 0.0,
+          "delta_log_loss_event_date_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "garry_win_probability": 0.30074713155729527
+    },
+    "less_age": {
+      "retained_published_age_weight": 0.5,
+      "fitted_coefficients": {},
+      "metrics": {
+        "all": {
+          "bouts": 3177,
+          "log_loss": 0.6410592245473133,
+          "brier": 0.2251609845231628,
+          "accuracy": 0.6273213723638653,
+          "delta_log_loss": 0.003930196610718329,
+          "delta_log_loss_event_date_bootstrap_95": [
+            0.0010781160392747625,
+            0.006778231985315907
+          ]
+        },
+        "2019\u201322": {
+          "bouts": 1555,
+          "log_loss": 0.6539956457090175,
+          "brier": 0.23132871474940053,
+          "accuracy": 0.6070739549839228,
+          "delta_log_loss": 0.003487053247004284,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.0005720604316004163,
+            0.007451187937321358
+          ]
+        },
+        "2023\u201324": {
+          "bouts": 818,
+          "log_loss": 0.6295826961507344,
+          "brier": 0.2200059435870507,
+          "accuracy": 0.6466992665036675,
+          "delta_log_loss": 0.0044156048890611555,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.0009157970976009452,
+            0.009799828662309789
+          ]
+        },
+        "2025\u201326": {
+          "bouts": 804,
+          "log_loss": 0.6277155246989946,
+          "brier": 0.21847690863254104,
+          "accuracy": 0.6467661691542289,
+          "delta_log_loss": 0.004293410489935876,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.002009640960652115,
+            0.010360771535391741
+          ]
+        },
+        "early_ufc_vs_veteran": {
+          "bouts": 519,
+          "log_loss": 0.650343449164299,
+          "brier": 0.23024744816775375,
+          "accuracy": 0.5857418111753372,
+          "delta_log_loss": 0.002241518492792831,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.004037917745173402,
+            0.00844067603314642
+          ]
+        }
+      },
+      "garry_win_probability": 0.2858162860098934
+    },
+    "age_and_career_mileage_interaction": {
+      "retained_published_age_weight": 1,
+      "fitted_coefficients": {
+        "age_x_pro_years": -0.0015288162363626132,
+        "age_x_ufc_minutes": -0.004134595082412458
+      },
+      "metrics": {
+        "all": {
+          "bouts": 3177,
+          "log_loss": 0.6371565413744235,
+          "brier": 0.22343748985743317,
+          "accuracy": 0.6329870947434687,
+          "delta_log_loss": 2.7513437828454602e-05,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.0005446964394996767,
+            0.0006166295649653187
+          ]
+        },
+        "2019\u201322": {
+          "bouts": 1555,
+          "log_loss": 0.6507182148460979,
+          "brier": 0.2297893905048516,
+          "accuracy": 0.6115755627009646,
+          "delta_log_loss": 0.00020962238408476344,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.0005881802025552144,
+            0.0010387463644353145
+          ]
+        },
+        "2023\u201324": {
+          "bouts": 818,
+          "log_loss": 0.6248854093453179,
+          "brier": 0.21795253003795415,
+          "accuracy": 0.6430317848410758,
+          "delta_log_loss": -0.0002816819163554455,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.0014957573320402997,
+            0.0009072746110938351
+          ]
+        },
+        "2025\u201326": {
+          "bouts": 804,
+          "log_loss": 0.6234119938014815,
+          "brier": 0.21673287745146078,
+          "accuracy": 0.664179104477612,
+          "delta_log_loss": -1.0120407577179685e-05,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.0011408962467371188,
+            0.0011423017081196101
+          ]
+        },
+        "early_ufc_vs_veteran": {
+          "bouts": 519,
+          "log_loss": 0.648300366459613,
+          "brier": 0.22935418348721465,
+          "accuracy": 0.5973025048169557,
+          "delta_log_loss": 0.00019843578810674206,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.001035155008718301,
+            0.001412184138927945
+          ]
+        }
+      },
+      "garry_win_probability": 0.3020436792994523
+    },
+    "confidence_by_experience_gap": {
+      "retained_published_age_weight": 1,
+      "fitted_coefficients": {
+        "early_evidence_gap_offset": 0.1568725601159542
+      },
+      "metrics": {
+        "all": {
+          "bouts": 3177,
+          "log_loss": 0.6374591007126165,
+          "brier": 0.2235910702317991,
+          "accuracy": 0.6307837582625118,
+          "delta_log_loss": 0.00033007277602152356,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.0002554420416096059,
+            0.000948725287071645
+          ]
+        },
+        "2019\u201322": {
+          "bouts": 1555,
+          "log_loss": 0.6511193190192228,
+          "brier": 0.23000589960412837,
+          "accuracy": 0.6077170418006431,
+          "delta_log_loss": 0.0006107265572097232,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.00026237375751615055,
+            0.0014939016321333675
+          ]
+        },
+        "2023\u201324": {
+          "bouts": 818,
+          "log_loss": 0.6251619655646578,
+          "brier": 0.218094936303752,
+          "accuracy": 0.6405867970660146,
+          "delta_log_loss": -5.125697015476045e-06,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.0010275595527456118,
+            0.001064894281318306
+          ]
+        },
+        "2025\u201326": {
+          "bouts": 804,
+          "log_loss": 0.6235504154940312,
+          "brier": 0.21677611734519545,
+          "accuracy": 0.6654228855721394,
+          "delta_log_loss": 0.0001283012849725378,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.0012524299679408525,
+            0.0014947823949502215
+          ]
+        },
+        "early_ufc_vs_veteran": {
+          "bouts": 519,
+          "log_loss": 0.6500998342525837,
+          "brier": 0.23036101018021776,
+          "accuracy": 0.5953757225433526,
+          "delta_log_loss": 0.001997903581077504,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.001691999308747596,
+            0.005698690937937524
+          ]
+        }
+      },
+      "garry_win_probability": 0.2736657809355958
+    },
+    "no_age": {
+      "retained_published_age_weight": 0,
+      "fitted_coefficients": {},
+      "metrics": {
+        "all": {
+          "bouts": 3177,
+          "log_loss": 0.651288423642414,
+          "brier": 0.22996054653795098,
+          "accuracy": 0.6065470569719862,
+          "delta_log_loss": 0.014159395705819052,
+          "delta_log_loss_event_date_bootstrap_95": [
+            0.008340345114823762,
+            0.01991843683617461
+          ]
+        },
+        "2019\u201322": {
+          "bouts": 1555,
+          "log_loss": 0.6630274302163264,
+          "brier": 0.23566337078172675,
+          "accuracy": 0.5909967845659164,
+          "delta_log_loss": 0.012518837754313292,
+          "delta_log_loss_event_date_bootstrap_95": [
+            0.004374354828187802,
+            0.020635665161849
+          ]
+        },
+        "2023\u201324": {
+          "bouts": 818,
+          "log_loss": 0.6403822191179462,
+          "brier": 0.22500073976801024,
+          "accuracy": 0.6210268948655256,
+          "delta_log_loss": 0.015215127856272891,
+          "delta_log_loss_event_date_bootstrap_95": [
+            0.004441572923661104,
+            0.026048645852224758
+          ]
+        },
+        "2025\u201326": {
+          "bouts": 804,
+          "log_loss": 0.6396803640386591,
+          "brier": 0.22397700205877216,
+          "accuracy": 0.6218905472636815,
+          "delta_log_loss": 0.01625824982960042,
+          "delta_log_loss_event_date_bootstrap_95": [
+            0.0035478103199039716,
+            0.02869136344094414
+          ]
+        },
+        "early_ufc_vs_veteran": {
+          "bouts": 519,
+          "log_loss": 0.6579615157503635,
+          "brier": 0.2337591560626325,
+          "accuracy": 0.5741811175337187,
+          "delta_log_loss": 0.009859585078857406,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.0028426951726759513,
+            0.022412662416750377
+          ]
+        }
+      },
+      "garry_win_probability": 0.271339057501061
+    },
+    "ufc_count_only": {
+      "retained_published_age_weight": 1,
+      "fitted_coefficients": {
+        "ufc_bouts": 0.07227689644496522
+      },
+      "metrics": {
+        "all": {
+          "bouts": 3177,
+          "log_loss": 0.6377032695216719,
+          "brier": 0.2236619624588735,
+          "accuracy": 0.6307837582625118,
+          "delta_log_loss": 0.0005742415850769452,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.0004800715000117734,
+            0.0015867244011991623
+          ]
+        },
+        "2019\u201322": {
+          "bouts": 1555,
+          "log_loss": 0.6501918426556658,
+          "brier": 0.2295392379730947,
+          "accuracy": 0.6083601286173633,
+          "delta_log_loss": -0.00031674980634736655,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.0018051866429403412,
+            0.0012139790426165511
+          ]
+        },
+        "2023\u201324": {
+          "bouts": 818,
+          "log_loss": 0.6263335579937085,
+          "brier": 0.21864309942848165,
+          "accuracy": 0.6430317848410758,
+          "delta_log_loss": 0.0011664667320351251,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.0008550021090693746,
+            0.0030953826555915054
+          ]
+        },
+        "2025\u201326": {
+          "bouts": 804,
+          "log_loss": 0.6251170665446991,
+          "brier": 0.2174010999392797,
+          "accuracy": 0.6616915422885572,
+          "delta_log_loss": 0.0016949523356403955,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.00014794951113561864,
+            0.0035144858483252867
+          ]
+        },
+        "early_ufc_vs_veteran": {
+          "bouts": 519,
+          "log_loss": 0.6502501499010194,
+          "brier": 0.23013706372172904,
+          "accuracy": 0.5953757225433526,
+          "delta_log_loss": 0.0021482192295132706,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.002009291236840081,
+            0.006158777415966599
+          ]
+        }
+      },
+      "garry_win_probability": 0.32349409312560196
+    },
+    "ufc_exposure": {
+      "retained_published_age_weight": 1,
+      "fitted_coefficients": {
+        "ufc_bouts": 0.07023883454060811,
+        "ufc_years": -0.31772642761284653,
+        "ufc_minutes": 0.43736644484235415,
+        "veteran_opponents": -0.017487650614758474,
+        "inactive_years": 0.24070049417860048
+      },
+      "metrics": {
+        "all": {
+          "bouts": 3177,
+          "log_loss": 0.6374004974789897,
+          "brier": 0.22350354300573022,
+          "accuracy": 0.6336166194523135,
+          "delta_log_loss": 0.0002714695423947717,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.0026609031031601185,
+            0.003124280919773219
+          ]
+        },
+        "2019\u201322": {
+          "bouts": 1555,
+          "log_loss": 0.6500601260044111,
+          "brier": 0.2293329799093595,
+          "accuracy": 0.6115755627009646,
+          "delta_log_loss": -0.0004484664576019118,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.004510954974023702,
+            0.003627872399198753
+          ]
+        },
+        "2023\u201324": {
+          "bouts": 818,
+          "log_loss": 0.627585005142889,
+          "brier": 0.21933111743881337,
+          "accuracy": 0.6515892420537898,
+          "delta_log_loss": 0.0024179138812157087,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.0034582893015453553,
+            0.008411967677474177
+          ]
+        },
+        "2025\u201326": {
+          "bouts": 804,
+          "log_loss": 0.6229021770485174,
+          "brier": 0.21647402774278812,
+          "accuracy": 0.6579601990049752,
+          "delta_log_loss": -0.0005199371605414015,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.005982604463907514,
+            0.004660567366022782
+          ]
+        },
+        "early_ufc_vs_veteran": {
+          "bouts": 519,
+          "log_loss": 0.6462859948207417,
+          "brier": 0.228157985126307,
+          "accuracy": 0.605009633911368,
+          "delta_log_loss": -0.0018159358507645444,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.008915939620312448,
+            0.004869620170524969
+          ]
+        }
+      },
+      "garry_win_probability": 0.3822046134050512
+    },
+    "ufc_exposure_instead_of_age": {
+      "retained_published_age_weight": 0,
+      "fitted_coefficients": {
+        "ufc_bouts": 0.15488536547269238,
+        "ufc_years": -0.4520341611148891,
+        "ufc_minutes": 0.3902651697061827,
+        "veteran_opponents": -0.047187394643457094,
+        "inactive_years": 0.24709797215032234
+      },
+      "metrics": {
+        "all": {
+          "bouts": 3177,
+          "log_loss": 0.6507768839080109,
+          "brier": 0.22971433119879459,
+          "accuracy": 0.6024551463644948,
+          "delta_log_loss": 0.01364785597141602,
+          "delta_log_loss_event_date_bootstrap_95": [
+            0.007220625776226418,
+            0.02014398772994706
+          ]
+        },
+        "2019\u201322": {
+          "bouts": 1555,
+          "log_loss": 0.6630385494917498,
+          "brier": 0.23549187871507204,
+          "accuracy": 0.580064308681672,
+          "delta_log_loss": 0.012529957029736676,
+          "delta_log_loss_event_date_bootstrap_95": [
+            0.004113758961502405,
+            0.0209973588884957
+          ]
+        },
+        "2023\u201324": {
+          "bouts": 818,
+          "log_loss": 0.6408200134766336,
+          "brier": 0.22541639854537532,
+          "accuracy": 0.6234718826405868,
+          "delta_log_loss": 0.015652922214960407,
+          "delta_log_loss_event_date_bootstrap_95": [
+            0.003528042742083557,
+            0.028378139346791762
+          ]
+        },
+        "2025\u201326": {
+          "bouts": 804,
+          "log_loss": 0.6371920953883005,
+          "brier": 0.22291286667477164,
+          "accuracy": 0.6243781094527363,
+          "delta_log_loss": 0.013769981179241978,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.0008301580387531342,
+            0.02839552550126415
+          ]
+        },
+        "early_ufc_vs_veteran": {
+          "bouts": 519,
+          "log_loss": 0.6530404339209931,
+          "brier": 0.23146253524795524,
+          "accuracy": 0.5857418111753372,
+          "delta_log_loss": 0.004938503249486962,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.009020059577713685,
+            0.018417647110479395
+          ]
+        }
+      },
+      "garry_win_probability": 0.32115518857201864
+    },
+    "pro_exposure_instead_of_age": {
+      "retained_published_age_weight": 0,
+      "fitted_coefficients": {
+        "ufc_bouts": 0.063256836577955,
+        "ufc_years": -0.28130608395643786,
+        "ufc_minutes": 0.39741822001923344,
+        "veteran_opponents": -0.013246287162587092,
+        "inactive_years": 0.24508816997264735,
+        "outside_bouts": -0.011368378696113884,
+        "pro_years": -0.1825463195274761,
+        "long_pro_career": -0.04326131309332132
+      },
+      "metrics": {
+        "all": {
+          "bouts": 3177,
+          "log_loss": 0.647511002706159,
+          "brier": 0.22817239960983565,
+          "accuracy": 0.6159899276046585,
+          "delta_log_loss": 0.010381974769563953,
+          "delta_log_loss_event_date_bootstrap_95": [
+            0.004762167430857411,
+            0.016045691940482977
+          ]
+        },
+        "2019\u201322": {
+          "bouts": 1555,
+          "log_loss": 0.6611129207098596,
+          "brier": 0.23453690778918865,
+          "accuracy": 0.5903536977491961,
+          "delta_log_loss": 0.010604328247846446,
+          "delta_log_loss_event_date_bootstrap_95": [
+            0.0033239652607081637,
+            0.01814226371668987
+          ]
+        },
+        "2023\u201324": {
+          "bouts": 818,
+          "log_loss": 0.6366572035616731,
+          "brier": 0.2236673849718551,
+          "accuracy": 0.6308068459657702,
+          "delta_log_loss": 0.011490112299999838,
+          "delta_log_loss_event_date_bootstrap_95": [
+            0.0007308761557613523,
+            0.02255233031709654
+          ]
+        },
+        "2025\u201326": {
+          "bouts": 804,
+          "log_loss": 0.6322466061942621,
+          "brier": 0.22044639432995292,
+          "accuracy": 0.650497512437811,
+          "delta_log_loss": 0.008824491985203462,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.003352523181350898,
+            0.02089588205050881
+          ]
+        },
+        "early_ufc_vs_veteran": {
+          "bouts": 519,
+          "log_loss": 0.6534496758988667,
+          "brier": 0.23158921590272283,
+          "accuracy": 0.5934489402697495,
+          "delta_log_loss": 0.0053477452273605255,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.0077960643305456205,
+            0.018211105641481398
+          ]
+        }
+      },
+      "garry_win_probability": 0.4168375872259924
+    },
+    "age_plus_pro_exposure": {
+      "retained_published_age_weight": 0,
+      "fitted_coefficients": {
+        "age_light": -0.12698789160064916,
+        "age_heavy": -0.0345030411294104,
+        "ufc_bouts": 0.052346143443857886,
+        "ufc_years": -0.2806644469510545,
+        "ufc_minutes": 0.4312985300283492,
+        "veteran_opponents": -0.007939759060774432,
+        "inactive_years": 0.24776946335115893,
+        "outside_bouts": -0.06800234191020733,
+        "pro_years": -0.07282718973213018,
+        "long_pro_career": 0.002566120644393262
+      },
+      "metrics": {
+        "all": {
+          "bouts": 3177,
+          "log_loss": 0.6382883005068221,
+          "brier": 0.22387923119921227,
+          "accuracy": 0.6307837582625118,
+          "delta_log_loss": 0.0011592725702270416,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.0019171305208780735,
+            0.004256320593255892
+          ]
+        },
+        "2019\u201322": {
+          "bouts": 1555,
+          "log_loss": 0.6513789068703746,
+          "brier": 0.2298272860680349,
+          "accuracy": 0.6077170418006431,
+          "delta_log_loss": 0.0008703144083615535,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.003451005091327438,
+            0.005139229749138824
+          ]
+        },
+        "2023\u201324": {
+          "bouts": 818,
+          "log_loss": 0.6285569581884916,
+          "brier": 0.21983855059139268,
+          "accuracy": 0.6503667481662592,
+          "delta_log_loss": 0.0033898669268182567,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.002547158401779947,
+            0.00956176143457727
+          ]
+        },
+        "2025\u201326": {
+          "bouts": 804,
+          "log_loss": 0.622870819314123,
+          "brier": 0.21648626032381077,
+          "accuracy": 0.6554726368159204,
+          "delta_log_loss": -0.0005512948949356188,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.006238855976847136,
+            0.004746442910558378
+          ]
+        },
+        "early_ufc_vs_veteran": {
+          "bouts": 519,
+          "log_loss": 0.6488794402676554,
+          "brier": 0.2292838434285445,
+          "accuracy": 0.5973025048169557,
+          "delta_log_loss": 0.0007775095961492466,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.007232906413580778,
+            0.00870044756970661
+          ]
+        }
+      },
+      "garry_win_probability": 0.4178279194458061
+    },
+    "age_plus_pro_and_promotion": {
+      "retained_published_age_weight": 0,
+      "fitted_coefficients": {
+        "age_light": -0.12744426099179396,
+        "age_heavy": -0.035247015423622116,
+        "ufc_bouts": 0.05300654528061096,
+        "ufc_years": -0.27957061785234544,
+        "ufc_minutes": 0.43430011763115056,
+        "veteran_opponents": -0.008579852989424284,
+        "inactive_years": 0.24616524519868202,
+        "outside_bouts": -0.06717339510822773,
+        "pro_years": -0.07883901477264094,
+        "long_pro_career": 0.003141109220577139,
+        "established_bellator_early": -0.14363493406143474,
+        "established_other_major_early": 0.512510547381741
+      },
+      "metrics": {
+        "all": {
+          "bouts": 3177,
+          "log_loss": 0.638896928814675,
+          "brier": 0.22411447671765689,
+          "accuracy": 0.630154233553667,
+          "delta_log_loss": 0.0017679008780800247,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.0014516065294945518,
+            0.00489297233001246
+          ]
+        },
+        "2019\u201322": {
+          "bouts": 1555,
+          "log_loss": 0.6518079869859359,
+          "brier": 0.22999956491395124,
+          "accuracy": 0.6083601286173633,
+          "delta_log_loss": 0.0012993945239227834,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.0033428512014386713,
+            0.005841757104170564
+          ]
+        },
+        "2023\u201324": {
+          "bouts": 818,
+          "log_loss": 0.628426700559838,
+          "brier": 0.21978011992522198,
+          "accuracy": 0.6491442542787286,
+          "delta_log_loss": 0.0032596092981646584,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.0029445174951734845,
+            0.00961264818155442
+          ]
+        },
+        "2025\u201326": {
+          "bouts": 804,
+          "log_loss": 0.6245784602277921,
+          "brier": 0.2171420783482216,
+          "accuracy": 0.6529850746268657,
+          "delta_log_loss": 0.001156346018733356,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.00470374584176374,
+            0.006800716121063046
+          ]
+        },
+        "early_ufc_vs_veteran": {
+          "bouts": 519,
+          "log_loss": 0.6502817316822186,
+          "brier": 0.2298160897357292,
+          "accuracy": 0.5953757225433526,
+          "delta_log_loss": 0.00217980101071237,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.006580423113759938,
+            0.011150977788376405
+          ]
+        }
+      },
+      "garry_win_probability": 0.45466272950291986
+    },
+    "early_exposure_and_promotion": {
+      "retained_published_age_weight": 1,
+      "fitted_coefficients": {
+        "ufc_early_bouts": 0.05107816270592533,
+        "ufc_early_years": -0.016453048872399307,
+        "established_bellator_early": -0.13492973405712153,
+        "established_other_major_early": 0.5005131601393691
+      },
+      "metrics": {
+        "all": {
+          "bouts": 3177,
+          "log_loss": 0.638818604917774,
+          "brier": 0.22416339052601963,
+          "accuracy": 0.6273213723638653,
+          "delta_log_loss": 0.0016895769811789622,
+          "delta_log_loss_event_date_bootstrap_95": [
+            0.00028210006146374504,
+            0.0030453626537643563
+          ]
+        },
+        "2019\u201322": {
+          "bouts": 1555,
+          "log_loss": 0.6517055737115082,
+          "brier": 0.23020775712669764,
+          "accuracy": 0.6038585209003215,
+          "delta_log_loss": 0.0011969812494951441,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.0008813492264287122,
+            0.003227666514116467
+          ]
+        },
+        "2023\u201324": {
+          "bouts": 818,
+          "log_loss": 0.6258452003354915,
+          "brier": 0.21849358071204536,
+          "accuracy": 0.636919315403423,
+          "delta_log_loss": 0.000678109073818254,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.0015506489941129284,
+            0.00282892457648314
+          ]
+        },
+        "2025\u201326": {
+          "bouts": 804,
+          "log_loss": 0.6270934910795279,
+          "brier": 0.21824164222225936,
+          "accuracy": 0.6629353233830846,
+          "delta_log_loss": 0.003671376870469256,
+          "delta_log_loss_event_date_bootstrap_95": [
+            0.0006938161556190362,
+            0.006748061855238225
+          ]
+        },
+        "early_ufc_vs_veteran": {
+          "bouts": 519,
+          "log_loss": 0.6536854293374923,
+          "brier": 0.231643953372062,
+          "accuracy": 0.5799614643545279,
+          "delta_log_loss": 0.005583498665986173,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.0013945094060193795,
+            0.012845038284491203
+          ]
+        }
+      },
+      "garry_win_probability": 0.3568973560367308
+    },
+    "ranked_ufc_exposure": {
+      "retained_published_age_weight": 1,
+      "fitted_coefficients": {
+        "ranked_minutes": 0.3692926176426758
+      },
+      "metrics": {
+        "all": {
+          "bouts": 3177,
+          "log_loss": 0.637576131789804,
+          "brier": 0.2235937040847185,
+          "accuracy": 0.6295247088448221,
+          "delta_log_loss": 0.0004471038532090577,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.004085558727862451,
+            0.00487600383011912
+          ]
+        },
+        "2019\u201322": {
+          "bouts": 1555,
+          "log_loss": 0.6501938508581669,
+          "brier": 0.22966768986338795,
+          "accuracy": 0.6102893890675242,
+          "delta_log_loss": -0.0003147416038461428,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.0062489716975617305,
+            0.005799593417056365
+          ]
+        },
+        "2023\u201324": {
+          "bouts": 818,
+          "log_loss": 0.6263793178666911,
+          "brier": 0.2185649164152156,
+          "accuracy": 0.6491442542787286,
+          "delta_log_loss": 0.0012122266050178642,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.008635308375679877,
+            0.011464253703237443
+          ]
+        },
+        "2025\u201326": {
+          "bouts": 804,
+          "log_loss": 0.6245642420358265,
+          "brier": 0.21696248571136306,
+          "accuracy": 0.6467661691542289,
+          "delta_log_loss": 0.0011421278267678052,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.007879174219792597,
+            0.009980419610805164
+          ]
+        },
+        "early_ufc_vs_veteran": {
+          "bouts": 519,
+          "log_loss": 0.6506776339550467,
+          "brier": 0.23000952250005724,
+          "accuracy": 0.6011560693641619,
+          "delta_log_loss": 0.002575703283540532,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.007265141594106123,
+            0.011979367591178479
+          ]
+        }
+      },
+      "garry_win_probability": 0.43360273332828714
+    },
+    "ranked_ufc_exposure_and_wins": {
+      "retained_published_age_weight": 1,
+      "fitted_coefficients": {
+        "ranked_minutes": 0.49631621509091906,
+        "ranked_wins": -0.08221327405927391,
+        "ranked_losses": -0.060523152565031414
+      },
+      "metrics": {
+        "all": {
+          "bouts": 3177,
+          "log_loss": 0.6371704792179793,
+          "brier": 0.2234171913732874,
+          "accuracy": 0.6304689959080894,
+          "delta_log_loss": 4.1451281384314646e-05,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.004490962348547033,
+            0.004357537217975685
+          ]
+        },
+        "2019\u201322": {
+          "bouts": 1555,
+          "log_loss": 0.6499389954084412,
+          "brier": 0.22958910917235684,
+          "accuracy": 0.6102893890675242,
+          "delta_log_loss": -0.000569597053571813,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.006200090826626115,
+            0.005281619568970207
+          ]
+        },
+        "2023\u201324": {
+          "bouts": 818,
+          "log_loss": 0.6257220579335065,
+          "brier": 0.21825767290150347,
+          "accuracy": 0.6503667481662592,
+          "delta_log_loss": 0.0005549666718332522,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.009099701127059996,
+            0.01057157430989008
+          ]
+        },
+        "2025\u201326": {
+          "bouts": 804,
+          "log_loss": 0.6241229244101812,
+          "brier": 0.2167295718861808,
+          "accuracy": 0.6492537313432836,
+          "delta_log_loss": 0.0007008102011225565,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.00802900354492705,
+            0.00937559059555637
+          ]
+        },
+        "early_ufc_vs_veteran": {
+          "bouts": 519,
+          "log_loss": 0.6497677131045021,
+          "brier": 0.22958291244740142,
+          "accuracy": 0.5973025048169557,
+          "delta_log_loss": 0.0016657824329959308,
+          "delta_log_loss_event_date_bootstrap_95": [
+            -0.007655418829941057,
+            0.010525303782342867
+          ]
+        }
+      },
+      "garry_win_probability": 0.4327164925997262
+    }
+  },
+  "65_to_75_percent_early_ufc_favorites_against_veterans": {
+    "bouts": 87,
+    "actual_wins": 63,
+    "expected_wins": 60.317737,
+    "actual_minus_expected_event_date_bootstrap_95": [
+      -0.06637986746637713,
+      0.12050906802325582
+    ]
+  },
+  "career_example": {
+    "names": [
+      "Yaroslav Amosov",
+      "Ian Machado Garry"
+    ],
+    "pre_fight_date": "2026-12-05",
+    "history": [
+      {
+        "age": 33.23750855578371,
+        "age_over_32": 1.2375085557837124,
+        "appearances": 2,
+        "minutes": 9.45,
+        "first_ufc": "2025-12-13",
+        "ufc_years_raw": 0.9774127310061602,
+        "pro_years_raw": 14.47501711156742,
+        "matched": true,
+        "outside_bouts": 29,
+        "outside_bouts_before_ufc": 29,
+        "bellator_before_ufc": 9,
+        "other_major_before_ufc": 0,
+        "first_pro": "2012-06-14",
+        "observed_ranked_opponents": {}
+      },
+      {
+        "age": 29.048596851471594,
+        "age_over_32": 0,
+        "appearances": 12,
+        "minutes": 187.3,
+        "first_ufc": "2021-11-06",
+        "ufc_years_raw": 5.078713210130048,
+        "pro_years_raw": 7.800136892539356,
+        "matched": true,
+        "outside_bouts": 7,
+        "outside_bouts_before_ufc": 7,
+        "bellator_before_ufc": 0,
+        "other_major_before_ufc": 0,
+        "first_pro": "2019-02-16",
+        "observed_ranked_opponents": {
+          "bouts": 7,
+          "seconds": 6777,
+          "wins": 6,
+          "losses": 1
+        }
+      }
+    ],
+    "baseline_garry_probability": 0.30074713155729527
+  },
+  "promotion_transition": {
+    "2010": {
+      "established_bellator": {
+        "bouts": 75,
+        "wins": 34,
+        "win_rate": 0.4533333333333333,
+        "win_rate_wilson_95": [
+          0.3456979638413221,
+          0.565516261457073
+        ],
+        "by_ufc_appearance": {
+          "1": {
+            "bouts": 34,
+            "wins": 16
+          },
+          "2": {
+            "bouts": 23,
+            "wins": 9
+          },
+          "3": {
+            "bouts": 18,
+            "wins": 9
+          }
+        },
+        "forecasted_bouts": 40,
+        "wins_in_forecasted_bouts": 18,
+        "expected_wins_in_forecasted_bouts": 18.230805,
+        "actual_minus_expected_event_date_bootstrap_95": [
+          -0.15573635684885287,
+          0.14326778554006978
+        ]
+      },
+      "established_other_major": {
+        "bouts": 45,
+        "wins": 24,
+        "win_rate": 0.5333333333333333,
+        "win_rate_wilson_95": [
+          0.3907745474012537,
+          0.670648679349887
+        ],
+        "by_ufc_appearance": {
+          "1": {
+            "bouts": 13,
+            "wins": 7
+          },
+          "2": {
+            "bouts": 19,
+            "wins": 11
+          },
+          "3": {
+            "bouts": 13,
+            "wins": 6
+          }
+        },
+        "forecasted_bouts": 32,
+        "wins_in_forecasted_bouts": 17,
+        "expected_wins_in_forecasted_bouts": 17.450194,
+        "actual_minus_expected_event_date_bootstrap_95": [
+          -0.17189774460227272,
+          0.1413880443548387
+        ]
+      },
+      "less_than_three_archived_outside": {
+        "bouts": 19,
+        "wins": 10,
+        "win_rate": 0.5263157894736842,
+        "win_rate_wilson_95": [
+          0.3170780924511316,
+          0.7267019483882042
+        ],
+        "by_ufc_appearance": {
+          "1": {
+            "bouts": 7,
+            "wins": 2
+          },
+          "2": {
+            "bouts": 5,
+            "wins": 3
+          },
+          "3": {
+            "bouts": 7,
+            "wins": 5
+          }
+        },
+        "forecasted_bouts": 12,
+        "wins_in_forecasted_bouts": 8,
+        "expected_wins_in_forecasted_bouts": 6.059868,
+        "actual_minus_expected_event_date_bootstrap_95": [
+          -0.07463050208333331,
+          0.3681427041666667
+        ]
+      },
+      "other_archived_pro": {
+        "bouts": 1252,
+        "wins": 613,
+        "win_rate": 0.48961661341853036,
+        "win_rate_wilson_95": [
+          0.46200078318834525,
+          0.5172959665587005
+        ],
+        "by_ufc_appearance": {
+          "1": {
+            "bouts": 373,
+            "wins": 166
+          },
+          "2": {
+            "bouts": 420,
+            "wins": 211
+          },
+          "3": {
+            "bouts": 459,
+            "wins": 236
+          }
+        },
+        "forecasted_bouts": 868,
+        "wins_in_forecasted_bouts": 443,
+        "expected_wins_in_forecasted_bouts": 449.355041,
+        "actual_minus_expected_event_date_bootstrap_95": [
+          -0.03857281595661714,
+          0.025010233823615415
+        ]
+      }
+    },
+    "2019": {
+      "established_bellator": {
+        "bouts": 38,
+        "wins": 19,
+        "win_rate": 0.5,
+        "win_rate_wilson_95": [
+          0.3484992836439511,
+          0.6515007163560489
+        ],
+        "by_ufc_appearance": {
+          "1": {
+            "bouts": 18,
+            "wins": 9
+          },
+          "2": {
+            "bouts": 13,
+            "wins": 7
+          },
+          "3": {
+            "bouts": 7,
+            "wins": 3
+          }
+        },
+        "forecasted_bouts": 19,
+        "wins_in_forecasted_bouts": 10,
+        "expected_wins_in_forecasted_bouts": 8.293158,
+        "actual_minus_expected_event_date_bootstrap_95": [
+          -0.1341102065789474,
+          0.3132026565789476
+        ]
+      },
+      "established_other_major": {
+        "bouts": 29,
+        "wins": 17,
+        "win_rate": 0.5862068965517241,
+        "win_rate_wilson_95": [
+          0.4073783598787859,
+          0.7448682265867759
+        ],
+        "by_ufc_appearance": {
+          "1": {
+            "bouts": 8,
+            "wins": 5
+          },
+          "2": {
+            "bouts": 13,
+            "wins": 8
+          },
+          "3": {
+            "bouts": 8,
+            "wins": 4
+          }
+        },
+        "forecasted_bouts": 21,
+        "wins_in_forecasted_bouts": 12,
+        "expected_wins_in_forecasted_bouts": 12.472332,
+        "actual_minus_expected_event_date_bootstrap_95": [
+          -0.21469497803571425,
+          0.18724065571428575
+        ]
+      },
+      "less_than_three_archived_outside": {
+        "bouts": 4,
+        "wins": 3,
+        "win_rate": 0.75,
+        "win_rate_wilson_95": [
+          0.3006418425824019,
+          0.9544127391902993
+        ],
+        "by_ufc_appearance": {
+          "1": {
+            "bouts": 2,
+            "wins": 1
+          },
+          "2": {
+            "bouts": 0,
+            "wins": 0
+          },
+          "3": {
+            "bouts": 2,
+            "wins": 2
+          }
+        },
+        "forecasted_bouts": 2,
+        "wins_in_forecasted_bouts": 2,
+        "expected_wins_in_forecasted_bouts": 1.6325340000000002,
+        "actual_minus_expected_event_date_bootstrap_95": [
+          0.171751,
+          0.19571499999999997
+        ]
+      },
+      "other_archived_pro": {
+        "bouts": 660,
+        "wins": 340,
+        "win_rate": 0.5151515151515151,
+        "win_rate_wilson_95": [
+          0.4770459860174031,
+          0.5530816894000524
+        ],
+        "by_ufc_appearance": {
+          "1": {
+            "bouts": 193,
+            "wins": 85
+          },
+          "2": {
+            "bouts": 222,
+            "wins": 119
+          },
+          "3": {
+            "bouts": 245,
+            "wins": 136
+          }
+        },
+        "forecasted_bouts": 462,
+        "wins_in_forecasted_bouts": 252,
+        "expected_wins_in_forecasted_bouts": 248.768721,
+        "actual_minus_expected_event_date_bootstrap_95": [
+          -0.034443561937833274,
+          0.04999895571369464
+        ]
+      }
+    }
+  }
+}

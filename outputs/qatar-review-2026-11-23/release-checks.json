@@ -1,0 +1,95 @@
+{
+ "checked_at": "2026-11-24T02:44:24Z",
+ "event": {
+  "displayed_bouts": 12,
+  "reviewed_bouts": 11,
+  "pending_bouts": 1
+ },
+ "record": {
+  "picks": 9,
+  "graded": 9,
+  "pending": 0,
+  "void": 0,
+  "correct": 4,
+  "log_loss": 0.6405,
+  "market_bouts": 2,
+  "upset_correct_on_market_bouts": 2,
+  "market_correct": 2,
+  "upset_log_loss_on_market_bouts": 0.4163,
+  "market_log_loss": 0.6088
+ },
+ "cutoffs": [
+  {
+   "day": "2026-11-01",
+   "forecast": "available",
+   "ratings": [
+    89,
+    90
+   ],
+   "striking_status": [
+    "career_only",
+    "career_only"
+   ]
+  },
+  {
+   "day": "2026-11-21",
+   "forecast": "available",
+   "ratings": [
+    89,
+    90
+   ],
+   "striking_status": [
+    "career_only",
+    "career_only"
+   ]
+  },
+  {
+   "day": "2026-11-23",
+   "forecast": "available",
+   "ratings": [
+    88,
+    90
+   ],
+   "striking_status": [
+    "career_only",
+    "career_only"
+   ]
+  },
+  {
+   "day": "2026-12-01",
+   "forecast": "available",
+   "ratings": [
+    88,
+    90
+   ],
+   "striking_status": [
+    "career_only",
+    "career_only"
+   ]
+  }
+ ],
+ "portrait": {
+  "url": "/media/navajo-stirling.png",
+  "bytes": 941108
+ },
+ "both_histories_checked": 22,
+ "search": true,
+ "next_event": "ufc-fight-night-december-05-2026",
+ "published_picks_sha256": "aad9198001449cb51be5eeb7fc8af112aabee93f221f295b829a45dd5cd0ba8e",
+ "live_port": 8768,
+ "live_event_bouts": 12,
+ "live_record": {
+  "picks": 9,
+  "graded": 9,
+  "pending": 0,
+  "void": 0,
+  "correct": 4,
+  "log_loss": 0.6405,
+  "market_bouts": 2,
+  "upset_correct_on_market_bouts": 2,
+  "market_correct": 2,
+  "upset_log_loss_on_market_bouts": 0.4163,
+  "market_log_loss": 0.6088
+ },
+ "temporary_viewer_stopped": true
+}

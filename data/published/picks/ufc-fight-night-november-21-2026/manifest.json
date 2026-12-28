@@ -1,0 +1,9 @@
+{
+ "version": "upset_published_picks_v1",
+ "slug": "ufc-fight-night-november-21-2026",
+ "event_slug": "ufc-fight-night-november-21-2026",
+ "frozen_at": "2026-11-21T18:15:04Z",
+ "picks_sha256": "aad9198001449cb51be5eeb7fc8af112aabee93f221f295b829a45dd5cd0ba8e",
+ "picks_bytes": 7175,
+ "tool": "src/upset/predictions/published_picks.py"
+}

@@ -1,0 +1,190 @@
+{
+ "version": "upset_published_grades_v1",
+ "slug": "ufc-fight-night-november-21-2026",
+ "picks_sha256": "aad9198001449cb51be5eeb7fc8af112aabee93f221f295b829a45dd5cd0ba8e",
+ "graded_at": "2026-11-24T02:41:08Z",
+ "database": "research_2026_11_10_reviewed_v3",
+ "database_sha256": "622e9bff6dcf9794797f943131a0dc45b5f5acc6c9c15bf1773129e0abb5d58f",
+ "results": [
+  {
+   "order": 0,
+   "fighters": [
+    "0ce16e99-1812-426c-8498-7ee9581294c9",
+    "eafca02e-f560-4d63-a43c-2d56d835aa78"
+   ],
+   "status": "graded",
+   "fight_id": "ufc:ufc-fight-night-november-21-2026:11",
+   "winner_id": "eafca02e-f560-4d63-a43c-2d56d835aa78",
+   "method": "KO/TKO",
+   "round": 2,
+   "time": "4:58",
+   "correct": true,
+   "log_loss": 0.36774,
+   "brier": 0.09468,
+   "upset": false,
+   "market": {
+    "correct": true,
+    "log_loss": 0.57501,
+    "brier": 0.19123
+   }
+  },
+  {
+   "order": 1,
+   "fighters": [
+    "94eb4921-8cad-4c13-b366-8f26f4674859",
+    "28ef1e88-ecbc-4942-9bf0-2336babe07ac"
+   ],
+   "status": "graded",
+   "fight_id": "ufc:ufc-fight-night-november-21-2026:10",
+   "winner_id": "28ef1e88-ecbc-4942-9bf0-2336babe07ac",
+   "method": "Decision - Unanimous",
+   "round": 3,
+   "time": "5:00",
+   "correct": true,
+   "log_loss": 0.4649,
+   "brier": 0.13824,
+   "upset": false,
+   "market": {
+    "correct": true,
+    "log_loss": 0.64264,
+    "brier": 0.22477
+   }
+  },
+  {
+   "order": 2,
+   "fighters": [
+    "051fb686-c3ed-4b06-89eb-5cf09bf89077",
+    "9f49e384-dfaa-4651-9a71-f3d115b96982"
+   ],
+   "status": "graded",
+   "fight_id": "ufc:ufc-fight-night-november-21-2026:9",
+   "winner_id": "051fb686-c3ed-4b06-89eb-5cf09bf89077",
+   "method": "Decision - Unanimous",
+   "round": 3,
+   "time": "5:00",
+   "correct": false,
+   "log_loss": 0.80744,
+   "brier": 0.30692,
+   "upset": true
+  },
+  {
+   "order": 3,
+   "fighters": [
+    "98b93334-a937-4b9e-96a5-18e2a4917467",
+    "7e7eb5fe-680e-4b8d-8150-2bb9580acd14"
+   ],
+   "status": "graded",
+   "fight_id": "ufc:ufc-fight-night-november-21-2026:8",
+   "winner_id": "98b93334-a937-4b9e-96a5-18e2a4917467",
+   "method": "Decision - Unanimous",
+   "round": 3,
+   "time": "5:00",
+   "correct": false,
+   "log_loss": 0.77501,
+   "brier": 0.29084,
+   "upset": true
+  },
+  {
+   "order": 4,
+   "fighters": [
+    "2d871d5d-5cf3-46db-ab1c-0092e5ad0662",
+    "900d4c7d-7e35-494f-877b-a59472c6a45b"
+   ],
+   "status": "graded",
+   "fight_id": "ufc:ufc-fight-night-november-21-2026:7",
+   "winner_id": "900d4c7d-7e35-494f-877b-a59472c6a45b",
+   "method": "Decision - Unanimous",
+   "round": 3,
+   "time": "5:00",
+   "correct": true,
+   "log_loss": 0.14549,
+   "brier": 0.01833,
+   "upset": false
+  },
+  {
+   "order": 5,
+   "fighters": [
+    "eabfec43-b257-48a1-9e67-61f7378293bc",
+    "b33e5b92-f821-4f66-944e-a4b0140446b6"
+   ],
+   "status": "graded",
+   "fight_id": "ufc:ufc-fight-night-november-21-2026:6",
+   "winner_id": "b33e5b92-f821-4f66-944e-a4b0140446b6",
+   "method": "Decision - Unanimous",
+   "round": 3,
+   "time": "5:00",
+   "correct": true,
+   "log_loss": 0.59276,
+   "brier": 0.19999,
+   "upset": false
+  },
+  {
+   "order": 6,
+   "fighters": [
+    "b220c68b-d2cc-46cf-8d9c-93b7baa6bf34",
+    "4820d6a3-e90b-4d27-95fa-efeb39213b24"
+   ],
+   "status": "graded",
+   "fight_id": "ufc:ufc-fight-night-november-21-2026:5",
+   "winner_id": "4820d6a3-e90b-4d27-95fa-efeb39213b24",
+   "method": "Decision - Unanimous",
+   "round": 3,
+   "time": "5:00",
+   "correct": false,
+   "log_loss": 0.76207,
+   "brier": 0.28441,
+   "upset": true
+  },
+  {
+   "order": 7,
+   "fighters": [
+    "f4407379-bc97-4ee4-9626-672db95091be",
+    "8a136475-488f-4d72-8976-a0509778e44c"
+   ],
+   "status": "graded",
+   "fight_id": "ufc:ufc-fight-night-november-21-2026:4",
+   "winner_id": "f4407379-bc97-4ee4-9626-672db95091be",
+   "method": "Submission",
+   "round": 3,
+   "time": "4:34",
+   "correct": false,
+   "log_loss": 1.041,
+   "brier": 0.41848,
+   "upset": true
+  },
+  {
+   "order": 8,
+   "fighters": [
+    "8d09f359-b5e4-4781-b1e4-51b80ab1a58e",
+    "eca5811b-6e84-4358-8d3c-b8a8764ebcd3"
+   ],
+   "status": "graded",
+   "fight_id": "ufc:ufc-fight-night-november-21-2026:3",
+   "winner_id": "eca5811b-6e84-4358-8d3c-b8a8764ebcd3",
+   "method": "Decision - Unanimous",
+   "round": 3,
+   "time": "5:00",
+   "correct": false,
+   "log_loss": 0.80811,
+   "brier": 0.30725,
+   "upset": true
+  }
+ ],
+ "summary": {
+  "picks": 9,
+  "graded": 9,
+  "pending": 0,
+  "void": 0,
+  "correct": 4,
+  "log_loss": 0.6405,
+  "market_bouts": 2,
+  "upset_correct_on_market_bouts": 2,
+  "market_correct": 2,
+  "upset_log_loss_on_market_bouts": 0.4163,
+  "market_log_loss": 0.6088
+ },
+ "official_results": {
+  "folder": "official_results_2026_11_23_v1",
+  "results_sha256": "e8f94a8c9e0d1bdd55a4162c4bfe5ecb9b98630a136fc443c0c3323c53a4d39b"
+ }
+}

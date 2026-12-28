@@ -1,80 +1,80 @@
 {
  "scheduled": {
-  "slug": "ufc-fight-night-november-21-2026",
+  "slug": "ufc-fight-night-january-16-2027",
   "name": "UFC Fight Night",
-  "headline": "Prochazka vs Stirling",
-  "date": "2026-11-21",
-  "venue": "ABHA Arena, Doha, Qatar",
-  "starts_at": "2026-11-21T15:00:00+00:00",
-  "source_url": "https://www.ufc.com/event/ufc-fight-night-november-21-2026",
-  "schedule_reviewed_on": "2026-11-16",
-  "schedule_update_url": "https://www.ufcalendar.com/events/ufc-fight-night-2026-11-21",
+  "headline": "Rodriguez vs Garcia",
+  "date": "2027-01-16",
+  "venue": "American Airlines Center, Dallas, Texas",
+  "starts_at": "2027-01-16T22:00:00+00:00",
+  "source_url": "https://www.ufc.com/event/ufc-fight-night-january-16-2027",
+  "schedule_reviewed_on": "2026-12-23",
+  "schedule_source": "https://www.ufc.com/event/ufc-fight-night-january-16-2027",
   "bouts": [
    {
-    "group": "Main card",
+    "group": "Main Card",
     "fighters": [
-     "Jiri Prochazka",
-     "Navajo Stirling"
+     "Yair Rodriguez",
+     "Steve Garcia"
     ],
-    "division": "Light Heavyweight",
+    "division": "Featherweight",
     "rounds": 5,
     "title": false
    },
    {
-    "group": "Main card",
+    "group": "Main Card",
     "fighters": [
-     "Aljamain Sterling",
-     "Kevin Vallejos"
+     "Daniel Rodriguez",
+     "Roberto Soldić"
     ],
-    "division": "Featherweight",
+    "division": "Welterweight",
     "rounds": 3,
     "title": false
    },
    {
-    "group": "Main card",
+    "group": "Main Card",
     "fighters": [
-     "Dan Hooker",
-     "Brian Ortega"
+     "Chidi Njokuani",
+     "Ignacio Bahamondes"
+    ],
+    "division": "Welterweight",
+    "rounds": 3,
+    "title": false
+   },
+   {
+    "group": "Main Card",
+    "fighters": [
+     "Geoff Neal",
+     "Chris Curtis"
+    ],
+    "division": "Welterweight",
+    "rounds": 3,
+    "title": false
+   },
+   {
+    "group": "Main Card",
+    "fighters": [
+     "Diego Ferreira",
+     "MarQuel Mederos"
     ],
     "division": "Lightweight",
     "rounds": 3,
     "title": false
    },
    {
-    "group": "Main card",
+    "group": "Main Card",
     "fighters": [
-     "Kyoji Horiguchi",
-     "Asu Almabayev"
+     "Magomed Zaynukov",
+     "Piero Guaylupo"
     ],
-    "division": "Flyweight",
-    "rounds": 3,
-    "title": false
-   },
-   {
-    "group": "Main card",
-    "fighters": [
-     "Jared Cannonier",
-     "Ikram Aliskerov"
-    ],
-    "division": "Middleweight",
+    "division": "Lightweight",
     "rounds": 3,
     "title": false
    },
    {
     "group": "Prelims",
     "fighters": [
-     "Aleksandre Topuria",
-     "Santiago Luna"
-    ],
-    "division": "Bantamweight",
-    "rounds": 3,
-    "title": false
-   },
-   {
-    "group": "Prelims",
-    "fighters": [
-     "Shamil Gaziev",
-     "Tallison Teixeira"
+     "Steven Asplund",
+     "Gokhan Saricam"
     ],
     "division": "Heavyweight",
     "rounds": 3,
@@ -83,8 +83,28 @@
    {
     "group": "Prelims",
     "fighters": [
-     "Amir Albazi",
-     "Alessandro Costa"
+     "Gilbert Urbina",
+     "Robert Valentin"
+    ],
+    "division": "Middleweight",
+    "rounds": 3,
+    "title": false
+   },
+   {
+    "group": "Prelims",
+    "fighters": [
+     "Ryan Spann",
+     "Louie Sutherland"
+    ],
+    "division": "Heavyweight",
+    "rounds": 3,
+    "title": false
+   },
+   {
+    "group": "Prelims",
+    "fighters": [
+     "Alden Coria",
+     "Michael Aljarouj"
     ],
     "division": "Flyweight",
     "rounds": 3,
@@ -93,10 +113,30 @@
    {
     "group": "Prelims",
     "fighters": [
-     "Jake Matthews",
-     "Tahir Abdullayev"
+     "Kennedy Nzechukwu",
+     "Elisha Ellison"
     ],
-    "division": "Welterweight",
+    "division": "Heavyweight",
+    "rounds": 3,
+    "title": false
+   },
+   {
+    "group": "Prelims",
+    "fighters": [
+     "Sam Hughes",
+     "Karolina Kowalkiewicz"
+    ],
+    "division": "Women's Strawweight",
+    "rounds": 3,
+    "title": false
+   },
+   {
+    "group": "Prelims",
+    "fighters": [
+     "John Garza",
+     "Toshiomi Kazama"
+    ],
+    "division": "Bantamweight",
     "rounds": 3,
     "title": false
    }
@@ -457,6 +497,385 @@
       "Samuel Sanches"
      ],
      "division": "Lightweight",
+     "rounds": 3,
+     "title": false
+    }
+   ]
+  },
+  {
+   "slug": "ufc-fight-night-november-21-2026",
+   "name": "UFC Fight Night",
+   "headline": "Prochazka vs Stirling",
+   "date": "2026-11-21",
+   "venue": "ABHA Arena, Doha, Qatar",
+   "starts_at": "2026-11-21T15:00:00+00:00",
+   "source_url": "https://www.ufc.com/event/ufc-fight-night-november-21-2026",
+   "schedule_reviewed_on": "2026-11-16",
+   "schedule_update_url": "https://www.ufcalendar.com/events/ufc-fight-night-2026-11-21",
+   "bouts": [
+    {
+     "group": "Main card",
+     "fighters": [
+      "Jiri Prochazka",
+      "Navajo Stirling"
+     ],
+     "division": "Light Heavyweight",
+     "rounds": 5,
+     "title": false
+    },
+    {
+     "group": "Main card",
+     "fighters": [
+      "Aljamain Sterling",
+      "Kevin Vallejos"
+     ],
+     "division": "Featherweight",
+     "rounds": 3,
+     "title": false
+    },
+    {
+     "group": "Main card",
+     "fighters": [
+      "Dan Hooker",
+      "Brian Ortega"
+     ],
+     "division": "Lightweight",
+     "rounds": 3,
+     "title": false
+    },
+    {
+     "group": "Main card",
+     "fighters": [
+      "Kyoji Horiguchi",
+      "Asu Almabayev"
+     ],
+     "division": "Flyweight",
+     "rounds": 3,
+     "title": false
+    },
+    {
+     "group": "Main card",
+     "fighters": [
+      "Jared Cannonier",
+      "Ikram Aliskerov"
+     ],
+     "division": "Middleweight",
+     "rounds": 3,
+     "title": false
+    },
+    {
+     "group": "Prelims",
+     "fighters": [
+      "Aleksandre Topuria",
+      "Santiago Luna"
+     ],
+     "division": "Bantamweight",
+     "rounds": 3,
+     "title": false
+    },
+    {
+     "group": "Prelims",
+     "fighters": [
+      "Shamil Gaziev",
+      "Tallison Teixeira"
+     ],
+     "division": "Heavyweight",
+     "rounds": 3,
+     "title": false
+    },
+    {
+     "group": "Prelims",
+     "fighters": [
+      "Amir Albazi",
+      "Alessandro Costa"
+     ],
+     "division": "Flyweight",
+     "rounds": 3,
+     "title": false
+    },
+    {
+     "group": "Prelims",
+     "fighters": [
+      "Jake Matthews",
+      "Tahir Abdullayev"
+     ],
+     "division": "Welterweight",
+     "rounds": 3,
+     "title": false
+    }
+   ]
+  },
+  {
+   "slug": "ufc-fight-night-december-05-2026",
+   "name": "UFC Fight Night",
+   "headline": "Adesanya vs Magomedov",
+   "date": "2026-12-05",
+   "venue": "The Venue, Riyadh Saudi Arabia",
+   "starts_at": "2026-12-05T15:00:00.000Z",
+   "source_url": "https://www.ufc.com/event/ufc-fight-night-december-05-2026",
+   "schedule_reviewed_on": "2026-11-23",
+   "schedule_source": "Cito API",
+   "bouts": [
+    {
+     "group": "Main card",
+     "fighters": [
+      "Shara Magomedov",
+      "Israel Adesanya"
+     ],
+     "division": "Middleweight",
+     "rounds": 5,
+     "title": false
+    },
+    {
+     "group": "Main card",
+     "fighters": [
+      "Yaroslav Amosov",
+      "Ian Machado Garry"
+     ],
+     "division": "Welterweight",
+     "rounds": 3,
+     "title": false
+    },
+    {
+     "group": "Main card",
+     "fighters": [
+      "Mario Pinto",
+      "Serghei Spivac"
+     ],
+     "division": "Heavyweight",
+     "rounds": 3,
+     "title": false
+    },
+    {
+     "group": "Main card",
+     "fighters": [
+      "Islam Dulatov",
+      "Levan Chokheli"
+     ],
+     "division": "Welterweight",
+     "rounds": 3,
+     "title": false
+    },
+    {
+     "group": "Main card",
+     "fighters": [
+      "Akbar Abdullaev",
+      "Mairon Santos"
+     ],
+     "division": "Lightweight",
+     "rounds": 3,
+     "title": false
+    },
+    {
+     "group": "Main card",
+     "fighters": [
+      "Ion Cutelaba",
+      "Magomed Tuchalov"
+     ],
+     "division": "Light Heavyweight",
+     "rounds": 3,
+     "title": false
+    },
+    {
+     "group": "Prelims",
+     "fighters": [
+      "Jafel Filho",
+      "Bruno Silva"
+     ],
+     "division": "Flyweight",
+     "rounds": 3,
+     "title": false
+    },
+    {
+     "group": "Prelims",
+     "fighters": [
+      "Ivan Gnizditskiy",
+      "Uran Satybaldiev"
+     ],
+     "division": "Light Heavyweight",
+     "rounds": 3,
+     "title": false
+    },
+    {
+     "group": "Prelims",
+     "fighters": [
+      "JunYong Park",
+      "Marco Tulio"
+     ],
+     "division": "Middleweight",
+     "rounds": 3,
+     "title": false
+    },
+    {
+     "group": "Prelims",
+     "fighters": [
+      "Mahammadali Osmanli",
+      "Pavel Andrusca"
+     ],
+     "division": "Bantamweight",
+     "rounds": 3,
+     "title": false
+    },
+    {
+     "group": "Prelims",
+     "fighters": [
+      "Matthieu Duclos",
+      "Modestino Rodrigues"
+     ],
+     "division": "Middleweight",
+     "rounds": 3,
+     "title": false
+    },
+    {
+     "group": "Prelims",
+     "fighters": [
+      "Hecher Sosa",
+      "Abdul Hussein"
+     ],
+     "division": "Bantamweight",
+     "rounds": 3,
+     "title": false
+    }
+   ]
+  },
+  {
+   "slug": "ufc-335",
+   "name": "UFC 335",
+   "headline": "Oliveira vs Lopes",
+   "date": "2026-12-12",
+   "venue": "T-Mobile Arena, Las Vegas",
+   "starts_at": "2026-12-12T22:00:00Z",
+   "source_url": "https://www.ufc.com/event/ufc-335",
+   "schedule_source": "https://www.ufc.com/news/how-watch-and-stream-ufc",
+   "schedule_reviewed_on": "2026-12-08",
+   "bouts": [
+    {
+     "group": "Main Card",
+     "fighters": [
+      "Charles Oliveira",
+      "Diego Lopes"
+     ],
+     "division": "Lightweight",
+     "rounds": 5,
+     "title": true
+    },
+    {
+     "group": "Main Card",
+     "fighters": [
+      "Alex Pereira",
+      "Sergei Pavlovich"
+     ],
+     "division": "Heavyweight",
+     "rounds": 5,
+     "title": false
+    },
+    {
+     "group": "Main Card",
+     "fighters": [
+      "Brandon Moreno",
+      "Charles Johnson"
+     ],
+     "division": "Flyweight",
+     "rounds": 3,
+     "title": false
+    },
+    {
+     "group": "Main Card",
+     "fighters": [
+      "King Green",
+      "Jared Gordon"
+     ],
+     "division": "Catchweight",
+     "rounds": 3,
+     "title": false
+    },
+    {
+     "group": "Main Card",
+     "fighters": [
+      "Damian Pinas",
+      "Chris Ewert"
+     ],
+     "division": "Light Heavyweight",
+     "rounds": 3,
+     "title": false
+    },
+    {
+     "group": "Prelims",
+     "fighters": [
+      "Kyler Phillips",
+      "Ethyn Ewing"
+     ],
+     "division": "Bantamweight",
+     "rounds": 3,
+     "title": false
+    },
+    {
+     "group": "Prelims",
+     "fighters": [
+      "Chase Hooper",
+      "Chris Padilla"
+     ],
+     "division": "Lightweight",
+     "rounds": 3,
+     "title": false
+    },
+    {
+     "group": "Prelims",
+     "fighters": [
+      "Chris Gutierrez",
+      "Cody Haddon"
+     ],
+     "division": "Bantamweight",
+     "rounds": 3,
+     "title": false
+    },
+    {
+     "group": "Prelims",
+     "fighters": [
+      "Quentin Pasley",
+      "Junior Tafa"
+     ],
+     "division": "Light Heavyweight",
+     "rounds": 3,
+     "title": false
+    },
+    {
+     "group": "Early Prelims",
+     "fighters": [
+      "Jacqueline Cavalcanti",
+      "Michelle Montague"
+     ],
+     "division": "Women's Bantamweight",
+     "rounds": 3,
+     "title": false
+    },
+    {
+     "group": "Early Prelims",
+     "fighters": [
+      "Malcolm Wellmaker",
+      "John Yannis"
+     ],
+     "division": "Featherweight",
+     "rounds": 3,
+     "title": false
+    },
+    {
+     "group": "Early Prelims",
+     "fighters": [
+      "Angela Hill",
+      "Shanelle Dyer"
+     ],
+     "division": "Women's Strawweight",
+     "rounds": 3,
+     "title": false
+    },
+    {
+     "group": "Early Prelims",
+     "fighters": [
+      "Roque Conceicao",
+      "Nilson Rojas"
+     ],
+     "division": "Flyweight",
      "rounds": 3,
      "title": false
     }

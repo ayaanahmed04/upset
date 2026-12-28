@@ -1,0 +1,206 @@
+{
+ "matchup": "Thompson vs Radtke",
+ "cutoff": "2026-11-14",
+ "official_53_replay_a": 0.3327589496667552,
+ "round_model": {
+  "history_bouts": [
+   21,
+   7
+  ],
+  "data_through": "2026-10-31",
+  "formats": {
+   "3": {
+    "scheduled_rounds": 3,
+    "win_a": 0.403188775913018,
+    "decision": 0.508637636475845,
+    "rounds": [
+     {
+      "round": 1,
+      "reach": 1.0,
+      "score_or_finish_a": 0.4170301607952769,
+      "states_if_completed": {
+       "control_a": 0.1819261704702377,
+       "control_b": 0.3899900311417453,
+       "range": 0.40579976523747,
+       "mixed": 0.022284033150547066
+      },
+      "finish_if_reached": 0.2551760989364661,
+      "score_a_at_range": 0.5174561465634899,
+      "after_control": []
+     },
+     {
+      "round": 2,
+      "reach": 0.7448239010635339,
+      "score_or_finish_a": 0.4214556343472227,
+      "states_if_completed": {
+       "control_a": 0.20327310402816454,
+       "control_b": 0.34445524356159274,
+       "range": 0.4276977661660365,
+       "mixed": 0.024573886244206356
+      },
+      "finish_if_reached": 0.20781114900490386,
+      "score_a_at_range": 0.5409463781941665,
+      "after_control": [
+       {
+        "repeat": 0.613780975144986,
+        "return_to_range": 0.2450091940084684,
+        "score_a_at_range": 0.5263902100179899
+       },
+       {
+        "repeat": 0.6446509827018575,
+        "return_to_range": 0.23457808614936126,
+        "score_a_at_range": 0.525112706075454
+       }
+      ]
+     },
+     {
+      "round": 3,
+      "reach": 0.590041190377206,
+      "score_or_finish_a": 0.43873276694754576,
+      "states_if_completed": {
+       "control_a": 0.2232067215995685,
+       "control_b": 0.344404788097937,
+       "range": 0.41470848375805297,
+       "mixed": 0.01768000654444151
+      },
+      "finish_if_reached": 0.13796249351561496,
+      "score_a_at_range": 0.5601724488475449,
+      "after_control": [
+       {
+        "repeat": 0.6521067278436594,
+        "return_to_range": 0.23159043551831976,
+        "score_a_at_range": 0.5721919216845583
+       },
+       {
+        "repeat": 0.6830701661362965,
+        "return_to_range": 0.21293221071020776,
+        "score_a_at_range": 0.5527084111957999
+       }
+      ]
+     }
+    ]
+   },
+   "5": {
+    "scheduled_rounds": 5,
+    "win_a": 0.4161276277329768,
+    "decision": 0.3493616105660493,
+    "rounds": [
+     {
+      "round": 1,
+      "reach": 1.0,
+      "score_or_finish_a": 0.43607436038947145,
+      "states_if_completed": {
+       "control_a": 0.1382280773974688,
+       "control_b": 0.2963156541445558,
+       "range": 0.5480168404474636,
+       "mixed": 0.0174394280105119
+      },
+      "finish_if_reached": 0.2828475789702035,
+      "score_a_at_range": 0.5174561465634899,
+      "after_control": []
+     },
+     {
+      "round": 2,
+      "reach": 0.7171524210297965,
+      "score_or_finish_a": 0.45053997502494664,
+      "states_if_completed": {
+       "control_a": 0.1352355163195112,
+       "control_b": 0.23548462050854801,
+       "range": 0.6291079828810561,
+       "mixed": 0.00017188029088469943
+      },
+      "finish_if_reached": 0.20231165819384284,
+      "score_a_at_range": 0.5419671535831524,
+      "after_control": [
+       {
+        "repeat": 0.5367418812003618,
+        "return_to_range": 0.3903364768934684,
+        "score_a_at_range": 0.5263902100179899
+       },
+       {
+        "repeat": 0.566013207766229,
+        "return_to_range": 0.3752269733408773,
+        "score_a_at_range": 0.525112706075454
+       }
+      ]
+     },
+     {
+      "round": 3,
+      "reach": 0.5720641255535295,
+      "score_or_finish_a": 0.4615298679468735,
+      "states_if_completed": {
+       "control_a": 0.1437554553182671,
+       "control_b": 0.2251828873181325,
+       "range": 0.6089773664737821,
+       "mixed": 0.022084290889818326
+      },
+      "finish_if_reached": 0.18758830376457114,
+      "score_a_at_range": 0.5598937561118836,
+      "after_control": [
+       {
+        "repeat": 0.5348338337893073,
+        "return_to_range": 0.3767876496522836,
+        "score_a_at_range": 0.5721919216845583
+       },
+       {
+        "repeat": 0.5693242812477504,
+        "return_to_range": 0.3520558778062867,
+        "score_a_at_range": 0.5527084111957999
+       }
+      ]
+     },
+     {
+      "round": 4,
+      "reach": 0.4647515865963803,
+      "score_or_finish_a": 0.4730946621976402,
+      "states_if_completed": {
+       "control_a": 0.16002892456236129,
+       "control_b": 0.2098464067625357,
+       "range": 0.6300910541124792,
+       "mixed": 3.361456262374354e-05
+      },
+      "finish_if_reached": 0.1435136029018798,
+      "score_a_at_range": 0.5414772923485096,
+      "after_control": [
+       {
+        "repeat": 0.49237956155063617,
+        "return_to_range": 0.38344485236219045,
+        "score_a_at_range": 0.5226442107158071
+       },
+       {
+        "repeat": 0.4962607906264348,
+        "return_to_range": 0.39855921617616635,
+        "score_a_at_range": 0.5228648686881239
+       }
+      ]
+     },
+     {
+      "round": 5,
+      "reach": 0.3980534119495688,
+      "score_or_finish_a": 0.47773841153289737,
+      "states_if_completed": {
+       "control_a": 0.17408587641561823,
+       "control_b": 0.2119616136629523,
+       "range": 0.5954460644571407,
+       "mixed": 0.018506445464288753
+      },
+      "finish_if_reached": 0.12232479341161494,
+      "score_a_at_range": 0.5426842268140569,
+      "after_control": [
+       {
+        "repeat": 0.4751590448301427,
+        "return_to_range": 0.32792016772917054,
+        "score_a_at_range": 0.5226442107158071
+       },
+       {
+        "repeat": 0.48341149908725045,
+        "return_to_range": 0.34405359656842044,
+        "score_a_at_range": 0.5228648686881239
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

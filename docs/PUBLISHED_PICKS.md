@@ -4,6 +4,19 @@ UPSET publishes its forecast for each UFC card *before* the first fight and grad
 The site shows the result on `/record` (Track Record), and every event page with published picks
 shows a "picks locked" banner.
 
+## Seasons (since December 28, 2026)
+
+`data/published/seasons.json` lists the seasons, why each one closed, its rules and any card that was never locked.
+Season 1 (UPSET 5.2 and 5.3) closed at 14 right and 15 wrong, log loss 0.742. Its files are untouched and stay on the
+page. Season 2 starts with the January 16, 2027 card and forecast 6.0.
+
+Each Season 2 fight with a saved price has two locked forecasts:
+
+* `probabilities` / `pick`: UPSET. It never reads that fight's price.
+* `with_market`: UPSET + market. It combines the UPSET chance with the saved price, using the release's fixed weights.
+
+They are graded separately. A card that is locked late or not at all goes in the season's `missed_cards`.
+
 ## Files
 
 `data/published/picks/<event slug>/`
@@ -23,16 +36,20 @@ Committing the folder to Git (and pushing) adds an independent public timestamp.
 
 ## Weekly routine
 
-Before the card (any time after the schedule is final, before the first fight):
+Before the card, with UPSET running from the normal launcher (the comparison panel should say UPSET FORECAST 6.0):
 
 ```
-.venv/bin/python -m upset.predictions.published_picks freeze --slug ufc-334 \
-  --api http://127.0.0.1:8768 \
-  --market data/raw/ufc_market_odds_2026_11_10_v1/kaggle-odds.zip \
-  --rating-snapshot data/processed/overall_rating_v5_1_2026_11_10_reviewed_v3
+.venv/bin/python -m upset.predictions.published_picks freeze --slug ufc-fight-night-january-16-2027
+git add data/published && git commit -m "Lock picks for January 16" && git push
 ```
 
-The tool refuses to overwrite a published card or to freeze a card that has started.
+The rating snapshot, forecast release and odds archive come from `data/published/current.json`. Run Update UPSET.command
+first so the odds are fresh. Without a saved price a fight still gets an UPSET pick, but no UPSET + market pick and no
+market comparison. Check the printed list for "no market match" before you push.
+
+The tool refuses to overwrite a published card, to freeze a card that has started, or to use a start time that is
+missing or more than a day from the card's date. When the start time came from Cito (the main card's time), picks close
+four hours earlier to allow for the prelims.
 Use the newest odds download for `--market`; it is optional.
 
 After the card, once a new reviewed database includes its results:

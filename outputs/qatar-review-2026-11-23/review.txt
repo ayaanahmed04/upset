@@ -1,0 +1,31 @@
+UPSET · Qatar results and predictor review · November 23, 2026
+
+Results update
+All 12 completed bouts are visible. Eleven bouts are linked to the existing reviewed fighter registry; the John Mitchell–Shoaib Yousaf debut result is displayed separately pending identity review. Records and interim results ratings advance through November 21. New fight and round statistics are saved from Cito but have not entered the serving skill models. Forecast 5.3 is unchanged.
+
+Saved forecast performance
+4 correct out of 9 (44.4%); main card 3/5, prelims 1/4. The four correct picks were Stirling (69.2%), Vallejos (62.8%), Aliskerov (86.5%), and Luna (55.3%). The misses were Ortega (55.4%), Almabayev (53.9%), Gaziev (53.3%), Costa (64.7%), and Matthews (55.4%).
+
+Log loss was 0.6405 and Brier score 0.2288, both better than assigning every bout 50% (0.6931 and 0.2500). Picks above 60% went 3/4; slight favorites went 1/5. Their probabilities implied 5.57 expected correct picks. Under independent, calibrated probabilities, four or fewer wins has about a 22.5% chance. This is a disappointing card, but it does not establish miscalibration.
+
+Descriptive model comparison on the same nine fights
+5.1: 5/9, log loss 0.6726.
+5.2: 5/9, log loss 0.6205.
+5.3: 4/9, log loss 0.6405.
+Round preview: 5/9, log loss 0.6394.
+The 5.1/5.2 reconstructions use the rounded saved breakdown. None of these comparisons fits new coefficients. One card cannot establish which version should be deployed.
+
+Research priorities
+1. Division moves and size. Hooker had lightweight history; Ortega had featherweight history. The base model gave Hooker 50.46%, falling to 44.60% after adjustments. Test division transitions and dated size information across held-out events.
+2. Age and activity. Horiguchi fell from 52.12% to 46.07%; the age contribution was -9.51 percentage points. The same age model correctly flipped Sterling–Vallejos, so removing it wholesale is unsupported. Test regularized age curves by division and activity.
+3. Opponent quality and rematches. Albazi received 35.31% despite a prior win over Costa. The base model already favored Costa. Test opponent-adjusted recent form and rematch features across the historical evaluation; earlier resume experiments did not establish a reliable improvement.
+4. Past-market influence. The history adjustment added 5.88 points to Gaziev, flipping him back to a losing favorite. It also lowered Hooker by 2.89 points. Test the effect by age of evidence, sample count, and division changes.
+5. Input and publication coverage. Abdullayev has no birth date in the reviewed data. Two debutants lack permanent reviewed identities. Complete those reviews and the paired-statistics import before assessing whether better inputs change the conclusions.
+
+Timing and sources
+The published picks file is stamped November 21 at 18:15 UTC, after the scheduled 15:00 UTC start. A fingerprint-verified November 19 review snapshot contains identical picks and model metadata. Both files are preserved. This is useful evidence of earlier saved forecasts, but local timestamps do not prove pre-event public publication. The Track Record now discloses the late publication.
+
+The UFC scorecards article names Gaziev as winner in a headline. Cito, UFC Brazil and independent results identify Tallison Teixeira as the winner. The discrepancy is retained in the review; the importer uses Teixeira. Only two saved forecasts have market quotes, both from November 10, so no full-card market comparison is claimed.
+
+Validation and recovery
+Nineteen focused tests pass. The normal launcher was checked on port 8879, including earlier cutoffs, a later date with no new fights, profiles, comparisons, histories, search, and portrait delivery. Original picks, model builds and the previous release remain available. The restore package is backups/qatar-results-2026-11-23-v1/. Detailed calculations and source fingerprints are in analysis.json; endpoint checks are in release-checks.json.

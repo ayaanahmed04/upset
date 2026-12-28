@@ -1,0 +1,685 @@
+{
+ "metrics": {
+  "selection_2019_22": {
+   "base": {
+    "bouts": 1555,
+    "log_loss": 0.65051,
+    "brier": 0.22968,
+    "accuracy": 0.6077
+   },
+   "quarter_less": {
+    "bouts": 1555,
+    "log_loss": 0.65158,
+    "brier": 0.23019,
+    "accuracy": 0.6045
+   },
+   "half": {
+    "bouts": 1555,
+    "log_loss": 0.654,
+    "brier": 0.23133,
+    "accuracy": 0.6071
+   },
+   "taper_after_38": {
+    "bouts": 1555,
+    "log_loss": 0.65081,
+    "brier": 0.22975,
+    "accuracy": 0.6084
+   },
+   "cap_at_40": {
+    "bouts": 1555,
+    "log_loss": 0.65098,
+    "brier": 0.22984,
+    "accuracy": 0.6084
+   },
+   "sustained_pace": {
+    "bouts": 1555,
+    "log_loss": 0.65163,
+    "brier": 0.23025,
+    "accuracy": 0.6084
+   },
+   "personal_pace": {
+    "bouts": 1555,
+    "log_loss": 0.65287,
+    "brier": 0.23072,
+    "accuracy": 0.6064
+   },
+   "no_direct_age": {
+    "bouts": 1555,
+    "log_loss": 0.66303,
+    "brier": 0.23566,
+    "accuracy": 0.591
+   }
+  },
+  "confirmation_2023_on": {
+   "base": {
+    "bouts": 1622,
+    "log_loss": 0.6243,
+    "brier": 0.21739,
+    "accuracy": 0.6529
+   },
+   "quarter_less": {
+    "bouts": 1622,
+    "log_loss": 0.62564,
+    "brier": 0.21793,
+    "accuracy": 0.6492
+   },
+   "half": {
+    "bouts": 1622,
+    "log_loss": 0.62866,
+    "brier": 0.21925,
+    "accuracy": 0.6467
+   },
+   "taper_after_38": {
+    "bouts": 1622,
+    "log_loss": 0.62509,
+    "brier": 0.2177,
+    "accuracy": 0.6535
+   },
+   "cap_at_40": {
+    "bouts": 1622,
+    "log_loss": 0.62489,
+    "brier": 0.2176,
+    "accuracy": 0.6535
+   },
+   "sustained_pace": {
+    "bouts": 1622,
+    "log_loss": 0.62572,
+    "brier": 0.2181,
+    "accuracy": 0.6517
+   },
+   "personal_pace": {
+    "bouts": 1622,
+    "log_loss": 0.62559,
+    "brier": 0.21797,
+    "accuracy": 0.6504
+   },
+   "no_direct_age": {
+    "bouts": 1622,
+    "log_loss": 0.64003,
+    "brier": 0.22449,
+    "accuracy": 0.6215
+   }
+  },
+  "2023_24": {
+   "base": {
+    "bouts": 818,
+    "log_loss": 0.62517,
+    "brier": 0.21807,
+    "accuracy": 0.6406
+   },
+   "quarter_less": {
+    "bouts": 818,
+    "log_loss": 0.62661,
+    "brier": 0.21868,
+    "accuracy": 0.6443
+   },
+   "half": {
+    "bouts": 818,
+    "log_loss": 0.62958,
+    "brier": 0.22001,
+    "accuracy": 0.6467
+   },
+   "taper_after_38": {
+    "bouts": 818,
+    "log_loss": 0.62588,
+    "brier": 0.21833,
+    "accuracy": 0.6455
+   },
+   "cap_at_40": {
+    "bouts": 818,
+    "log_loss": 0.62577,
+    "brier": 0.21828,
+    "accuracy": 0.643
+   },
+   "sustained_pace": {
+    "bouts": 818,
+    "log_loss": 0.6272,
+    "brier": 0.21908,
+    "accuracy": 0.6394
+   },
+   "personal_pace": {
+    "bouts": 818,
+    "log_loss": 0.6266,
+    "brier": 0.21873,
+    "accuracy": 0.6394
+   },
+   "no_direct_age": {
+    "bouts": 818,
+    "log_loss": 0.64038,
+    "brier": 0.225,
+    "accuracy": 0.621
+   }
+  },
+  "2025_on": {
+   "base": {
+    "bouts": 804,
+    "log_loss": 0.62342,
+    "brier": 0.2167,
+    "accuracy": 0.6654
+   },
+   "quarter_less": {
+    "bouts": 804,
+    "log_loss": 0.62465,
+    "brier": 0.21716,
+    "accuracy": 0.6542
+   },
+   "half": {
+    "bouts": 804,
+    "log_loss": 0.62772,
+    "brier": 0.21848,
+    "accuracy": 0.6468
+   },
+   "taper_after_38": {
+    "bouts": 804,
+    "log_loss": 0.62429,
+    "brier": 0.21705,
+    "accuracy": 0.6617
+   },
+   "cap_at_40": {
+    "bouts": 804,
+    "log_loss": 0.624,
+    "brier": 0.21691,
+    "accuracy": 0.6642
+   },
+   "sustained_pace": {
+    "bouts": 804,
+    "log_loss": 0.62422,
+    "brier": 0.2171,
+    "accuracy": 0.6642
+   },
+   "personal_pace": {
+    "bouts": 804,
+    "log_loss": 0.62457,
+    "brier": 0.2172,
+    "accuracy": 0.6617
+   },
+   "no_direct_age": {
+    "bouts": 804,
+    "log_loss": 0.63968,
+    "brier": 0.22398,
+    "accuracy": 0.6219
+   }
+  },
+  "all": {
+   "base": {
+    "bouts": 3177,
+    "log_loss": 0.63713,
+    "brier": 0.22341,
+    "accuracy": 0.6308
+   },
+   "quarter_less": {
+    "bouts": 3177,
+    "log_loss": 0.63834,
+    "brier": 0.22393,
+    "accuracy": 0.6273
+   },
+   "half": {
+    "bouts": 3177,
+    "log_loss": 0.64106,
+    "brier": 0.22516,
+    "accuracy": 0.6273
+   },
+   "taper_after_38": {
+    "bouts": 3177,
+    "log_loss": 0.63768,
+    "brier": 0.2236,
+    "accuracy": 0.6314
+   },
+   "cap_at_40": {
+    "bouts": 3177,
+    "log_loss": 0.63766,
+    "brier": 0.22359,
+    "accuracy": 0.6314
+   },
+   "sustained_pace": {
+    "bouts": 3177,
+    "log_loss": 0.6384,
+    "brier": 0.22404,
+    "accuracy": 0.6305
+   },
+   "personal_pace": {
+    "bouts": 3177,
+    "log_loss": 0.63894,
+    "brier": 0.22421,
+    "accuracy": 0.6289
+   },
+   "no_direct_age": {
+    "bouts": 3177,
+    "log_loss": 0.65129,
+    "brier": 0.22996,
+    "accuracy": 0.6065
+   }
+  }
+ },
+ "selected": "taper_after_38",
+ "confirmation_loss_delta_95pct": [
+  -0.0001,
+  0.0017
+ ],
+ "passes": false,
+ "calibration_of_older_side": {
+  "38plus": {
+   "bouts": 400,
+   "wins": 127,
+   "means": {
+    "y": 0.3175,
+    "base": 0.33991747000000005,
+    "half": 0.4059611627043679,
+    "sustained_pace": 0.36035323183071016,
+    "personal_pace": 0.35295152256779533
+   },
+   "scores": {
+    "base": {
+     "bouts": 400,
+     "log_loss": 0.57908,
+     "brier": 0.19852,
+     "accuracy": 0.6775
+    },
+    "half": {
+     "bouts": 400,
+     "log_loss": 0.59757,
+     "brier": 0.20562,
+     "accuracy": 0.6925
+    },
+    "sustained_pace": {
+     "bouts": 400,
+     "log_loss": 0.58408,
+     "brier": 0.20057,
+     "accuracy": 0.6925
+    },
+    "personal_pace": {
+     "bouts": 400,
+     "log_loss": 0.58347,
+     "brier": 0.20037,
+     "accuracy": 0.68
+    }
+   }
+  },
+  "40plus": {
+   "bouts": 161,
+   "wins": 45,
+   "means": {
+    "y": 0.2795031055900621,
+    "base": 0.33428996894409935,
+    "half": 0.4110750017460398,
+    "sustained_pace": 0.3542394801803761,
+    "personal_pace": 0.3508467499990911
+   },
+   "scores": {
+    "base": {
+     "bouts": 161,
+     "log_loss": 0.53668,
+     "brier": 0.17968,
+     "accuracy": 0.7081
+    },
+    "half": {
+     "bouts": 161,
+     "log_loss": 0.57423,
+     "brier": 0.19442,
+     "accuracy": 0.7267
+    },
+    "sustained_pace": {
+     "bouts": 161,
+     "log_loss": 0.5438,
+     "brier": 0.18236,
+     "accuracy": 0.7205
+    },
+    "personal_pace": {
+     "bouts": 161,
+     "log_loss": 0.54652,
+     "brier": 0.18386,
+     "accuracy": 0.7143
+    }
+   }
+  },
+  "38plus_sustained": {
+   "bouts": 122,
+   "wins": 43,
+   "means": {
+    "y": 0.3524590163934426,
+    "base": 0.34594802459016394,
+    "half": 0.41295052239577107,
+    "sustained_pace": 0.41295052239577107,
+    "personal_pace": 0.3779173427064736
+   },
+   "scores": {
+    "base": {
+     "bouts": 122,
+     "log_loss": 0.59499,
+     "brier": 0.2048,
+     "accuracy": 0.6557
+    },
+    "half": {
+     "bouts": 122,
+     "log_loss": 0.61138,
+     "brier": 0.21152,
+     "accuracy": 0.7049
+    },
+    "sustained_pace": {
+     "bouts": 122,
+     "log_loss": 0.61138,
+     "brier": 0.21152,
+     "accuracy": 0.7049
+    },
+    "personal_pace": {
+     "bouts": 122,
+     "log_loss": 0.60544,
+     "brier": 0.20928,
+     "accuracy": 0.6639
+    }
+   }
+  },
+  "38plus_personal": {
+   "bouts": 67,
+   "wins": 19,
+   "means": {
+    "y": 0.2835820895522388,
+    "base": 0.3182777313432836,
+    "half": 0.39609297055400194,
+    "sustained_pace": 0.3764905195550713,
+    "personal_pace": 0.39609297055400194
+   },
+   "scores": {
+    "base": {
+     "bouts": 67,
+     "log_loss": 0.57316,
+     "brier": 0.19546,
+     "accuracy": 0.6866
+    },
+    "half": {
+     "bouts": 67,
+     "log_loss": 0.59938,
+     "brier": 0.20649,
+     "accuracy": 0.7015
+    },
+    "sustained_pace": {
+     "bouts": 67,
+     "log_loss": 0.59218,
+     "brier": 0.20362,
+     "accuracy": 0.7015
+    },
+    "personal_pace": {
+     "bouts": 67,
+     "log_loss": 0.59938,
+     "brier": 0.20649,
+     "accuracy": 0.7015
+    }
+   }
+  }
+ },
+ "examples": {
+  "next_card": [
+   {
+    "fighters": [
+     "Jiri Prochazka",
+     "Navajo Stirling"
+    ],
+    "date": "2026-11-21",
+    "locked_first": 0.3077,
+    "ages": [
+     34.10266940451746,
+     29.037645448323065
+    ],
+    "older": 0,
+    "pace": {
+     "n": 2,
+     "first": 8.2,
+     "second": 9.2,
+     "earlier_second": null,
+     "sustained": true,
+     "personal": false
+    },
+    "base": 0.30772775179986345,
+    "no_direct_age": 0.330717726002412,
+    "quarter_less": 0.3133921473452485,
+    "half": 0.31911274570514286,
+    "taper_after_38": 0.30772775179986345,
+    "cap_at_40": 0.30772775179986345,
+    "sustained_pace": 0.31911274570514286,
+    "personal_pace": 0.30772775179986345
+   },
+   {
+    "fighters": [
+     "Aljamain Sterling",
+     "Kevin Vallejos"
+    ],
+    "date": "2026-11-21",
+    "locked_first": 0.3718,
+    "ages": [
+     37.308692676249144,
+     24.95277207392197
+    ],
+    "older": 0,
+    "pace": {
+     "n": 3,
+     "first": 5.266666666666667,
+     "second": 6.066666666666666,
+     "earlier_second": 7.5,
+     "sustained": true,
+     "personal": false
+    },
+    "base": 0.3718025472030918,
+    "no_direct_age": 0.5233973688796089,
+    "quarter_less": 0.40855208003026755,
+    "half": 0.4463530782514581,
+    "taper_after_38": 0.3718025472030918,
+    "cap_at_40": 0.3718025472030918,
+    "sustained_pace": 0.4463530782514581,
+    "personal_pace": 0.3718025472030918
+   },
+   {
+    "fighters": [
+     "Dan Hooker",
+     "Brian Ortega"
+    ],
+    "date": "2026-11-21",
+    "locked_first": 0.446,
+    "ages": [
+     36.76933607118412,
+     35.748117727583846
+    ],
+    "older": 0,
+    "pace": {
+     "n": 0,
+     "sustained": false,
+     "personal": false
+    },
+    "base": 0.44595690644634056,
+    "no_direct_age": 0.4754925394893384,
+    "quarter_less": 0.45331333873730456,
+    "half": 0.46069021784692493,
+    "taper_after_38": 0.44595690644634056,
+    "cap_at_40": 0.44595690644634056,
+    "sustained_pace": 0.44595690644634056,
+    "personal_pace": 0.44595690644634056
+   },
+   {
+    "fighters": [
+     "Kyoji Horiguchi",
+     "Asu Almabayev"
+    ],
+    "date": "2026-11-21",
+    "locked_first": 0.4607,
+    "ages": [
+     36.10951403148528,
+     32.82135523613963
+    ],
+    "older": 0,
+    "pace": {
+     "n": 3,
+     "first": 4.4,
+     "second": 6.466666666666667,
+     "earlier_second": 11.466666666666667,
+     "sustained": true,
+     "personal": false
+    },
+    "base": 0.460656012438394,
+    "no_direct_age": 0.5560569732082942,
+    "quarter_less": 0.48450924637287324,
+    "half": 0.5084332685379029,
+    "taper_after_38": 0.460656012438394,
+    "cap_at_40": 0.460656012438394,
+    "sustained_pace": 0.5084332685379029,
+    "personal_pace": 0.460656012438394
+   },
+   {
+    "fighters": [
+     "Jared Cannonier",
+     "Ikram Aliskerov"
+    ],
+    "date": "2026-11-21",
+    "locked_first": 0.1354,
+    "ages": [
+     42.68309377138946,
+     33.95482546201232
+    ],
+    "older": 0,
+    "pace": {
+     "n": 3,
+     "first": 4.133333333333334,
+     "second": 8.133333333333333,
+     "earlier_second": 15.133333333333333,
+     "sustained": true,
+     "personal": false
+    },
+    "base": 0.13535386276365913,
+    "no_direct_age": 0.30193520462051593,
+    "quarter_less": 0.1679333032231494,
+    "half": 0.2064818933337218,
+    "taper_after_38": 0.1705441440880916,
+    "cap_at_40": 0.1762439004375877,
+    "sustained_pace": 0.2064818933337218,
+    "personal_pace": 0.13535386276365913
+   },
+   {
+    "fighters": [
+     "Aleksandre Topuria",
+     "Santiago Luna"
+    ],
+    "date": "2026-11-21",
+    "locked_first": 0.4472,
+    "ages": [
+     30.8145106091718,
+     22.29158110882957
+    ],
+    "older": 0,
+    "pace": {
+     "n": 1,
+     "sustained": false,
+     "personal": false
+    },
+    "base": 0.44722294647446104,
+    "no_direct_age": 0.44722294647446104,
+    "quarter_less": 0.44722294647446104,
+    "half": 0.44722294647446104,
+    "taper_after_38": 0.44722294647446104,
+    "cap_at_40": 0.44722294647446104,
+    "sustained_pace": 0.44722294647446104,
+    "personal_pace": 0.44722294647446104
+   },
+   {
+    "fighters": [
+     "Shamil Gaziev",
+     "Tallison Teixeira"
+    ],
+    "date": "2026-11-21",
+    "locked_first": 0.5333,
+    "ages": [
+     36.77754962354552,
+     26.95687885010267
+    ],
+    "older": 0,
+    "pace": {
+     "n": 0,
+     "sustained": false,
+     "personal": false
+    },
+    "base": 0.5333243326517243,
+    "no_direct_age": 0.592410615994912,
+    "quarter_less": 0.5482509661068735,
+    "half": 0.5630912888725562,
+    "taper_after_38": 0.5333243326517243,
+    "cap_at_40": 0.5333243326517243,
+    "sustained_pace": 0.5333243326517243,
+    "personal_pace": 0.5333243326517243
+   },
+   {
+    "fighters": [
+     "Amir Albazi",
+     "Alessandro Costa"
+    ],
+    "date": "2026-11-21",
+    "locked_first": 0.3531,
+    "ages": [
+     33.06776180698152,
+     30.8145106091718
+    ],
+    "older": 0,
+    "pace": {
+     "n": 1,
+     "sustained": false,
+     "personal": false
+    },
+    "base": 0.35307635502613754,
+    "no_direct_age": 0.38196580841431366,
+    "quarter_less": 0.36020808237503055,
+    "half": 0.36740205167052975,
+    "taper_after_38": 0.35307635502613754,
+    "cap_at_40": 0.35307635502613754,
+    "sustained_pace": 0.35307635502613754,
+    "personal_pace": 0.35307635502613754
+   },
+   {
+    "fighters": [
+     "Jake Matthews",
+     "Tahir Abdullayev"
+    ],
+    "date": "2026-11-21",
+    "locked_first": 0.5543,
+    "ages": [
+     32.257357973990416,
+     null
+    ],
+    "older": null,
+    "pace": {},
+    "base": 0.5542581868290969,
+    "no_direct_age": 0.5616491498804943,
+    "quarter_less": 0.5561083095034111,
+    "half": 0.557956877441485,
+    "taper_after_38": 0.5542581868290969,
+    "cap_at_40": 0.5542581868290969,
+    "sustained_pace": 0.5542581868290969,
+    "personal_pace": 0.5542581868290969
+   }
+  ],
+  "thompson_radtke": [
+   {
+    "fighters": [
+     "Stephen Thompson",
+     "Charles Radtke"
+    ],
+    "date": "2026-11-14",
+    "locked_first": 0.2555,
+    "ages": [
+     43.75633127994524,
+     36.35044490075291
+    ],
+    "older": 0,
+    "pace": {
+     "n": 1,
+     "sustained": false,
+     "personal": false
+    },
+    "base": 0.3327589496667552,
+    "no_direct_age": 0.5415578527954046,
+    "quarter_less": 0.38221769291162205,
+    "half": 0.4342434318099751,
+    "taper_after_38": 0.4108151687895095,
+    "cap_at_40": 0.43577131215483095,
+    "sustained_pace": 0.3327589496667552,
+    "personal_pace": 0.3327589496667552
+   }
+  ]
+ },
+ "baseline_manifest_sha256": "085c187845ca01f261080570f6c4f16fa765d733a9b41176f8c160732a4b4660"
+}

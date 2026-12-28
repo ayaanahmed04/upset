@@ -1,0 +1,355 @@
+{
+  "results": [
+    {
+      "pair": [
+        "Israel Adesanya",
+        "Roman Kopylov"
+      ],
+      "winner": "Roman Kopylov",
+      "method": "Decision - Unanimous",
+      "decision_cards": [
+        "46-49",
+        "47-48",
+        "47-48"
+      ],
+      "linked": true,
+      "reconciled_rounds": 5
+    },
+    {
+      "pair": [
+        "Ian Machado Garry",
+        "Yaroslav Amosov"
+      ],
+      "winner": "Ian Machado Garry",
+      "method": "KO/TKO",
+      "decision_cards": null,
+      "linked": true,
+      "reconciled_rounds": 4
+    },
+    {
+      "pair": [
+        "Luke Riley",
+        "Gabriel Santos"
+      ],
+      "winner": "Luke Riley",
+      "method": "Decision - Unanimous",
+      "decision_cards": [
+        "29-28",
+        "29-28",
+        "29-28"
+      ],
+      "linked": true,
+      "reconciled_rounds": 3
+    },
+    {
+      "pair": [
+        "Levan Chokheli",
+        "Islam Dulatov"
+      ],
+      "winner": "Levan Chokheli",
+      "method": "Decision - Split",
+      "decision_cards": [
+        "28-29",
+        "30-27",
+        "29-28"
+      ],
+      "linked": true,
+      "reconciled_rounds": 3
+    },
+    {
+      "pair": [
+        "Mairon Santos",
+        "Akbar Abdullaev"
+      ],
+      "winner": "Mairon Santos",
+      "method": "KO/TKO",
+      "decision_cards": null,
+      "linked": false,
+      "reconciled_rounds": 2
+    },
+    {
+      "pair": [
+        "Magomed Tuchalov",
+        "Ion Cutelaba"
+      ],
+      "winner": "Magomed Tuchalov",
+      "method": "Decision - Split",
+      "decision_cards": [
+        "29-28",
+        "28-29",
+        "29-28"
+      ],
+      "linked": true,
+      "reconciled_rounds": 3
+    },
+    {
+      "pair": [
+        "Uran Satybaldiev",
+        "Ivan Gnizditskiy"
+      ],
+      "winner": "Uran Satybaldiev",
+      "method": "KO/TKO",
+      "decision_cards": null,
+      "linked": true,
+      "reconciled_rounds": 2
+    },
+    {
+      "pair": [
+        "Abdul Hussein",
+        "Hecher Sosa"
+      ],
+      "winner": "Abdul Hussein",
+      "method": "Decision - Unanimous",
+      "decision_cards": [
+        "29-28",
+        "29-28",
+        "29-28"
+      ],
+      "linked": true,
+      "reconciled_rounds": 3
+    },
+    {
+      "pair": [
+        "Mateusz Rębecki",
+        "Elves Brener"
+      ],
+      "winner": "Elves Brener",
+      "method": "KO/TKO",
+      "decision_cards": null,
+      "linked": true,
+      "reconciled_rounds": 2
+    },
+    {
+      "pair": [
+        "Modestino Rodrigues",
+        "Matthieu Duclos"
+      ],
+      "winner": "Matthieu Duclos",
+      "method": "Decision - Unanimous",
+      "decision_cards": [
+        "28-29",
+        "28-29",
+        "28-29"
+      ],
+      "linked": false,
+      "reconciled_rounds": 3
+    },
+    {
+      "pair": [
+        "Bruno Silva",
+        "Jafel Filho"
+      ],
+      "winner": "Jafel Filho",
+      "method": "Submission",
+      "decision_cards": null,
+      "linked": true,
+      "reconciled_rounds": 1
+    },
+    {
+      "pair": [
+        "Pavel Andrusca",
+        "Mahammadali Osmanli"
+      ],
+      "winner": "Pavel Andrusca",
+      "method": "Decision - Split",
+      "decision_cards": [
+        "29-28",
+        "28-29",
+        "29-28"
+      ],
+      "linked": true,
+      "reconciled_rounds": 3
+    },
+    {
+      "pair": [
+        "Marco Tulio",
+        "JunYong Park"
+      ],
+      "winner": "JunYong Park",
+      "method": "Decision - Split",
+      "decision_cards": [
+        "28-29",
+        "29-28",
+        "28-29"
+      ],
+      "linked": true,
+      "reconciled_rounds": 3
+    },
+    {
+      "pair": [
+        "Anvarbek Daniyalbekov",
+        "Robert Bryczek"
+      ],
+      "winner": "Anvarbek Daniyalbekov",
+      "method": "Decision - Unanimous",
+      "decision_cards": [
+        "30-27",
+        "30-27",
+        "30-26"
+      ],
+      "linked": true,
+      "reconciled_rounds": 3
+    }
+  ],
+  "schedule": {
+    "slug": "ufc-335",
+    "name": "UFC 335",
+    "headline": "Oliveira vs Lopes",
+    "date": "2026-12-12",
+    "venue": "T-Mobile Arena, Las Vegas",
+    "starts_at": "2026-12-12T22:00:00Z",
+    "source_url": "https://www.ufc.com/event/ufc-335",
+    "schedule_source": "https://www.ufc.com/news/how-watch-and-stream-ufc",
+    "schedule_reviewed_on": "2026-12-08",
+    "bouts": [
+      {
+        "group": "Main Card",
+        "fighters": [
+          "Charles Oliveira",
+          "Diego Lopes"
+        ],
+        "division": "Lightweight",
+        "rounds": 5,
+        "title": true
+      },
+      {
+        "group": "Main Card",
+        "fighters": [
+          "Alex Pereira",
+          "Sergei Pavlovich"
+        ],
+        "division": "Heavyweight",
+        "rounds": 5,
+        "title": false
+      },
+      {
+        "group": "Main Card",
+        "fighters": [
+          "Brandon Moreno",
+          "Charles Johnson"
+        ],
+        "division": "Flyweight",
+        "rounds": 3,
+        "title": false
+      },
+      {
+        "group": "Main Card",
+        "fighters": [
+          "King Green",
+          "Jared Gordon"
+        ],
+        "division": "Catchweight",
+        "rounds": 3,
+        "title": false
+      },
+      {
+        "group": "Main Card",
+        "fighters": [
+          "Damian Pinas",
+          "Chris Ewert"
+        ],
+        "division": "Light Heavyweight",
+        "rounds": 3,
+        "title": false
+      },
+      {
+        "group": "Prelims",
+        "fighters": [
+          "Kyler Phillips",
+          "Ethyn Ewing"
+        ],
+        "division": "Bantamweight",
+        "rounds": 3,
+        "title": false
+      },
+      {
+        "group": "Prelims",
+        "fighters": [
+          "Chase Hooper",
+          "Chris Padilla"
+        ],
+        "division": "Lightweight",
+        "rounds": 3,
+        "title": false
+      },
+      {
+        "group": "Prelims",
+        "fighters": [
+          "Chris Gutierrez",
+          "Cody Haddon"
+        ],
+        "division": "Bantamweight",
+        "rounds": 3,
+        "title": false
+      },
+      {
+        "group": "Prelims",
+        "fighters": [
+          "Quentin Pasley",
+          "Junior Tafa"
+        ],
+        "division": "Light Heavyweight",
+        "rounds": 3,
+        "title": false
+      },
+      {
+        "group": "Early Prelims",
+        "fighters": [
+          "Jacqueline Cavalcanti",
+          "Michelle Montague"
+        ],
+        "division": "Women's Bantamweight",
+        "rounds": 3,
+        "title": false
+      },
+      {
+        "group": "Early Prelims",
+        "fighters": [
+          "Malcolm Wellmaker",
+          "John Yannis"
+        ],
+        "division": "Featherweight",
+        "rounds": 3,
+        "title": false
+      },
+      {
+        "group": "Early Prelims",
+        "fighters": [
+          "Angela Hill",
+          "Shanelle Dyer"
+        ],
+        "division": "Women's Strawweight",
+        "rounds": 3,
+        "title": false
+      },
+      {
+        "group": "Early Prelims",
+        "fighters": [
+          "Roque Conceicao",
+          "Nilson Rojas"
+        ],
+        "division": "Flyweight",
+        "rounds": 3,
+        "title": false
+      }
+    ]
+  },
+  "identity_sources": {
+    "ivan-gnizditskiy": "https://www.ufc.com/athlete/ivan-gnizditskiy",
+    "anvarbek-daniyalbekov": "https://www.ufc.com/athlete/anvarbek-daniyalbekov"
+  },
+  "notes": [
+    "Daniyalbekov's third 30-26 is in UFC's prelim recap, while the scorecards article headline lists three 30-27.",
+    "The UFC weigh-in and event identify Rodrigues vs Duclos as middleweight.",
+    "No December 5 pre-fight lock was found. The November 25 research snapshot is preserved."
+  ],
+  "riyadh": {
+    "result_links": [
+      "https://www.ufc.com/event/ufc-fight-night-december-05-2026",
+      "https://www.ufc.com/news/ufc-saudi-arabia-results-adesanya-vs-kopylov",
+      "https://www.ufc.com/news/ufc-saudi-arabia-prelim-results-adesanya-vs-kopylov",
+      "https://www.ufc.com/news/ufc-saudi-arabia-official-scorecards-adesanya-vs-kopylov"
+    ],
+    "paired_stat_rows": 80
+  }
+}

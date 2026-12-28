@@ -8,7 +8,7 @@ chance is what UPSET would have said beforehand, not a hindsight score.
 import json
 
 from upset.data.viewer_events import reviewed_bout
-from upset.data.viewer_upsets import DISPLAY_LIMIT, build_upset_index, rated_side
+from upset.data.viewer_upsets import DISPLAY_LIMIT, build_upset_index, rated_side, tracker_bouts
 
 MIN_PRIOR_DECISIVE = 3
 
@@ -21,20 +21,24 @@ def winner_chance(snapshot, fight_id, winner_id):
     return p if item["fighter_ids"][0] == winner_id else 1 - p
 
 
-def build_upset_index_v5(db, database, snapshot, scheduled, estimate):
-    index = build_upset_index(db, database, snapshot, scheduled)
+def build_upset_index_v5(db, database, snapshot, scheduled, estimate, recent=(), locked=None):
+    index = build_upset_index(db, database, snapshot, scheduled, recent)
+    locked = locked or {}
+    def chance_for(bout_id, winner_id):
+        pick = locked.get(bout_id)
+        if pick:
+            return pick["probabilities"][[f["id"] for f in pick["fighters"]].index(winner_id)]
+        return winner_chance(snapshot, bout_id, winner_id)
     entries = index["biggest"] + index["latest_upsets"] + [
         result for row in index["repeat_winners"] for result in row["recent_results"]]
     for upset in entries:
-        upset["winner_chance"] = winner_chance(snapshot, upset["id"], upset["winner"]["id"])
+        upset["winner_chance"] = chance_for(upset["id"], upset["winner"]["id"])
 
     shots, eligible = [], 0
-    rows = db.execute("SELECT id,payload FROM fights WHERE event_date BETWEEN ? AND ? ORDER BY event_date DESC,id",
-                      (index["first"], index["latest"]))
-    for row in rows:
-        bout = reviewed_bout(json.loads(row["payload"]), row["id"])
+    for bout in tracker_bouts(db, index["first"], index["latest"], recent):
         item = snapshot.forecasts.get(bout["id"])
-        if bout["outcome"] != "decisive" or item is None or min(item["prior_decisive_bouts"]) < MIN_PRIOR_DECISIVE:
+        if bout["outcome"] != "decisive" or (bout["id"] not in locked and
+                (item is None or min(item["prior_decisive_bouts"]) < MIN_PRIOR_DECISIVE)):
             continue
         day = bout["date"]
         sides = [rated_side(snapshot, database, fighter, day, day) for fighter in bout["fighters"]]
@@ -42,7 +46,7 @@ def build_upset_index_v5(db, database, snapshot, scheduled, estimate):
             continue
         winner = next(side for side in sides if side["id"] == bout["winner_id"])
         loser = next(side for side in sides if side["id"] != bout["winner_id"])
-        chance = winner_chance(snapshot, bout["id"], winner["id"])
+        chance = chance_for(bout["id"], winner["id"])
         if chance is None:
             continue
         eligible += 1

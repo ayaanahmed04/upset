@@ -10,9 +10,42 @@ import statistics
 import zipfile
 from datetime import date, timedelta
 
-from upset.data.build_market_odds import american, fair, orientation, parse_time
+from upset.data.build_market_odds import american, fair, normal, orientation, parse_time
 
 GAP = 0.15  # flag when the two sides of the call differ by 15+ points and pick different favorites
+
+
+def attach_published_moneylines(event, sources):
+    """Match a dated sportsbook snapshot to the event and both displayed fighters."""
+    source = sources.get(event["slug"])
+    if source is None or source["date"] != event["date"]:
+        return event
+    published = parse_time(source["published_at"])
+    starts = parse_time(event.get("starts_at") or "")
+    if published is None or (starts is not None and published >= starts):
+        return event
+    prices = {}
+    for quote in source["bouts"]:
+        a, b = map(normal, quote["fighters"])
+        key = frozenset((a, b))
+        lines = quote["american"]
+        if not a or not b or a == b or key in prices or len(lines) != 2 or any(
+            type(line) is not int or abs(line) < 100 for line in lines
+        ):
+            raise ValueError("Invalid or duplicate published moneyline.")
+        prices[key] = dict(zip((a, b), lines, strict=True))
+    bouts = []
+    for bout in event["bouts"]:
+        names = [normal(fighter["name"]) for fighter in bout["fighters"]]
+        quote = prices.get(frozenset(names))
+        if quote:
+            bout = {**bout, "market": {"book": source["book"], "american": [f"{quote[name]:+d}" for name in names]}}
+        bouts.append(bout)
+    if not any("market" in bout for bout in bouts):
+        return event
+    return {**event, "bouts": bouts, "market_source": {
+        "book": source["book"], "published_at": source["published_at"], "source_url": source["source_url"],
+    }}
 
 
 def scheduled_market(archive, event):

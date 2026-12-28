@@ -23,10 +23,11 @@ from upset.data.viewer_coverage import load_coverage, pending_search
 from upset.data.viewer_events import SCHEDULE, draw_time_machine_fight, event_detail, events_index, fight_detail, load_event_archive
 from upset.data.viewer_upsets import build_upset_index
 from upset.data.viewer_upsets_v5 import build_upset_index_v5
-from upset.data.viewer_upsets_market import add_market_upsets, results_only_entries
-from upset.data.upcoming_market import attach, disagreement_record, scheduled_market
+from upset.data.viewer_upsets_market import add_market_upsets, results_only_entries, reviewed_market_entries
+from upset.data.upcoming_market import attach, attach_published_moneylines, disagreement_record, scheduled_market
 from upset.predictions.published_picks import load_record, picks_file
 from upset.ratings.forecast_adjust import ForecastAdjustment, weight_class_check
+from upset.ratings.forecast_v6 import ForecastV6, fair_pair
 from upset.data.skills_view import SkillProfiles
 from upset.data.round_profiles import VERSION as ROUND_PROFILES_VERSION, profile as round_profile
 
@@ -98,14 +99,19 @@ def search(db, query, before=None):
                            (r["id"], r["id"]) + count_args).fetchall()
         history = [{"date": row["event_date"], "division": division(json.loads(row["payload"])["weight_class"])}
                    for row in dated]
+        earlier = historical_history(r["id"], before)
+        official_bouts = HISTORICAL_RESULTS.get("bouts", {})
+        for row in earlier:
+            bout = official_bouts.get(row["fight_id"], {})
+            history.append({"date": row["date"], "division": division(bout.get("division"))})
+        history.sort(key=lambda row: row["date"], reverse=True)
         last_division, division_date, _ = latest_classified_division(history)
         profile = json.loads(r["profile"])
         portrait = roster_entry({"id": r["id"], "profile": profile, "before": before or date.today().isoformat()})
-        earlier = historical_history(r["id"], before)
         results.append({"id": r["id"], "name": r["name"], "source_fighter_id": profile["source_fighter_id"],
                         "roster": portrait,
-                        "recorded_bouts": r["bouts"], "historical_results": len(earlier),
-                        "last_bout": dated[0]["event_date"] if dated else earlier[0]["date"] if earlier else None,
+                        "recorded_bouts": r["bouts"] + sum(bool(official_bouts.get(row["fight_id"], {}).get("totals")) for row in earlier), "historical_results": len(earlier),
+                        "last_bout": history[0]["date"] if history else None,
                         "division": last_division, "division_date": division_date})
     return results
 
@@ -202,6 +208,21 @@ def fighter_report(db, uid, before, window):
                         "source": fight["source"], "source_url": fight.get("source_url"),
                         "reviewed_result": amendment, "frozen_result": {k: fight[k] for k in ("winner_name", "source_winner_label", "result_method", "result_time")},
                         "own": stat, "opponent_stats": opposing})
+    results_only = []
+    for entry in historical_history(uid, before):
+        bout = HISTORICAL_RESULTS.get("bouts", {}).get(entry["fight_id"], {})
+        if not bout.get("totals"):
+            results_only.append(entry)
+            continue
+        side = [f["id"] for f in bout["fighters"]].index(uid)
+        stats_pair = [dict(total, **targets) for total, targets in zip(bout["totals"], bout["breakdown"], strict=True)]
+        history.append({**entry, "results_only": False, "source": "UFC", "source_url": bout["source_url"],
+                        "weight_class": bout.get("division"), "division": division(bout.get("division")),
+                        "result_source_url": bout["source_url"], "frozen_outcome": entry["outcome"],
+                        "title_bout": bool(bout.get("title")), "title_bout_evidence": None,
+                        "reviewed_result": None, "frozen_result": None, "method_group": method_group(entry["method"]),
+                        "own": stats_pair[side], "opponent_stats": stats_pair[1-side]})
+    history.sort(key=lambda entry: entry["date"], reverse=True)
     selected = history[:window] if window else history
     timed = [r for r in selected if r["own"]["fight_duration_seconds"] > 0]
     seconds = sum(r["own"]["fight_duration_seconds"] for r in timed)
@@ -254,7 +275,6 @@ def fighter_report(db, uid, before, window):
         "ko_tko_losses": stats["results_by_method"]["loss"]["ko"],
         "losses": stats["losses"],
     }
-    results_only = historical_history(uid, before)
     # Newest first: recent cards known only from official results come before older paired-stats fights.
     results = sorted(history + results_only, key=lambda r: r["date"], reverse=True)
     streak_kind, streak = (results[0]["outcome"], 0) if results else (None, 0)
@@ -265,10 +285,8 @@ def fighter_report(db, uid, before, window):
         streak += 1
     last_division, division_date, division_basis = latest_classified_division(history)
     all_historical = historical_history(uid)
-    if all_historical:
-        first_recorded = all_historical[-1]["date"]
-    elif history:
-        first_recorded = history[-1]["date"]
+    if all_historical or history:
+        first_recorded = min(r["date"] for r in [*all_historical, *history])
     else:
         first_recorded = db.execute("SELECT MIN(event_date) FROM fights WHERE fighter_1=? OR fighter_2=?",
                                     (uid, uid)).fetchone()[0]
@@ -335,9 +353,11 @@ PROVIDER_AUDIT = None
 MARKET_ODDS = None
 SKILL_PROFILES = None
 ROUND_PROFILES = None
+ROUND_MATCHUP = None
 INSIGHTS = None
 FIGHTERS_WITH_FIGHTS = None
 UPCOMING_MARKET = {}
+PUBLISHED_MONEYLINES = json.loads(files("upset").joinpath("web/ufc_event_moneylines.json").read_text())
 DISAGREEMENT = {}
 PUBLISHED_PICKS = Path("data/published/picks")
 BREAKDOWN_FIELDS = ("head_landed", "body_landed", "leg_landed", "distance_landed", "clinch_landed", "ground_landed")
@@ -491,6 +511,11 @@ def enrich(database, report):
     if record and report["before"] >= record["as_of"]:
         report["professional_record"] = record
     report["championships"] = championships.report(database, report)
+    for row in historical_history(report["id"], report["before"]):
+        bout = HISTORICAL_RESULTS.get("bouts", {}).get(row["fight_id"], {})
+        if bout.get("title_name") == "BMF" and bout["winner_id"] == report["id"]:
+            report["championships"]["bmf_win"] = {"date": bout["date"], "fight_id": bout["id"]}
+            break
     report["rating"] = (estimate_on_saved_data(RATING_SNAPSHOT, database, report) if RATING_SNAPSHOT is not None
                         else rating_availability(report))
     if report["results_only_history"] and not report["history"]:
@@ -548,6 +573,9 @@ def rating_forecast(database, a_id, b_id, before, division=None):
     if getattr(RATING_SNAPSHOT, "forecast_adjustment", None) is None:
         return RATING_SNAPSHOT.matchup(*pair)
     forecast = RATING_SNAPSHOT.matchup(*pair, division=division)
+    release = getattr(RATING_SNAPSHOT, "forecast_v6", None)
+    if release and forecast.get("revision") == release.revision:
+        forecast = {**forecast, "blend": release.model_for(before)["blend"]}
     market = UPCOMING_MARKET.get(frozenset((a_id, b_id)))
     # Only for the upcoming fight itself, never for a past cutoff.
     if market and DISAGREEMENT and before > RATING_SNAPSHOT.metadata["latest_event"]:
@@ -555,6 +583,12 @@ def rating_forecast(database, a_id, b_id, before, division=None):
             market = {**market, "fighter_ids": market["fighter_ids"][::-1],
                       "probabilities": market["probabilities"][::-1], "american": market["american"][::-1]}
         forecast = attach(forecast, market, DISAGREEMENT)
+        if release:
+            forecast = release.with_market(forecast, market["probabilities"][0], before)
+    if ROUND_MATCHUP is not None and forecast.get("status") == "available":
+        detail = ROUND_MATCHUP.compare((a_id, b_id), before, forecast["probabilities"][0])
+        if detail:
+            forecast["round_model"] = detail
     return forecast
 
 
@@ -627,8 +661,10 @@ def decorate_fight(db, database, report):
             ratings.append({key: grade.get(key) for key in ("score", "stars", "tier", "bouts", "provisional")}
                            if grade["status"] == "available" else None)
         report["pre_fight"] = {"ratings": ratings, "version": RATING_SNAPSHOT.evaluation.get("version")}
+        if report.get("locked_pick"):
+            report["pre_fight"]["forecast"] = report["locked_pick"]["probabilities"]
         item = getattr(RATING_SNAPSHOT, "forecasts", {}).get(report["id"])
-        if item and min(item["prior_decisive_bouts"]) >= 1 and item["fighter_ids"][0] in (
+        if not report.get("locked_pick") and item and min(item["prior_decisive_bouts"]) >= 1 and item["fighter_ids"][0] in (
                 report["fighters"][0]["id"], report["fighters"][1]["id"]):
             p = item["forecast"] if item["fighter_ids"][0] == report["fighters"][0]["id"] else 1 - item["forecast"]
             report["pre_fight"]["forecast"] = [p, 1 - p]
@@ -696,7 +732,12 @@ def route(database, target):
                 meta["professional_records"] = len(PROFESSIONAL_RECORDS)
             if historic:
                 meta["first_reviewed_result"] = min(event["date"] for event in historic.values())
-                meta["results_only_bouts"] = len(HISTORICAL_RESULTS["bouts"])
+                extra = list(HISTORICAL_RESULTS["bouts"].values())
+                paired = [bout for bout in extra if bout.get("totals")]
+                meta["results_only_bouts"] = len(extra) - len(paired)
+                meta["total_bouts"] += len(paired)
+                if paired:
+                    meta["latest_bout"] = max(meta["latest_bout"], max(b["date"] for b in paired))
             return meta
         if parts.path == "/api/corrections":
             return corrections(db)
@@ -714,24 +755,28 @@ def route(database, target):
         if parts.path == "/api/rounds":
             if ROUND_PROFILES is None:
                 raise KeyError("Round profiles are not loaded.")
-            return round_profile(ROUND_PROFILES, params.get("id", [""])[0])
+            uid = params.get("id", [""])[0]
+            profile = round_profile(ROUND_PROFILES, uid)
+            adjustment = getattr(RATING_SNAPSHOT, "forecast_adjustment", None)
+            if profile.get("status") == "available" and adjustment:
+                day = datetime.now(UTC).date().isoformat()
+                profile["wrestling_pace"] = adjustment.wrestling_pace(uid, day)
+            return profile
         if parts.path == "/api/record":
             return load_record(PUBLISHED_PICKS)
         if parts.path == "/api/time-machine":
-            fight = draw_time_machine_fight(db, params.get("exclude", [""])[0])
+            fight = draw_time_machine_fight(db, params.get("exclude", [""])[0], HISTORICAL_RESULTS.get("bouts", {}).values())
             if fight is not None:
                 fight["event_info"] = fight_event_info(fight["id"]) or fight_event_info(
-                    fight["id"], fight_detail(db, fight["id"], EVENTS, FIGHT_ROUNDS).get("event"))
+                    fight["id"], (HISTORICAL_RESULTS.get("bouts", {}).get(fight["id"]) or fight_detail(db, fight["id"], EVENTS, FIGHT_ROUNDS)).get("event"))
             return fight
         if parts.path == "/api/upsets" and UPSET_INDEX is not None:
             return UPSET_INDEX
         if parts.path == "/api/events":
-            return {**events_index(EVENTS),
-                    "historical": [{key: value for key, value in event.items() if key != "bouts"}
-                                   for event in historic.values()]}
+            return events_index(EVENTS, historic)
         if parts.path == "/api/event":
             slug = params.get("slug", [""])[0]
-            event = historic[slug] if slug in historic else event_detail(db, EVENTS, slug)
+            event = historic[slug] if slug in historic and slug not in EVENTS else event_detail(db, EVENTS, slug)
             upcoming = UPSET_INDEX.get("upcoming") if UPSET_INDEX else None
             if upcoming and event["status"] == "scheduled" and upcoming["slug"] == slug:
                 gaps = {frozenset(fighter["id"] for fighter in bout["fighters"]): bout["gap"]
@@ -753,13 +798,26 @@ def route(database, target):
                 event = {**event, "bouts": [{**bout, "forecast": rating_forecast(
                     database, *[fighter.get("id") for fighter in bout["fighters"]], event["date"], bout.get("division"))}
                     for bout in event["bouts"]]}
+            event = attach_published_moneylines(event, PUBLISHED_MONEYLINES)
+            release = getattr(RATING_SNAPSHOT, "forecast_v6", None)
+            if release and event.get("status") == "scheduled":
+                event = {**event, "bouts": [{**bout, "forecast": release.with_market(
+                    bout["forecast"], fair_pair(bout["market"]["american"]), event["date"], (event.get("market_source") or {}).get("book"))}
+                    if bout.get("market") and bout.get("forecast") else bout for bout in event["bouts"]]}
+            if event.get("status") == "scheduled" or event.get("market_source"):
                 event = attach_locked_picks(event)
             return event
         if parts.path == "/api/fight":
             key = params.get("id", [""])[0]
             historical = HISTORICAL_RESULTS.get("bouts", {})
-            return historical[key] if key in historical else decorate_fight(
-                db, database, fight_detail(db, key, EVENTS, FIGHT_ROUNDS))
+            if key in historical:
+                bout = historical[key]
+                card = historic[bout["event"]["slug"]]
+                context = {k: card.get(k) for k in ("slug", "date", "starts_at")}
+                priced = attach_published_moneylines({**context, "bouts": [bout]}, PUBLISHED_MONEYLINES)
+                attached = attach_locked_picks(priced)["bouts"][0]
+                return decorate_fight(db, database, dict(attached))
+            return decorate_fight(db, database, fight_detail(db, key, EVENTS, FIGHT_ROUNDS))
         if parts.path == "/api/fighters":
             return search(db, params.get("q", [""])[0], params.get("before", [None])[0])
         before = params.get("before", [datetime.now(UTC).date().isoformat()])[0]
@@ -973,6 +1031,7 @@ def handler(database, design="broadcast"):
 
 
 def main():
+    global ROUND_MATCHUP
     global COVERAGE, EVENTS, FIGHT_ROUNDS, HISTORICAL_RESULTS, INSIGHTS, ROUND_PROFILES, SKILL_PROFILES, MARKET_ODDS, PROVIDER_AUDIT, PUBLISHED_PICKS, RATING_SNAPSHOT, STRIKING_PREVIEW, UPSET_INDEX
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--database", type=Path, default=Path("data/processed/research_v1/upset.sqlite"))
@@ -994,10 +1053,13 @@ def main():
     parser.add_argument("--fighter-aliases", type=Path, help="Nickname and former-name search index for this database.")
     parser.add_argument("--provider-audit", type=Path, help="Cross-provider result audit for this database.")
     parser.add_argument("--forecast-adjustment", type=Path,
-                        help="Forecast revision 5.2 (age and debut-odds starting point) built for this snapshot.")
+                        help="Forecast adjustment built for this rating snapshot.")
+    parser.add_argument("--forecast-v6", type=Path, help="UPSET 6.0 forecast release, served on top of the 5.3 adjustment.")
     parser.add_argument("--insights", type=Path, help="Insights folder (insights.json + manifest.json): judges, prospects, age curves.")
+    parser.add_argument("--round-matchup", type=Path, help="Experimental three- and five-round forecasts paired with 5.3.")
     parser.add_argument("--round-profiles", type=Path, help="Round profiles folder (rounds.json + manifest.json) for fighter pages.")
     parser.add_argument("--skill-profiles", type=Path, help="Multi-skill model output (skills JSON) for fighter skill profiles.")
+    parser.add_argument("--power-finishes", type=Path, help="Database-matched strike finish evidence for profile Power.")
     parser.add_argument("--market-archive", type=Path,
                         help="Daily odds archive (zip): flags big UPSET-vs-market disagreements on the next card.")
     parser.add_argument("--market-odds", type=Path,
@@ -1028,6 +1090,9 @@ def main():
             PROVIDER_AUDIT = load_verified_json(args.provider_audit, "audit.json",
                                                 manifest["database_sha256"], "provider_agreement_v1")[0]
         if args.skill_profiles is not None:
+            from upset.data.power_finishes import VERSION as power_finishes_version
+            finishes = (load_verified_json(args.power_finishes, "finishes.json", manifest["database_sha256"],
+                                           power_finishes_version)[0] if args.power_finishes else None)
             with closing(connect(args.database)) as db:
                 women = frozenset(uid for row in db.execute("SELECT payload FROM fights") for uid in (
                     json.loads(row["payload"]).get("upset_fighter_1_id"), json.loads(row["payload"]).get("upset_fighter_2_id"))
@@ -1039,7 +1104,24 @@ def main():
                                      if w.lower() not in ("bout", "title", "interim"))
                     if label and "catch" not in label.lower() and "open" not in label.lower():
                         last_division[bout.get("upset_fighter_1_id")] = last_division[bout.get("upset_fighter_2_id")] = label
-            SKILL_PROFILES = SkillProfiles(args.skill_profiles, women, last_division)
+                recent_rows = []
+                for bout in sorted(HISTORICAL_RESULTS.get("bouts", {}).values(), key=lambda b: b["date"]):
+                    if not bout.get("totals"):
+                        continue
+                    label = division(bout.get("division"))
+                    ids = [f["id"] for f in bout["fighters"]]
+                    for i, uid in enumerate(ids):
+                        if label:
+                            last_division[uid] = label
+                        side = dict(bout["totals"][i], **bout["breakdown"][i])
+                        if bout["method"].startswith("Decision") or bout["method"] == "Submission":
+                            side.update(strike_finish=0, classified_bout=1)
+                        elif bout["method"] == "KO/TKO" and bout.get("official_result") and bout.get("winner_id"):
+                            # These release rows explicitly identify a strike finish in the official UFC recap.
+                            if any(t in bout["official_result"] for t in ("(left hook)", "(right hand)", "(strikes)")):
+                                side.update(strike_finish=int(uid == bout["winner_id"]), classified_bout=1)
+                        recent_rows.append((bout["date"], uid, ids[1-i], label or "Other", side))
+                SKILL_PROFILES = SkillProfiles(args.skill_profiles, women, last_division, db, finishes, recent_rows)
         if args.insights is not None:
             INSIGHTS = load_verified_json(args.insights, "insights.json", manifest["database_sha256"], "insights_v1")[0]
         if args.round_profiles is not None:
@@ -1051,6 +1133,11 @@ def main():
         if args.striking_preview is not None:
             from upset.skill.striking_preview import load_preview
             STRIKING_PREVIEW = load_preview(args.striking_preview, args.database)
+        if args.round_matchup is not None:
+            from upset.ratings.round_matchup import RoundMatchup
+            if args.rating_snapshot is None or args.forecast_adjustment is None:
+                raise ValueError("Round matchups require a rating and forecast adjustment.")
+            ROUND_MATCHUP = RoundMatchup.load(args.round_matchup, manifest["database_sha256"], args.forecast_adjustment)
         if args.rating_snapshot is not None:
             from upset.ratings import serving, serving_v2, serving_v3, serving_v4, serving_v5
 
@@ -1064,6 +1151,10 @@ def main():
                 if rating_manifest["version"] != serving_v5.VERSION:
                     raise ValueError("The forecast adjustment needs the v5 rating snapshot.")
                 ForecastAdjustment(args.forecast_adjustment, args.database, args.rating_snapshot).apply(RATING_SNAPSHOT)
+            if args.forecast_v6 is not None:
+                if args.forecast_adjustment is None:
+                    raise ValueError("Forecast 6.0 needs the 5.3 forecast adjustment underneath it.")
+                ForecastV6(args.forecast_v6, args.database, args.rating_snapshot).apply(RATING_SNAPSHOT)
             if rating_manifest["version"] in (serving_v4.VERSION, serving_v5.VERSION):
                 with closing(connect(args.database)) as db:
                     upcoming = None if SCHEDULE["slug"] in EVENTS else event_detail(db, EVENTS, SCHEDULE["slug"])
@@ -1071,13 +1162,31 @@ def main():
                         def estimate(uid, before):
                             return estimate_on_saved_data(RATING_SNAPSHOT, args.database,
                                                           {"id": uid, "before": before, "window": 0})
-                        UPSET_INDEX = build_upset_index_v5(db, args.database, RATING_SNAPSHOT, upcoming, estimate)
+                        record = load_record(PUBLISHED_PICKS)
+                        official = HISTORICAL_RESULTS.get("bouts", {})
+                        graded_picks = {p["result"]["fight_id"]: p for card in record["events"] if not card.get("error")
+                                        for p in card["picks"] if p["result"]["status"] == "graded"}
+                        UPSET_INDEX = build_upset_index_v5(db, args.database, RATING_SNAPSHOT, upcoming, estimate,
+                                                         official.values(), graded_picks)
                         if MARKET_ODDS:
                             try:
                                 extra = results_only_entries(HISTORICAL_RESULTS, load_record(PUBLISHED_PICKS))
                             except (OSError, ValueError):
                                 extra = []
-                            add_market_upsets(UPSET_INDEX, db, RATING_SNAPSHOT, MARKET_ODDS, estimate, extra)
+                            evidence = json.loads(files("upset").joinpath("web/upset_tracker_evidence.json").read_text())
+                            reviewed = reviewed_market_entries(HISTORICAL_RESULTS, evidence)
+                            locked = {(card["event"]["slug"], frozenset(f["id"] for f in p["fighters"])): p
+                                      for card in record["events"] if not card.get("error")
+                                      for p in card["picks"]}
+                            for entry in reviewed:
+                                bout = entry["bout"]
+                                ids = [f["id"] for f in bout["fighters"]]
+                                pick = locked.get((bout["event_slug"], frozenset(ids)))
+                                if pick:
+                                    position = [f["id"] for f in pick["fighters"]].index(ids[0])
+                                    entry["forecast_a"] = pick["probabilities"][position]
+                            by_bout = {entry["id"]: entry for entry in extra + reviewed}
+                            add_market_upsets(UPSET_INDEX, db, RATING_SNAPSHOT, MARKET_ODDS, estimate, by_bout.values())
                     else:
                         UPSET_INDEX = build_upset_index(db, args.database, RATING_SNAPSHOT, upcoming)
         if args.market_archive is not None and MARKET_ODDS and getattr(RATING_SNAPSHOT, "forecast_adjustment", None):
