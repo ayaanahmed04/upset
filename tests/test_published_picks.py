@@ -68,7 +68,9 @@ def test_record_flags_a_saved_file_published_after_start(tmp_path, monkeypatch):
     body = P.dump(payload)
     (folder / "picks.json").write_bytes(body)
     (folder / "manifest.json").write_bytes(P.dump({"version": P.VERSION, "picks_sha256": P.digest(body)}))
-    assert P.load_record(tmp_path)["events"][0]["published_after_start"]
+    record = P.load_record(tmp_path)
+    assert record["events"][0]["published_after_start"]
+    assert record["events"][0]["summary"]["picks"] > 0 and record["summary"]["picks"] == 0
     assert (folder / "picks.json").read_bytes() == body
 
 

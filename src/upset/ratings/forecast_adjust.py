@@ -28,8 +28,7 @@ def completed_years(born, day):
 
 
 def weight_class_check(forecast, names, divisions):
-    """The forecast was only tested on real fights, which happen within one weight class, and has no size
-    term. Two or more classes apart, or men against women, it gives no win chance; one class apart it notes it."""
+    """The forecast was only tested on real fights, which happen within one weight class. Two or more classes apart, or men against women, it gives no win chance; one class apart it notes it."""
     if not forecast or forecast.get("status") != "available" or not all(divisions):
         return forecast
     women = [d.startswith("Women's ") for d in divisions]
@@ -41,12 +40,10 @@ def weight_class_check(forecast, names, divisions):
         apart = "men's and women's divisions" if women[0] != women[1] else f"{gap} weight classes apart"
         return {"version": forecast.get("version"), "status": "unavailable", "reason": "weight_classes",
                 "divisions": list(divisions),
-                "message": f"No win chance for this matchup: {names[0]} last fought at {divisions[0]} and {names[1]} at "
-                           f"{divisions[1]}, {apart}. UPSET's forecast is tested only on real fights within a weight "
-                           "class and doesn't account for size."}
+                "message": f"No forecast: {names[0]} last fought at {divisions[0]} and {names[1]} at {divisions[1]}, {apart}."}
     if gap == 1:
-        return {**forecast, "division_note": f"{names[0]} last fought at {divisions[0]} and {names[1]} at {divisions[1]}. "
-                                             "The forecast doesn't account for size."}
+        return {**forecast, "division_note": f"{names[0]} last fought at {divisions[0]} and {names[1]} at "
+                                             f"{divisions[1]}, so this one is less certain."}
     return forecast
 
 

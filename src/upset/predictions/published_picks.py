@@ -468,17 +468,26 @@ def load_record(root=DEFAULT_ROOT):
                  "error": e.get("error")})
         else:
             kept.append(e)
-    by_season = defaultdict(list)
+    # A card published after its start is shown with its grades but is not a real prediction, so no total counts it.
+    # Each season still reports what the total was with it.
+    by_season, with_late = defaultdict(list), defaultdict(list)
     for e in kept:
         if not e.get("error"):
-            by_season[e["season"]] += [(pick, row["result"]) for pick, row in zip(e["_picks"], e["picks"])]
+            rows = [(pick, row["result"]) for pick, row in zip(e["_picks"], e["picks"])]
+            with_late[e["season"]] += rows
+            if not e["published_after_start"]:
+                by_season[e["season"]] += rows
     pairs = [pair for group in by_season.values() for pair in group]
     for e in kept:
         e.pop("_picks", None)
     kept.sort(key=lambda e: (e.get("event") or {}).get("date", ""), reverse=True)
     return {"events": kept, "summary": summarize(pairs),
             "seasons": [{**s, "summary": summarize(by_season[s["season"]]),
-                         "cards": sum(e.get("season") == s["season"] for e in kept)} for s in reversed(seasons)]}
+                         "summary_with_late": summarize(with_late[s["season"]]),
+                         "cards": sum(e.get("season") == s["season"] and not e["published_after_start"]
+                                      for e in kept if not e.get("error")),
+                         "late_cards": sum(e.get("season") == s["season"] and e["published_after_start"]
+                                           for e in kept if not e.get("error"))} for s in reversed(seasons)]}
 
 
 def picks_file(root, slug):

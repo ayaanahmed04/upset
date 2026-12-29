@@ -109,15 +109,16 @@ function renderCommonOpponentStats(res){
   const section=h('section',{class:'card common-stats'},h('div',{class:'section-title'},h('h3',{text:'Common opponents'}),
     h('small',{text:windowLabel()+' · before '+niceDate(state.before)}))),shared=res.common_opponents;
   if(!shared){section.append(h('p',{class:'muted',text:'Restart the updated server to load shared opponents.'}));return section;}
-  section.append(h('p',{class:'metric-note',text:'Each fighter’s card shows a separate fight against the same opponent. Compare the dates, fight lengths and rates alongside the totals. These performances are context, not a prediction. — means unavailable; 0 means a recorded zero.'}));
-  if(!shared.length){section.append(h('p',{class:'muted',text:'No shared opponents recorded in both fighters’ selected windows. Pending identity links can leave histories incomplete.'}));return section;}
+  section.append(h('p',{class:'metric-note',text:'How each did against the same opponent.'}));
+  if(!shared.length){section.append(h('p',{class:'muted',text:'No shared opponents in this window.'}));return section;}
   const list=h('div',{class:'co-list'});
   function show(limit){list.replaceChildren(...shared.slice(0,limit).map(item=>h('article',{class:'co-matchup'},
     h('div',{class:'co-opponent'},h('span',{class:'eyebrow',text:'Shared opponent'}),h('button',{class:'opp',type:'button',
       text:item.opponent,onclick:()=>go('#/fighter/'+encodeURIComponent(item.opponent_id))})),
     h('div',{class:'co-fighters'},item.fighters.map((side,i)=>commonFightCard(res,item,side,i))))));}
-  show(6);section.append(list);
-  if(shared.length>6){const more=h('button',{class:'btn more',text:'Show all '+shared.length+' common opponents',onclick:()=>{show(shared.length);more.remove();}});section.append(more);}
+  const start=innerWidth<700?1:shared.length>4?3:4;   // each pair is a full phone screen, so phones start with one
+  show(start);section.append(list);
+  if(shared.length>start){const more=h('button',{class:'btn more',text:'Show all '+shared.length+' common opponents',onclick:()=>{show(shared.length);more.remove();}});section.append(more);}
   return section;
 }
 
@@ -157,8 +158,8 @@ function previousMeetingSection(res){
     }).join('');
   const section=h('section',{class:'card common-stats co-previous'},
     h('div',{class:'section-title'},h('h3',{text:'Previous meetings'}),h('small',{text:pairs.length+' recorded '+(pairs.length===1?'fight':'fights')})),
-    h('p',{class:'co-series',text:a.name+' '+wins+' wins · '+b.name+' '+losses+' wins'+nonDecisive}),
-    h('p',{class:'co-note',text:'All recorded meetings strictly before '+niceDate(state.before)+', regardless of the selected stats window. Reviewed results are used.'}));
+    h('p',{class:'co-series',text:a.name+' '+wins+(wins===1?' win':' wins')+' · '+b.name+' '+losses+(losses===1?' win':' wins')+nonDecisive}),
+    h('p',{class:'co-note',text:'Every meeting before '+niceDate(state.before)+'.'}));
   const details=h('details',{class:'co-prior-details'},h('summary',{text:'View previous fights and detailed stats'})),body=h('div',{class:'co-fighters'});
   function show(pair){
     body.replaceChildren(...res.fighters.map((report,index)=>commonFightCard(res,

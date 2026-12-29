@@ -144,7 +144,12 @@ def test_lock_refuses_a_wrong_missing_or_passed_start(root, monkeypatch, start, 
 def test_first_season_stays_whole():
     record = P.load_record()
     season = next(s for s in record["seasons"] if s["season"] == 1)
-    assert (season["summary"]["correct"], season["summary"]["graded"], season["cards"]) == (14, 29, 3)
+    # Every pick stays. The November 21 card was published after it started, so it shows beside the record, not in it.
+    whole, counted = season["summary_with_late"], season["summary"]
+    assert (whole["correct"], whole["graded"], season["cards"] + season["late_cards"]) == (14, 29, 3)
+    assert (counted["correct"], counted["graded"], season["cards"], season["late_cards"]) == (10, 20, 2, 1)
+    late = [e for e in record["events"] if e.get("published_after_start")]
+    assert [e["event"]["date"] for e in late] == ["2026-11-21"] and late[0]["summary"]["graded"] == 9
     assert season["missed_cards"] and season["closed_reason"]
 
 

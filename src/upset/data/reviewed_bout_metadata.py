@@ -63,6 +63,41 @@ REVIEWED_RESULT_TYPES = {
     "640d52630f4f8a61": ("2023-04-22", "nc", "https://www.ufc.com/athlete/jared-gordon"),
 }
 
+# The remaining "Could Not Continue" and "Other" results, typed on December 28, 2026 from the saved Cito
+# cards, which record a no contest (or a draw) for both fighters in every one of these bouts.
+SECOND_SOURCE_RESULT_TYPES = {
+    ("kaggle_ufc_1994_2026", "3932f8e9a74f3d11"): ("1995-09-08", "draw"),  # Ken Shamrock vs Oleg Taktarov
+    ("kaggle_ufc_1994_2026", "2aa175f3ebffcdf2"): ("2005-10-07", "nc"),  # Alessio Sakara vs Ron Faircloth
+    ("kaggle_ufc_1994_2026", "53343bd123bcf651"): ("2007-06-23", "nc"),  # Gray Maynard vs Rob Emerson
+    ("kaggle_ufc_1994_2026", "7e27d9f37c217b63"): ("2012-08-04", "nc"),  # Phil Davis vs Wagner Prado
+    ("kaggle_ufc_1994_2026", "7601245171a28da1"): ("2013-01-19", "nc"),  # Iuri Alcantara vs Pedro Nobre
+    ("kaggle_ufc_1994_2026", "6b30fe49b6df63de"): ("2013-08-28", "nc"),  # Roger Bowling vs Abel Trujillo
+    ("kaggle_ufc_1994_2026", "b25662d83e6d4c3b"): ("2013-10-26", "nc"),  # Ross Pearson vs Melvin Guillard
+    ("kaggle_ufc_1994_2026", "ceac6997d22f2f3b"): ("2014-04-11", "nc"),  # Rani Yahya vs Johnny Bedford
+    ("kaggle_ufc_1994_2026", "da3210cd829fceb7"): ("2014-12-12", "nc"),  # KJ Noons vs Daron Cruickshank
+    ("kaggle_ufc_1994_2026", "28255055879685bc"): ("2015-02-28", "nc"),  # Roman Salazar vs Norifumi Yamamoto
+    ("kaggle_ufc_1994_2026", "633fbb0894c002d2"): ("2015-12-10", "nc"),  # Antonio Carlos Junior vs Kevin Casey
+    ("kaggle_ufc_1994_2026", "b2857e799319f931"): ("2015-12-19", "nc"),  # Cole Miller vs Jim Alers
+    ("kaggle_ufc_1994_2026", "9d4b2767f6630fc9"): ("2016-12-30", "nc"),  # Alex Oliveira vs Tim Means
+    ("kaggle_ufc_1994_2026", "6fe9729cee57c680"): ("2017-05-13", "nc"),  # Eddie Alvarez vs Dustin Poirier
+    ("kaggle_ufc_1994_2026", "8ae79d7967681db8"): ("2019-09-14", "nc"),  # Todd Duffee vs Jeff Hughes
+    ("kaggle_ufc_1994_2026", "62acea88e628c3ca"): ("2019-09-21", "nc"),  # Yair Rodriguez vs Jeremy Stephens
+    ("kaggle_ufc_1994_2026", "2c13b938e0f8190b"): ("2021-03-13", "nc"),  # Leon Edwards vs Belal Muhammad
+    ("kaggle_ufc_1994_2026", "dc48627a5f2daba9"): ("2021-03-13", "nc"),  # Eryk Anders vs Darren Stewart
+    ("kaggle_ufc_1994_2026", "9cdfcd164b48f55e"): ("2021-06-05", "nc"),  # Alan Patrick vs Mason Jones
+    ("kaggle_ufc_1994_2026", "4622ec182e7fed6b"): ("2021-06-26", "nc"),  # Andre Fili vs Daniel Pineda
+    ("kaggle_ufc_1994_2026", "39dccca8e8083072"): ("2022-07-02", "nc"),  # Pedro Munhoz vs Sean O'Malley
+    ("kaggle_ufc_1994_2026", "96eaf07b34538b8b"): ("2023-06-10", "nc"),  # Nassourdine Imavov vs Chris Curtis
+    ("kaggle_ufc_1994_2026", "2874ea5d2f783e23"): ("2023-06-24", "nc"),  # Austen Lane vs Justin Tafa
+    ("kaggle_ufc_1994_2026", "0d1af8c6a5793185"): ("2023-10-21", "nc"),  # Javid Basharat vs Victor Henry
+    ("kaggle_ufc_1994_2026", "415ea2520b7ba720"): ("2024-02-03", "nc"),  # Aliaskhab Khizriev vs Makhmud Muradov
+    ("kaggle_ufc_1994_2026", "6cd542650d886c22"): ("2024-02-10", "nc"),  # Daniel Marcos vs Aoriqileng
+    ("kaggle_ufc_1994_2026", "a7fd9da657bbce8e"): ("2024-03-16", "nc"),  # Bryan Battle vs Ange Loosa
+    ("kaggle_ufc_1994_2026", "46fa8e79fe8a9539"): ("2024-07-13", "nc"),  # Abdul Razak Alhassan vs Cody Brundage
+    ("kaggle_ufc_1994_2026", "d822ebc7dbc6c259"): ("2025-09-13", "nc"),  # Zach Reese vs Sedriques Dumas
+    ("cito", "7e8749cbf32ef1f8"): ("2026-05-30", "nc"),  # Sumudaerji vs Alex Perez
+}
+
 
 def result_type(fight):
     result = fight.get("reviewed_result") or fight
@@ -78,4 +113,7 @@ def result_type(fight):
         reviewed = REVIEWED_RESULT_TYPES.get(fight["source_bout_id"])
         if reviewed and reviewed[0] == fight["event_date"]:
             return reviewed[1], reviewed[2]
+    second = SECOND_SOURCE_RESULT_TYPES.get((fight["source"], fight["source_bout_id"]))
+    if second and second[0] == fight["event_date"]:
+        return second[1], None
     return "other", None

@@ -284,6 +284,15 @@ function renderFight(fight){
       fight.source_url?h('a',{href:fight.source_url,target:'_blank',rel:'noopener',text:'View source ↗'}):null)].filter(Boolean));
 }
 
+// Early sportsbook moneylines for the Upset Tracker, before fight-week prices are published. Display only: no forecast, lock or
+// grade reads these. Every book seen is in data/published/early_lines/.
+const EARLY_LINES = {
+  'ufc-fight-night-january-16-2027': {observed_on: '2026-12-28', bouts: [
+    {fighters: ['Yair Rodriguez', 'Steve Garcia'], american: [114, -135], book: 'DraftKings', source: 'https://www.sportsline.com/ufc/event/31001890/odds/'},
+    {fighters: ['Daniel Rodriguez', 'Roberto Soldić'], american: [425, -650], book: 'theScore Bet', source: 'https://www.covers.com/sport/mma/ufc/odds'},
+  ]},
+};
+
 // Published UFC sheets. Scores are net of deductions and use red, blue corner order.
 const OFFICIAL_SCORECARDS = {
 "ufc:ufc-335:1": {

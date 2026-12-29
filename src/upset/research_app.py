@@ -866,8 +866,8 @@ STATIC_PAGE_LABELS = {
     "/": ("UPSET · UFC Fighter Research", "Search UFC fighters, review fight stats, and compare two fighters at a date you choose."),
     "/events": ("UFC Events · UPSET", "Browse scheduled UFC cards, reviewed results, and paired round-by-round stats."),
     "/time-machine": ("Time Machine · UPSET", "Draw a UFC title fight or main event and see how it looked before fight night."),
-    "/upsets": ("Upset Tracker · UPSET", "Explore UFC results where the winner entered with a lower experimental UPSET grade."),
-    "/methodology": ("Methodology · UPSET", "How UPSET records UFC bouts, computes fight stats, and presents experimental ratings."),
+    "/upsets": ("Upset Tracker · UPSET", "Every UFC fight won by a clear betting underdog, with the odds going in."),
+    "/methodology": ("Methodology · UPSET", "How UPSET builds its fight stats, ratings and forecasts."),
     "/compare": ("Compare fighters · UPSET", "Pick any two UFC fighters and compare records, ratings and fight stats side by side."),
     "/insights": ("Insights · UPSET", "Judges' corner, prospect watch and age curves from every UFC fight UPSET has recorded."),
     "/record": ("Track record · UPSET", "Every pick UPSET publishes before a UFC card, fingerprinted and graded after the fights."),
@@ -1010,7 +1010,12 @@ def handler(database, design="broadcast"):
                 else:
                     body = (b'<!doctype html><html lang="en"><meta charset="utf-8">'
                             b'<meta name="viewport" content="width=device-width, initial-scale=1">'
-                            b'<title>Page not found | UPSET</title><h1>Page not found</h1>'
+                            b'<title>Page not found | UPSET</title><style>'
+                            b'body{margin:0;min-height:100vh;display:grid;place-content:center;gap:14px;padding:24px;text-align:center;'
+                            b'background:#0d0b0b;color:#f4efec;font:16px/1.5 system-ui,sans-serif}'
+                            b'b{font:italic 900 clamp(72px,18vw,150px)/.9 Impact,"Arial Narrow",sans-serif;color:#e5383b}'
+                            b'h1{margin:0;font-size:24px}p{margin:0;color:#b9aea9}a{color:#ff6b6b;font-weight:600}</style>'
+                            b'<b>404</b><h1>Page not found</h1><p>This one didn&rsquo;t make it to the scorecards.</p>'
                             b'<p><a href="/">Return to UPSET</a></p></html>')
                     content_type = "text/html; charset=utf-8"
             except (ValueError, TypeError):

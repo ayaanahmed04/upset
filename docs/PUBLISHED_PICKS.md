@@ -7,7 +7,9 @@ shows a "picks locked" banner.
 ## Seasons (since December 28, 2026)
 
 `data/published/seasons.json` lists the seasons, why each one closed, its rules and any card that was never locked.
-Season 1 (UPSET 5.2 and 5.3) closed at 14 right and 15 wrong, log loss 0.742. Its files are untouched and stay on the
+Season 1 (UPSET 5.2 and 5.3) closed at 10 right and 10 wrong, log loss 0.788, on the cards locked in time. The November 21
+card was published 3 h 15 min after it started, so it is shown but not counted; with it the season was 14–15, log loss 0.742
+(the figure first published). Its files are untouched and stay on the
 page. Season 2 starts with the January 16, 2027 card and forecast 6.0.
 
 Each Season 2 fight with a saved price has two locked forecasts:

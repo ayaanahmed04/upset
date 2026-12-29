@@ -1,0 +1,30 @@
+{
+ "slug": "ufc-fight-night-january-16-2027",
+ "date": "2027-01-16",
+ "observed_on": "2026-12-28",
+ "note": "Early sportsbook moneylines read by hand from the two public pages below on the evening of December 28, 2026 (US Central). Every other fight on the card showed no line. Not used by any forecast, lock or grade: those read the price at lock.",
+ "sources": {
+  "sportsline": "https://www.sportsline.com/ufc/event/31001890/odds/",
+  "covers": "https://www.covers.com/sport/mma/ufc/odds"
+ },
+ "bouts": [
+  {
+   "fighters": ["Yair Rodriguez", "Steve Garcia"],
+   "lines": [
+    {"book": "DraftKings", "american": [114, -135], "source": "sportsline"},
+    {"book": "FanDuel", "american": [110, -140], "source": "sportsline"},
+    {"book": "Fanatics Sportsbook", "american": [115, -140], "source": "covers"},
+    {"book": "BetRivers", "american": [-108, -124], "source": "covers"},
+    {"book": "Caesars", "american": [105, -135], "source": "covers"},
+    {"book": "theScore Bet", "american": [110, -130], "source": "covers"},
+    {"book": "Hard Rock Bet", "american": [100, -135], "source": "covers"}
+   ]
+  },
+  {
+   "fighters": ["Daniel Rodriguez", "Roberto Soldić"],
+   "lines": [
+    {"book": "theScore Bet", "american": [425, -650], "source": "covers"}
+   ]
+  }
+ ]
+}

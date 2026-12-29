@@ -119,6 +119,12 @@ main.loading{opacity:.45}
 .section-title h3{margin:0;font:400 19px/1.15 var(--brand);text-transform:uppercase;letter-spacing:.02em}
 .section-title small{color:var(--muted);font-size:12px;text-align:right}
 .spacer{height:18px}
+.compare-more{border:1px solid var(--line-soft);background:var(--surface)}
+.compare-more>summary{cursor:pointer;padding:16px 18px;color:var(--text-2);font-size:13px}
+.compare-more>summary strong{color:var(--text);font:700 18px/1.2 var(--display);letter-spacing:.04em;text-transform:uppercase;margin:0 10px 0 6px}
+.compare-more[open]>summary{border-bottom:1px solid var(--line-soft)}
+.compare-more-body{padding:18px}
+@media(max-width:640px){.compare-more>summary span{display:block;margin:6px 0 0 20px}.compare-more-body{padding:12px 10px}}
 .power-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .power-stat{min-width:0;border-left:2px solid var(--line);padding-left:12px}
 .power-stat .lbl{font-size:13px;color:var(--text-2)}
@@ -150,10 +156,10 @@ main.loading{opacity:.45}
 .home-hero{padding:40px 0 10px}
 .home-hero h1{font:400 clamp(40px,6vw,82px)/.98 var(--brand);text-transform:uppercase;margin:14px 0 18px;letter-spacing:0}
 .home-hero h1 em{font-style:normal;color:var(--accent);-webkit-text-fill-color:var(--accent);background:none}
-.home-hero p{max-width:620px;color:var(--text-2);font-size:17px;margin:0}
-.home-hero .home-tagline{font-family:var(--body);font-weight:500;line-height:1.6;color:var(--text-2)}
-.counters{display:flex;gap:44px;flex-wrap:wrap;margin:36px 0}
-.hero-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:48px;align-items:center}
+.home-hero p{max-width:760px;color:var(--text-2);font-size:17px;margin:0}
+.home-hero .home-tagline{font-family:var(--brand);font-weight:400;font-size:20px;line-height:1.45;color:var(--accent);text-wrap:balance}
+.counters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:620px;margin:36px 0}
+.hero-row{display:grid;grid-template-columns:minmax(330px,1fr) minmax(0,560px);gap:48px;align-items:center}
 .hero-row .counters{margin-bottom:0}
 /* Balance the label/helper around the field so it lines up with the counter numbers. */
 .hero-search{position:relative;z-index:3;min-width:0;align-self:end;top:28px}
@@ -165,8 +171,8 @@ main.loading{opacity:.45}
 .search-wrap.big .kbd{top:24px;right:20px;font-size:13px}
 .search-wrap.big:focus-within{filter:drop-shadow(0 0 22px rgba(193,18,31,.5))}
 @media(prefers-reduced-motion:reduce){.search-wrap,.search-shell{transition:none}}
-.counter strong{display:block;font:400 40px/1 var(--brand)}
-.counter span{color:var(--muted);font-size:13px}
+.counter strong{display:block;font:400 clamp(28px,3vw,40px)/1 var(--brand);margin-bottom:8px}
+.counter span{display:block;color:var(--muted);font-size:13px;line-height:1.35}
 .feature{margin-top:30px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:linear-gradient(100deg,rgba(230,57,70,.18),rgba(21,23,28,1) 40%,rgba(21,23,28,1) 60%,rgba(58,134,255,.18))}
 .feature .names{font:400 clamp(22px,3vw,34px)/1.1 var(--brand);text-transform:uppercase}
 .feature .names b{color:var(--muted);font-weight:700;margin:0 12px}
@@ -273,7 +279,7 @@ main.loading{opacity:.45}
 .opp:hover .distressed{opacity:.8}
 .hrow .meth{font-size:13px;color:var(--text-2)}
 .hrow .meth b{color:var(--text);font-weight:600}
-.hrow .inline-method{display:none}
+.hrow .sub.inline-method{display:none}
 .hrow .sub{display:block;font-size:12px;color:var(--muted)}
 .title-tag{display:inline-block;font:700 10px/1 var(--body);letter-spacing:.1em;color:var(--accent-text);border:1px solid var(--accent-line);border-radius:0;padding:3px 5px;margin-left:8px;vertical-align:2px}
 .ss{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -346,6 +352,7 @@ footer b{color:var(--text-2)}
 }
 @media(max-width:1000px){
   .hero-row{grid-template-columns:minmax(0,1fr);gap:28px}
+  .home-hero .home-tagline{margin-bottom:26px}
   .hero-search{order:-1;align-self:auto;top:0}
   .topbar{grid-template-columns:minmax(0,1fr);padding-top:14px;padding-bottom:14px;gap:12px}
   .search-slot{grid-column:1;max-width:none}
@@ -358,7 +365,7 @@ footer b{color:var(--text-2)}
   .g2,.g3{grid-template-columns:minmax(0,1fr)}
   .hrow{grid-template-columns:86px 30px minmax(0,1fr) 110px}
   .hrow .meth-col{display:none}
-  .hrow .inline-method{display:block}
+  .hrow .sub.inline-method{display:block}
   .amend{padding-left:0}
   footer .wrap{grid-template-columns:1fr}
 }
@@ -556,20 +563,23 @@ footer b{color:var(--text-2)}
   <article class="about-page">
     <a class="about-back" href="#/">← Back to UPSET</a>
     <header class="about-heading"><h1>Methodology</h1></header>
-    <h2>Recorded UFC stats</h2>
-    <p>The date filter includes fights strictly before the selected date. The stats window uses all available UFC fights or the last 3, 5 or 10. Rates divide total counts by total recorded fight time. Per-15-minute rates put different fight lengths on the same time scale.</p>
-    <p>Control time comparisons use fights with control time recorded for both fighters. Recorded stats describe what happened in those fights. Opponent quality can differ between fighters’ samples.</p>
-    <h2>Experimental UPSET rating</h2>
-    <p>The 60–99 grade combines results and recorded skills from the fighter’s full UFC history before the cutoff. Open any rating badge to see what moved the grade, its limits and the formula. Win probabilities require a separately validated model.</p>
-    <h2>Archive coverage</h2>
-    <p>UFC records include reviewed historical results. Stats windows and ratings use fights with paired statistics. Recent fights with unresolved identities or conflicting source results await review. Historical views use currently reviewed outcomes, including amendments. Weight, height and reach come from the saved profile, which can predate a fighter’s move to another division.</p>
-    <p>Professional MMA records are dated snapshots for selected fighters. They include fights outside the UFC and appear when the selected date reaches the source review date.</p>
+    <h2>Fight stats</h2>
+    <p>Everything comes from recorded UFC fights before the date you pick. Rates divide totals by fight time. They aren’t adjusted for opponents.</p>
+    <h2>UPSET rating</h2>
+    <p>One number from 60 to 99, built from results and opponent-adjusted skills. 80 is a typical UFC fighter. Tap any rating to see what moved it.</p>
+    <h2>UPSET forecast</h2>
+    <p>The forecast is separate from the rating. It combines past results, skills, age, size and the odds from earlier fights into one win chance. It never reads the odds for the fight it’s predicting.</p>
+    <p>It’s tested in date order, so no fight is predicted with anything that happened later. Betting markets are still more accurate.</p>
+    <h2>Picks</h2>
+    <p>Picks are locked before each card and graded after it, right or wrong, on the <a href="#/record">Track Record</a>.</p>
+    <h2>Corrections</h2>
+    <p>Results are checked against a second source. Every change is on the <a href="#/corrections">Data checks</a> page.</p>
   </article>
 </template>
 
 <footer><div class="wrap">
-  <div><b>UPSET</b> · Fighter research, local preview. <span id="coverage">Loading archive…</span></div>
-  <div><span id="coverage-detail"></span>
+  <div><b>UPSET</b> · UFC fighter research. <span id="coverage">Loading archive…</span></div>
+  <div>
     <nav class="footer-links" aria-label="Research pages"><a href="#/methodology">Methodology</a> <a href="/time-machine" data-share-routes hidden>Time Machine</a> <a href="/upsets" data-upset-tracker hidden>Upset Tracker</a></nav>
   </div>
   <div class="creator-credit">Created by <a href="#/about">Ayaan Ahmed</a>.</div>
@@ -587,15 +597,11 @@ function renderAbout() {
           h('a', {class: 'about-name-link', href: 'https://www.linkedin.com/in/ayaanahmed04/', target: '_blank', rel: 'noopener',
             title: 'Ayaan Ahmed on LinkedIn', 'aria-label': 'Ayaan Ahmed on LinkedIn (opens in a new tab)'}, 'Ayaan Ahmed'))),
       h('p', {class: 'about-intro', text:
-        'I’m a recent Computer Science graduate with a strong interest in data, software development, and the sport of mixed martial arts.'}),
+        'I’m a recent Computer Science graduate who loves data, software and mixed martial arts.'}),
       h('p', null, 'I created ', h('strong', {text: 'UPSET'}),
-        ' because I felt MMA fans deserved a better way to explore the sport through data. The platform is designed to let fans look up fighters, explore detailed career and performance statistics, and compare fighters head-to-head in a way that is easy to view and meaningful.'),
+        ' because MMA fans deserve a better way to explore the sport through data: look up any fighter, dig into their numbers and compare them head to head.'),
       h('p', {text:
-        'Beyond being a fan project, UPSET is my attempt to help push MMA analytics toward the level of statistical depth and accessibility that already exists in major professional sports such as basketball, baseball, and football. MMA, more specifically UFC, has decades of fights, thousands of athletes, and an enormous amount of performance data, but much of that information is still difficult for the average fan to explore or put into context.'}),
-      h('p', {text:
-        'My goal is to use my background in computer science, data analysis, and machine learning to turn that information into something useful, whether that means understanding how a fighter has evolved, comparing two athletes beyond their win-loss records, identifying trends across the sport, or eventually building models that can better understand matchup outcomes.'}),
-      h('p', {text:
-        'UPSET started from my own curiosity as a UFC fan, but I want it to grow into a serious MMA research and analytics platform for anyone who wants to understand the sport at a deeper level.'}))
+        'Basketball, baseball and football have had this kind of depth for years. I want the UFC to have it too.'}))
   );
 }
 
@@ -879,8 +885,7 @@ function powerDurability(r){
     ['KO/TKO losses',m.bouts?String(m.ko_tko_losses):'—','including doctor stoppages',m.ko_tko_losses+' of '+m.losses+' losses · '+fights(m.bouts)]
   ];
   section.append(h('div',{class:'power-grid'},measures.map(([label,value,unit,sample])=>
-    h('div',{class:'power-stat'},h('div',{class:'lbl',text:label}),h('div',{class:'num',text:value}),h('div',{class:'power-unit',text:unit}),h('div',{class:'meta-line',text:sample})))),
-    h('p',{class:'metric-note',text:'Recorded UFC fights only. Knockdown efficiency describes recorded outcomes, not measured punch force. These counts are not adjusted for opponent quality; unavailable or unlinked bouts are excluded.'}));
+    h('div',{class:'power-stat'},h('div',{class:'lbl',text:label}),h('div',{class:'num',text:value}),h('div',{class:'power-unit',text:unit}),h('div',{class:'meta-line',text:sample})))));
   return section;
 }
 function commonOpponentSection(res){return renderCommonOpponentStats(res);}
@@ -936,33 +941,35 @@ function experimentalStriking(r){
 }
 function renderFighter(r){
   const c=$('content');
-  const reviewed=reviewedHistory(r).length,showAll=reviewed<=12;
-  const hist=h('div',null,historyList(r,showAll?0:12));
+  const reviewed=reviewedHistory(r).length,showAll=reviewed<=6;
+  const hist=h('div',null,historyList(r,showAll?0:5));
   const more=showAll?null:h('button',{class:'btn more',onclick:()=>{hist.replaceChildren(historyList(r,0));more.remove();},text:'Show all '+reviewed+' fights'});
   const has=r.metrics.bouts>0,any=r.history.length>0;
   const first=r.summary.first_recorded_bout;
   const empty=first&&first>=state.before?'First recorded UFC fight: '+niceDate(first)+'. The cutoff includes only earlier fights.'
-    :reviewed?'Official results are available in the fight history. Paired fight statistics are unavailable for these bouts.'
+    :reviewed?'Results only. No round stats were recorded for these fights.'
     :'No linked UFC fights with recorded stats for this fighter.';
   $('intro').replaceChildren(heroCard(r));
+  // Who they are, who they fought, then the numbers. The skill card goes in after the window note and the
+  // round-by-round panel fills the slot below the main stats.
   c.replaceChildren(...[
     windowNote(r),
-    has?tiles(r):h('div',{class:'card empty',text:any?'No fights in this window.':empty}),
+    reviewed?h('div',{class:'spacer'}):null,
+    reviewed?h('section',{class:'card'},h('div',{class:'section-title'},h('h3',{text:'Fight history'}),h('small',{text:reviewed+' reviewed results before '+niceDate(state.before)})),hist,more):null,
     h('div',{class:'spacer'}),
-    experimentalStriking(r),
+    has?null:h('div',{class:'card empty',text:any?'No fights in this window.':empty}),
     r.metrics.bouts?h('div',{class:'grid g2'},
       h('section',{class:'card'},h('div',{class:'section-title'},h('h3',{text:'Striking'}),h('small',{text:'Recorded values · '+windowLabel()})),meters(r,'Striking')),
       h('section',{class:'card'},h('div',{class:'section-title'},h('h3',{text:'Grappling'}),h('small',{text:r.metrics.control_observed_bouts+' of '+r.metrics.bouts+' fights with control time recorded'})),meters(r,'Grappling'))):null,
-    h('div',{class:'spacer'}),
+    h('div',{class:'rounds-slot',hidden:true}),
+    r.metrics.bouts?h('div',{class:'spacer'}):null,
     r.metrics.bouts?h('div',{class:'grid g2'},
       h('section',{class:'card'},h('div',{class:'section-title'},h('h3',{text:'Strike map'}),h('small',{text:'Significant strikes landed, by target'})),strikeMap(r.metrics)),
       h('section',{class:'card'},h('div',{class:'section-title'},h('h3',{text:'How fights end'}),h('small',{text:windowLabel()})),methods(r.metrics))):null,
-    h('div',{class:'spacer'}),
-    has?powerDurability(r):null,
     has?h('div',{class:'spacer'}):null,
+    has?powerDurability(r):null,
+    any?h('div',{class:'spacer'}):null,
     any?h('section',{class:'card'},h('div',{class:'section-title'},h('h3',{text:'Fight-by-fight striking'}),h('small',{text:'Sig. strikes landed minus absorbed, per minute · last '+Math.min(innerWidth<700?10:20,r.history.length)+' fights · hover or tap a bar'})),timeline(r.history)):null,
-    reviewed?h('div',{class:'spacer'}):null,
-    reviewed?h('section',{class:'card'},h('div',{class:'section-title'},h('h3',{text:'Fight history'}),h('small',{text:reviewed+' reviewed results before '+niceDate(state.before)})),hist,more):null,
     provenance([r])].filter(Boolean));
   fitDivisionWatermark();
 }
@@ -1061,10 +1068,10 @@ function matchupContext(A,B){
   const sides=[A,B];
   const [shorter,longer]=[...sides].sort((a,b)=>a.metrics.minutes-b.metrics.minutes);
   const note=shorter.metrics.minutes<15
-    ?shorter.name+' has less than 15 recorded minutes in this window. Read the rates in that light.'
+    ?shorter.name+' has under 15 minutes on record.'
     :longer.metrics.minutes>2*shorter.metrics.minutes
-      ?longer.name+' has more than twice as much recorded fight time in this window.'
-      :'The two fighters built these numbers against different opponents.';
+      ?longer.name+' has over twice the fight time.'
+      :'Different opponents on each side.';
   return h('details',{class:'matchup-context'},
     h('summary',null,h('strong',{text:'How much history backs these stats?'}),h('span',{text:note})),
     h('div',{class:'matchup-context-grid'},sides.map(fighter=>{
@@ -1072,10 +1079,11 @@ function matchupContext(A,B){
       const attempts=fighter.metrics.opponent_takedown_attempts;
       return h('div',null,h('h4',{text:fighter.name}),
         h('p',{text:fmt(fighter.metrics.minutes,1)+' recorded minutes · '+attempts+' takedown attempts faced'}),
-        opposition?.average==null?null:h('p',{text:'Average opponent grade at the time of the fight: '+fmt(opposition.average,1)+
-          ' ('+opposition.rated_fights+' of '+opposition.fights+' fights had an opponent grade).'}));
+        opposition?.average==null?null:h('p',{text:'Average opponent rating: '+fmt(opposition.average,1)+
+          ' ('+opposition.rated_fights+' of '+opposition.fights+' fights).'}));
     })));
 }
+let compareMoreOpen=false;   // stays open while the stats window or the fighters change
 function renderCompare(res){
   const [A,B]=res.fighters,c=$('content');
   const range=timelineRange(A.history,B.history);
@@ -1083,27 +1091,35 @@ function renderCompare(res){
     h('section',{class:'card faceoff'},corner(A,'red'),h('div',{class:'bigvs'},h('span',{class:'distressed',text:'VS'})),corner(B,'blue')),
     ...(state.meta?.share_routes?[matchupShare(A,B)]:[]),
     ...(FEATURED_EVENT.fighters.every(name=>[A.name,B.name].includes(name))?[fightWeekContext()]:[]));
-  c.replaceChildren(...[
-    windowNoteCompare(A,B),
-    h('div',{class:'grid g2 comparison-lead'},
-      h('section',{class:'card'},h('div',{class:'section-title'},h('h3',{text:'Tale of the tape'}),h('small',{text:'Profile snapshot · age at cutoff'})),taleOfTape(A,B)),
-      h('section',{class:'card'},h('div',{class:'section-title'},h('h3',{text:'Head to head'}),h('small',{text:'Same cutoff, same window'})),
-        h('div',{class:'key'},h('span',null,h('i',{style:'background:var(--red)'}),A.name),h('span',null,B.name,h('i',{style:'background:var(--blue)'}))),
-        h('p',{class:'meta-line',style:'margin:6px 0 8px',text:'Arrows mark the better raw number when both fighters have at least 15 recorded minutes.'}),
-        duel(A,B))),
-    matchupContext(A,B),
-    previousMeetingSection(res),
-    h('div',{class:'spacer'}),
+  // Forecast and skill clash go in above. Then the numbers side by side, their shared history, and the rest folded.
+  const more=h('details',{class:'compare-more',open:compareMoreOpen?'':null},
+    h('summary',null,h('strong',{text:'More stats'}),h('span',{text:'Power, strike maps, how fights end, fight by fight'})),h('div',{class:'compare-more-body'}));
+  const fillMore=()=>{if(more.lastChild.childElementCount)return;more.lastChild.append(...[
     h('div',{class:'grid g2'},[A,B].map(r=>h('div',null,h('p',{class:'comparison-name',text:r.name}),powerDurability(r)))),
-    h('div',{class:'spacer'}),
-    commonOpponentSection(res),
     h('div',{class:'spacer'}),
     h('div',{class:'grid g2'},[A,B].map((r,i)=>h('section',{class:'card'},h('div',{class:'section-title'},h('h3',null,h('span',{style:`display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:10px;vertical-align:3px;background:var(--${i?'blue':'red'})`}),r.name),h('small',{text:'Strike map'})),r.metrics.bouts?strikeMap(r.metrics,i?'var(--blue)':'var(--red)'):h('p',{class:'muted',text:'No fights in window.'})))),
     h('div',{class:'spacer'}),
     h('div',{class:'grid g2'},[A,B].map((r,i)=>h('section',{class:'card'},h('div',{class:'section-title'},h('h3',null,h('span',{style:`display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:10px;vertical-align:3px;background:var(--${i?'blue':'red'})`}),r.name),h('small',{text:'How fights end'})),methods(r.metrics)))),
     h('div',{class:'spacer'}),
     ...[A,B].map((r,i)=>h('section',{class:'card',style:'margin-bottom:18px'},h('div',{class:'section-title'},h('h3',null,h('span',{style:`display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:10px;vertical-align:3px;background:var(--${i?'blue':'red'})`}),r.name+' · fight by fight'),h('small',{text:'Sig. strike differential per minute, last '+Math.min(innerWidth<700?10:20,r.history.length)})),timeline(r.history,range))),
-    h('p',{class:'muted',style:'font-size:13px',text:'Descriptive comparison of recorded UFC fights. Numbers are not adjusted for opponent quality and do not predict a winner.'}),
+    h('p',{class:'muted',style:'font-size:13px',text:'Raw stats, not adjusted for opponents.'})]);};
+  more.addEventListener('toggle',()=>{compareMoreOpen=more.open;if(more.open)fillMore();});
+  if(compareMoreOpen)fillMore();
+  const meetings=previousMeetingSection(res);
+  c.replaceChildren(...[
+    windowNoteCompare(A,B),
+    h('div',{class:'grid g2 comparison-lead'},
+      h('section',{class:'card'},h('div',{class:'section-title'},h('h3',{text:'Tale of the tape'}),h('small',{text:'Profile snapshot · age at cutoff'})),taleOfTape(A,B)),
+      h('section',{class:'card'},h('div',{class:'section-title'},h('h3',{text:'Head to head'}),h('small',{text:'Same cutoff, same window'})),
+        h('div',{class:'key'},h('span',null,h('i',{style:'background:var(--red)'}),A.name),h('span',null,B.name,h('i',{style:'background:var(--blue)'}))),
+        h('p',{class:'meta-line',style:'margin:6px 0 8px',text:'Arrows mark the better number.'}),
+        duel(A,B))),
+    matchupContext(A,B),
+    meetings,
+    h('div',{class:'spacer'}),
+    commonOpponentSection(res),
+    h('div',{class:'spacer'}),
+    more,
     provenance([A,B])].filter(Boolean));
   fitMatchupNames();
 }
@@ -1144,9 +1160,9 @@ async function renderHome(signal){
   c.replaceChildren(h('section',{class:'home-hero'},
     h('div',{class:'eyebrow',text:'UFC fighter research'}),
     h('h1',null,h('span',{class:'distressed'},'Every fighter.',h('br'),'Every fight. '),h('em',{text:'UPSET.'})),
+    h('p',{class:'home-tagline',text:'Look up any fighter, analyze their stats, compare them head to head.'}),
     h('div',{class:'hero-row'},
       h('div',null,
-        h('p',{class:'home-tagline',text:'Look up UFC fighters and compare their fight stats.'}),
         h('div',{class:'counters'},
           h('div',{class:'counter'},h('strong',{text:m?int(m.fighters):'—'}),h('span',{text:'fighter profiles'})),
           h('div',{class:'counter'},h('strong',{text:m?int(m.total_bouts):'—'}),h('span',{text:'UFC bouts with stats'})),
@@ -1520,7 +1536,6 @@ api('/api/meta').then(m=>{
   }
   if(m.upset_tracker)document.querySelectorAll('[data-upset-tracker]').forEach(link=>link.hidden=false);
   $('coverage').textContent=int(m.fighters)+' profiles · '+int(m.total_bouts)+' bouts with stats · '+(m.first_reviewed_result||m.earliest_bout).slice(0,4)+'–'+niceDate(m.latest_bout)+'.'+(m.results_only_bouts?' '+m.results_only_bouts+' additional official results.':'');
-  $('coverage-detail').textContent=m.excluded_current_bouts===1?'1 recent bout is awaiting review.':m.excluded_current_bouts+' recent bouts are awaiting review.';
   renderTray();route();
 }).catch(e=>{$('error').textContent=e.message;});
 </script>
@@ -1833,8 +1848,7 @@ async function hpUpsetTeaser(slot,signal){
       h('h3',{text:'Biggest upset of the year'}),
       h('div',{class:'hp-upset-line'},chip(shock.winner.grade),h('b',{text:shock.winner.name}),h('span',{text:'beat'}),
         chip(shock.opponent.grade),h('b',{style:'color:var(--text-2)',text:shock.opponent.name})),
-      h('p',{text:last+' went in as a '+shock.winner_line+' underdog ('+Math.round(100*shock.market_chance)+'% betting chance) and won by '+methodWords(shock.method)+'.'+
-        (shock.upset_chance!=null?' UPSET gave '+last+' '+Math.round(100*shock.upset_chance)+'%.':'')}),
+      h('p',{text:last+' went in as a '+shock.winner_line+' underdog ('+Math.round(100*shock.market_chance)+'% betting chance) and won by '+methodWords(shock.method)+'.'}),
       h('span',{class:'hp-go',text:'See every upset →'}));
     return;
   }
@@ -1875,9 +1889,9 @@ async function renderHome(signal){
   c.replaceChildren(h('section',{class:'home-hero'},
     h('div',{class:'eyebrow',text:'UFC fighter research'}),
     h('h1',null,h('span',{class:'distressed'},'Every fighter.',h('br'),'Every fight. '),h('em',{text:'UPSET.'})),
+    h('p',{class:'home-tagline',text:'Look up any fighter, analyze their stats, compare them head to head.'}),
     h('div',{class:'hero-row'},
       h('div',null,
-        h('p',{class:'home-tagline',text:'Look up UFC fighters and compare their fight stats.'}),
         h('div',{class:'counters'},
           h('div',{class:'counter'},h('strong',{text:m?int(m.fighters_with_fights??m.fighters):'—'}),h('span',{text:m&&m.fighters_with_fights?'UFC fighters with fight stats':'fighter profiles'})),
           h('div',{class:'counter'},h('strong',{text:m?int(m.total_bouts):'—'}),h('span',{text:'UFC bouts with stats'})),
@@ -1999,13 +2013,6 @@ function methodWords(method){
 .ut-f small{display:block;margin-top:3px;font-size:11.5px;color:var(--muted)}
 .ut-f.win small{color:#6fd3a8}
 .ut-beat{font:600 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.ut-scale{position:relative;height:26px;margin:0 2px}
-.ut-scale .track{position:absolute;left:0;right:0;top:11px;height:4px;background:var(--surface-3)}
-.ut-scale .span{position:absolute;top:10px;height:6px;background:linear-gradient(90deg,var(--accent),rgba(193,18,31,.35))}
-.ut-scale .dot{position:absolute;top:5px;width:16px;height:16px;margin-left:-8px;border-radius:50%;border:2px solid var(--surface)}
-.ut-scale .dot.win{background:var(--accent-text)}
-.ut-scale .dot.lose{background:var(--text-2)}
-.ut-scale .end{position:absolute;top:-3px;font:600 10px/1 var(--body);color:var(--muted)}
 .ut-foot{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;font-size:13px}
 .ut-foot .ut-method{color:var(--text-2)}
 .ut-foot nav{display:flex;gap:16px}
@@ -2052,16 +2059,98 @@ function methodWords(method){
   .ut-w{padding:10px 12px}
   .ut-w .s{font-size:15px}
 }
+/* Dec 28, 2026 redesign: summary numbers, one featured upset, then one row per upset. */
+.uk-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;margin:4px 0 30px}
+.uk-stats>div{padding-left:16px;border-left:2px solid var(--accent)}
+.uk-stats strong{display:block;font:400 34px/1 var(--brand);margin-bottom:7px}
+.uk-stats span{display:block;color:var(--text-2);font-size:13px;line-height:1.4;max-width:230px}
+.uk-spot{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:26px;align-items:center;padding-right:0;background:linear-gradient(90deg,rgba(193,18,31,.24),var(--surface) 55%);overflow:hidden}
+.uk-face.won{align-self:stretch}
+.uk-face .avatar{width:172px;height:100%;min-height:200px;font-size:52px}
+.uk-face.lost .avatar{width:112px;height:134px;min-height:0;font-size:40px;filter:grayscale(1) brightness(.6)}
+.uk-face.lost{align-self:end}
+.uk-spot-text{padding:20px 0}
+.uk-spot h2{margin:10px 0 10px;font:400 clamp(25px,3vw,40px)/1.02 var(--brand);text-transform:uppercase}
+.uk-spot h2 .distressed{display:block}
+.uk-spot h2 small{display:block;margin-top:7px;font:600 19px/1.1 var(--display);letter-spacing:.03em;color:var(--text-2)}
+.uk-spot p{margin:0 0 12px;color:var(--text-2);max-width:46ch}.uk-spot p b{color:var(--text)}
+.uk-spot a,.uk-bar a{color:var(--text);font-size:14px;text-underline-offset:3px;white-space:nowrap}
+.uk-spot-odds{text-align:center}
+.uk-spot-odds b{display:block;font:400 clamp(42px,5vw,64px)/1 var(--brand);color:var(--accent-text)}
+.uk-spot-odds span{display:block;margin:6px auto 0;max-width:130px;font-size:12.5px;line-height:1.35;color:var(--text-2)}
+.uk-section{margin-top:44px}
+.uk-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px 28px;margin-bottom:16px}
+.uk-bar h2{margin:0;font:400 24px/1.1 var(--brand);text-transform:uppercase}
+.uk-bar p{margin:6px 0 0;color:var(--text-2);font-size:13.5px}
+.uk-controls{display:flex;flex-wrap:wrap;gap:10px 28px}
+.uk-group{display:flex;align-items:center;gap:16px}
+.uk-group span{color:var(--muted);font-size:13px}
+.uk-group button{padding:6px 0;border:0;border-bottom:2px solid transparent;background:none;color:var(--text-2);font-size:14px}
+.uk-group button:hover{color:var(--text)}
+.uk-group button[aria-pressed=true]{color:var(--text);font-weight:650;border-color:var(--accent)}
+.uk-cols,.uk-row>summary{display:grid;grid-template-columns:104px minmax(0,1.5fr) minmax(170px,1fr) 14px;gap:20px;align-items:center;padding:0 16px}
+.uk-cols{padding-bottom:9px;border-bottom:1px solid var(--line);color:var(--muted);font-size:12px}
+.uk-date{margin:0;padding:20px 16px 8px;font:600 13px/1 var(--body);color:var(--text-2)}
+.uk-row{border-bottom:1px solid var(--line-soft)}
+.uk-row>summary{min-height:70px;padding-top:11px;padding-bottom:11px;cursor:pointer;list-style:none}
+.uk-row>summary::-webkit-details-marker{display:none}
+.uk-line{display:grid;grid-template-columns:104px minmax(0,1.5fr) minmax(170px,1fr) 14px;gap:20px;align-items:center;min-height:70px;padding:11px 16px;border-bottom:1px solid var(--line-soft)}
+.uk-next{border-top:1px solid var(--line)}
+.uk-line small{display:block;font-size:12.5px;line-height:1.35;color:var(--muted)}
+.uk-line a{color:var(--text);text-underline-offset:3px;font-size:14px}
+.uk-line .uk-who a{font:inherit;text-decoration:none}.uk-line .uk-who a:hover{color:var(--accent-text)}
+.uk-row>summary:hover,.uk-row[open]{background:var(--surface)}
+.uk-row small{display:block;font-size:12.5px;line-height:1.35;color:var(--muted)}
+.uk-odds b{display:block;font:400 28px/1 var(--brand);margin-bottom:4px}
+.uk-odds small{white-space:nowrap}
+.uk-who>b{display:block;font:700 22px/1.05 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.uk-who>span{display:block;margin-top:3px;font-size:14px;color:var(--text-2)}
+.uk-who i{font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums}
+.uk-who em{margin-left:9px;font-style:normal;font-size:12px;font-weight:650;color:#e7c955}
+.uk-how b{display:block;font-weight:550;font-size:14px}
+.uk-arrow{width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translate(-2px,-2px)}
+.uk-row[open] .uk-arrow{transform:rotate(225deg) translate(-2px,-2px)}
+.uk-more{padding:4px 16px 20px 140px}
+.uk-more dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 28px;margin:0 0 14px}
+.uk-more dt{color:var(--muted);font-size:12.5px}
+.uk-more dd{margin:3px 0 0;font-size:14px}
+.uk-more a{color:var(--text);text-underline-offset:3px}.uk-more small a{color:var(--text-2)}
+.uk-more nav{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px}
+.uk-more .ut-score{margin-bottom:14px;max-width:560px;font-size:13px}
+.uk-note{color:var(--muted);font-size:13px}
+.uk-showmore{margin-top:18px}
+.uk-repeat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 26px}
+.uk-repeat .name{display:block;color:var(--text);text-decoration:none;font:700 21px/1.05 var(--display);text-transform:uppercase}
+.uk-repeat .name:hover{color:var(--accent-text)}
+.uk-repeat .tally{display:block;margin:4px 0 10px;font-size:13px;color:#6fd3a8}
+.uk-repeat ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:13.5px;color:var(--text-2)}
+.uk-repeat li b{font:400 14px/1 var(--brand);color:var(--text)}
+.uk-repeat li a{color:var(--text-2);text-underline-offset:3px}
+.uk-repeat li small{display:block;color:var(--muted);font-size:12px}
+.uk-section~.ut-about{margin-top:40px}
+@media(max-width:1100px){.uk-repeat{grid-template-columns:repeat(2,minmax(0,1fr))}.uk-face.lost{display:none}.uk-spot{grid-template-columns:auto minmax(0,1fr) auto;padding-right:26px}
+  .uk-cols,.uk-row>summary,.uk-line{grid-template-columns:88px minmax(0,1.5fr) minmax(150px,1fr) 14px;gap:16px}.uk-more{padding-left:120px}}
+@media(max-width:700px){
+  .uk-stats{gap:0 14px}.uk-stats>div{padding-left:10px}.uk-stats strong{font-size:23px}.uk-stats span{font-size:11.5px}
+  .uk-spot{grid-template-columns:auto minmax(0,1fr);gap:14px;padding:0}
+  .uk-face .avatar{width:104px;min-height:126px;font-size:34px}
+  .uk-spot-text{padding:14px 14px 0 0}.uk-spot h2 small{font-size:16px}
+  .uk-spot-odds{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:0 14px 14px;text-align:left}
+  .uk-spot-odds b{font-size:40px}.uk-spot-odds span{margin:0;max-width:none}
+  .uk-cols{display:none}
+  .uk-list{border-top:1px solid var(--line)}
+  .uk-row>summary,.uk-line{grid-template-columns:78px minmax(0,1fr) 14px;gap:4px 12px;padding:12px 4px}
+  .uk-odds{grid-row:1/3;align-self:start}.uk-odds b{font-size:23px}
+  .uk-who{grid-column:2}.uk-who>b{font-size:19px}
+  .uk-how{grid-column:2;display:flex;gap:7px;align-items:baseline}.uk-how b{font:550 13px/1.3 var(--body);margin:0}
+  .uk-arrow{grid-column:3;grid-row:1}
+  .uk-date{padding:18px 4px 8px}
+  .uk-more{padding:4px 4px 18px 94px}
+  .uk-group{gap:13px}
+  .uk-repeat{grid-template-columns:1fr;gap:20px}
+}
 </style>
 <script id="refresh-upsets-js">
-function utScale(bout){
-  const lo=60,hi=99,pos=g=>Math.max(0,Math.min(100,(g-lo)/(hi-lo)*100));
-  const a=pos(bout.winner.grade),b=pos(bout.opponent.grade);
-  return h('div',{class:'ut-scale','aria-hidden':'true',title:'Where both ratings sit on the 60–99 scale'},
-    h('div',{class:'track'}),h('div',{class:'span',style:'left:'+Math.min(a,b)+'%;width:'+Math.abs(b-a)+'%'}),
-    h('span',{class:'end',style:'left:0',text:'60'}),h('span',{class:'end',style:'right:0',text:'99'}),
-    h('i',{class:'dot win',style:'left:'+a+'%'}),h('i',{class:'dot lose',style:'left:'+b+'%'}));
-}
 function utCard(bout){
   const {winner,opponent}=bout;
   const fighter=(f,cls,note)=>h('div',{class:'ut-f '+cls},gradeChip(f.grade),
@@ -2072,7 +2161,6 @@ function utCard(bout){
       bout.winner_chance!=null?h('span',{class:'ut-gapbadge',title:'The UPSET forecast for the winner, using only fights before this one'},'Winner’s chance',h('b',{text:Math.round(100*bout.winner_chance)+'%'}))
         :h('span',{class:'ut-gapbadge',title:'The winner was rated this many points lower before the fight'},'Underdog by',h('b',{text:bout.gap}))),
     h('div',{class:'ut-fight'},fighter(winner,'win',bout.gap>0?'Underdog · rated '+bout.gap+' lower':'Forecast underdog'),h('span',{class:'ut-beat',text:'beat'}),fighter(opponent,'lose','Favorite')),
-    utScale(bout),
     h('div',{class:'ut-foot'},h('span',{class:'ut-method',text:'Won by '+methodWords(bout.method)}),
       h('nav',null,h('a',{href:comparisonUrl([winner,opponent],bout.date),text:'Numbers going in'}),
         h('a',{href:fightUrl(bout.id),text:'Fight stats'}))));
@@ -2093,91 +2181,143 @@ function utScorecards(bout){
     h('a',{href:cards.official_source,text:'Official UFC cards ↗',target:'_blank',rel:'noopener'}),' · ',
     h('a',{href:cards.source,text:'Round score source ↗',target:'_blank',rel:'noopener'}));
 }
-function utCardMarket(bout){
-  const {winner,opponent}=bout;
-  const chip=f=>f.grade!=null?gradeChip(f.grade):h('span',{class:'ut-new',title:'No verified pre-fight UPSET rating',text:'—'});
-  const fighter=(f,cls,note)=>h('div',{class:'ut-f '+cls},chip(f),
-    h('div',{style:'min-width:0'},f.id?h('a',{href:viewerUrl('/fighter/'+encodeURIComponent(f.id)),text:f.name}):h('span',{text:f.name}),h('small',{text:note})));
-  const last=bout.winner.name.split(' ').slice(-1)[0];
+const utLast=name=>name.split(' ').slice(-1)[0];
+const utPct=x=>Math.round(100*x)+'%';
+const utLine=line=>String(line).replace(/^-/,'−');
+const utBasis=bout=>/consensus/.test(bout.market_basis)?'consensus of '+bout.books+' sportsbooks':/archived/.test(bout.market_basis)?'archived sportsbook line':bout.market_basis;
+const utHow=bout=>{
+  const m=methodWords(bout.method),stopped=!/decision/.test(m)&&bout.finish_round;
+  return {how:m[0].toUpperCase()+m.slice(1),when:stopped?'Round '+bout.finish_round+(bout.finish_time?', '+bout.finish_time:''):''};
+};
+/* One upset, one row: the odds, who beat whom and how. Everything else opens underneath.
+   UPSET's forecasts are graded on the Track Record page, not here: a list of upsets only holds fights the favorite lost. */
+function utRow(bout,showDate){
+  const {winner,opponent}=bout,{how,when}=utHow(bout);
   const comparison=comparisonUrl([winner,opponent],bout.date,true);
-  const result=bout.identity_pending?eventUrl(bout.event_slug):fightUrl(bout.id);
-  const when=bout.finish_round&&bout.finish_time&&!/decision/i.test(bout.method||'')?
-    ' · R'+bout.finish_round+' '+bout.finish_time:'';
-  return h('article',{class:'ut-card'},
-    h('div',{class:'ut-top'},h('time',{dateTime:bout.date,text:niceDate(bout.date)}),
-      bout.title?h('span',{class:'title-tag',text:'Title fight'}):null,
-      h('span',{class:'ut-gapbadge',title:'The betting market’s chance for the winner before the fight, with the bookmaker margin removed'},
-        'Betting chance',h('b',{text:Math.round(100*bout.market_chance)+'%'}))),
-    h('div',{class:'ut-fight'},fighter(winner,'win','Underdog · '+bout.winner_line),h('span',{class:'ut-beat',text:'beat'}),
-      fighter(opponent,'lose','Favorite · '+bout.favorite_line)),
-    bout.gap!=null?utScale(bout):null,
-    h('div',{class:'ut-model'+(bout.upset_saw_it?' saw':'')},bout.upset_chance==null?'UPSET forecast unavailable':
-      [bout.forecast_source+' · ',h('b',{text:last+' '+Math.round(100*bout.upset_chance)+'%'})]),
-    h('p',{class:'ut-source'},bout.market_source_url?h('a',{href:bout.market_source_url,text:bout.market_basis+' ↗',target:'_blank',rel:'noopener'}):bout.market_basis,
-      bout.identity_pending?' · Fighter identity review pending':''),
-    utScorecards(bout),
-    h('div',{class:'ut-foot'},h('span',{class:'ut-method',text:'Won by '+methodWords(bout.method)+when}),
-      h('nav',null,comparison?h('a',{href:comparison,text:'Numbers going in'}):null,
-        h('a',{href:result,text:bout.identity_pending?'Event result':'Fight details'}))));
+  const name=f=>f.id?h('a',{href:viewerUrl('/fighter/'+encodeURIComponent(f.id)),text:f.name}):h('span',{text:f.name});
+  const fact=(label,...value)=>h('div',null,h('dt',{text:label}),h('dd',null,...value));
+  return h('details',{class:'uk-row'},
+    h('summary',null,
+      h('span',{class:'uk-odds'},h('b',{text:utLine(bout.winner_line)}),h('small',{text:utPct(bout.market_chance)+' chance'})),
+      h('span',{class:'uk-who'},h('b',{text:winner.name}),
+        h('span',null,'beat '+opponent.name+' ',h('i',{title:'Betting line for '+opponent.name,text:utLine(bout.favorite_line)}),bout.title?h('em',{text:'Title fight'}):null),
+        showDate?h('small',{text:niceDate(bout.date)}):null),
+      h('span',{class:'uk-how'},h('b',{text:how}),when?h('small',{text:when}):null),
+      h('i',{class:'uk-arrow','aria-hidden':'true'})),
+    h('div',{class:'uk-more'},
+      h('dl',null,
+        fact('Betting line',winner.name+' '+utLine(bout.winner_line)+', '+opponent.name+' '+utLine(bout.favorite_line),
+          h('small',null,'Source: ',bout.market_source_url?h('a',{href:bout.market_source_url,text:bout.market_basis+' ↗',target:'_blank',rel:'noopener'}):utBasis(bout))),
+        fact('UPSET rating before the fight',utLast(winner.name)+' '+(winner.grade??'not rated')+', '+utLast(opponent.name)+' '+(opponent.grade??'not rated'))),
+      utScorecards(bout),
+      bout.identity_pending?h('p',{class:'uk-note',text:'Fighter identity review pending.'}):null,
+      h('nav',null,name(winner),name(opponent),
+        comparison?h('a',{href:comparison,text:'Compare them before the fight'}):null,
+        h('a',{href:bout.identity_pending?eventUrl(bout.event_slug):fightUrl(bout.id),text:bout.identity_pending?'Event result':'Fight details'}))));
+}
+function utRows(bouts,byDate){
+  let day=null;
+  return bouts.flatMap(bout=>{
+    const head=byDate&&bout.date!==day?[h('h3',{class:'uk-date'},h('time',{dateTime:bout.date,text:niceDate(bout.date)}))]:[];
+    day=bout.date;
+    return [...head,utRow(bout,!byDate)];
+  });
+}
+function utSpotlight(bout){
+  const {winner,opponent}=bout,{how,when}=utHow(bout);
+  const face=(f,cls)=>h('div',{class:'uk-face '+cls,'data-face':f.id||''},avatar({name:f.name},''));
+  const box=h('section',{class:'uk-spot','aria-label':'Biggest upset of the past year'},
+    face(winner,'won'),
+    h('div',{class:'uk-spot-text'},
+      h('span',{class:'eyebrow',text:'Biggest upset of the past year · '+niceDate(bout.date)}),
+      h('h2',null,h('span',{class:'distressed',text:winner.name}),h('small',{text:'beat '+opponent.name})),
+      h('p',null,h('b',{text:how+(when?' in '+when[0].toLowerCase()+when.slice(1):'')+'.'}),' '+utLast(opponent.name)+' was a '+utLine(bout.favorite_line)+' favorite.'),
+      h('a',{href:fightUrl(bout.id),text:'Fight details →'})),
+    h('div',{class:'uk-spot-odds'},h('b',{text:utLine(bout.winner_line)}),h('span',{text:'underdog, a '+utPct(bout.market_chance)+' chance'})),
+    face(opponent,'lost'));
+  // Portraits come from the fighter reports; initials stay if one is missing.
+  if(winner.id&&opponent.id)api('/api/compare?a='+encodeURIComponent(winner.id)+'&b='+encodeURIComponent(opponent.id)+params())
+    .then(res=>res.fighters.forEach(r=>box.querySelector('[data-face="'+r.id+'"]')?.replaceChildren(avatar(r,'')))).catch(()=>{});
+  return box;
+}
+/* The next card's underdogs at real sportsbook prices. Fight-week lines come from the event page; before that, from EARLY_LINES. */
+function utNextCard(upcoming){
+  const box=h('section',{class:'uk-section',hidden:true});
+  const implied=n=>n>0?100/(100+n):-n/(100-n);
+  api('/api/event?slug='+encodeURIComponent(upcoming.slug)).then(event=>{
+    const early=EARLY_LINES[upcoming.slug],fold=n=>n.normalize('NFKD').replace(/[^a-z]/gi,'').toLowerCase();
+    const rows=event.bouts.flatMap(bout=>{
+      const quote=early?.bouts.find(q=>bout.fighters.every(f=>q.fighters.some(n=>fold(n)===fold(f.name))));
+      const lines=bout.market?bout.market.american.map(Number):quote?bout.fighters.map(f=>quote.american[quote.fighters.findIndex(n=>fold(n)===fold(f.name))]):null;
+      if(!lines||lines.length!==2||lines.some(n=>!Number.isFinite(n)))return [];
+      const p=lines.map(implied),dog=p[0]<=p[1]?0:1,sign=n=>utLine((n>0?'+':'')+n);
+      const source=bout.market?{book:bout.market.book,url:event.market_source?.source_url,on:event.market_source?.published_at?.slice(0,10)}:{book:quote.book,url:quote.source,on:early.observed_on};
+      return [{bout,dog,chance:p[dog]/(p[0]+p[1]),dogLine:sign(lines[dog]),favLine:sign(lines[1-dog]),source}];
+    }).sort((x,y)=>x.chance-y.chance);
+    if(!rows.length)return;
+    const rest=event.bouts.length-rows.length;
+    box.replaceChildren(
+      h('div',{class:'uk-bar'},h('div',null,h('h2',{text:'Next card’s underdogs'}),h('p',{text:eventTitle(event)+', '+niceDate(event.date)+'. Sportsbook lines, longest odds first.'})),
+        h('a',{href:eventUrl(upcoming.slug),text:'Full card →'})),
+      h('div',{class:'uk-list uk-next'},rows.map(({bout,dog,chance,dogLine,favLine,source})=>{
+        const f=bout.fighters[dog],o=bout.fighters[1-dog],href=comparisonUrl(bout.fighters,upcoming.before);
+        return h('div',{class:'uk-line'},
+          h('span',{class:'uk-odds'},h('b',{text:dogLine}),h('small',{text:utPct(chance)+' chance'})),
+          h('span',{class:'uk-who'},h('b',null,href?h('a',{href,text:f.name}):f.name),h('span',null,'vs '+o.name+' ',h('i',{text:favLine}))),
+          h('span',{class:'uk-how'},source.url?h('a',{href:source.url,target:'_blank',rel:'noopener',text:source.book+' ↗'}):h('b',{text:source.book}),h('small',{text:'as of '+niceDate(source.on)})));
+      })),
+      rest?h('p',{class:'uk-note',text:'No line yet for the other '+rest+(rest===1?' fight.':' fights.')}):null);
+    box.hidden=false;
+  }).catch(()=>{});
+  return box;
 }
 function renderUpsetsMarket(data){
-  const m=data.market;
-  const header=eventHeader('Upset Tracker','UFC results where the winner had under a '+Math.round(100*m.upset_line)+'% pre-fight betting chance in the odds archive.',
-    {href:viewerUrl('/events'),text:'← All events'});
-  const stat=(value,label)=>h('div',{class:'ut-stat'},h('strong',{text:value}),h('span',{text:label}));
+  const m=data.market,PAGE=12;
+  const header=eventHeader('Upset Tracker','Every UFC fight won by a clear betting underdog: a fighter the odds gave less than a '+utPct(m.upset_line)+' chance.');
+  const stat=(value,label)=>h('div',null,h('strong',{text:value}),h('span',{text:label}));
   const sorts=[['Most recent',(a,b)=>b.date.localeCompare(a.date)||a.market_chance-b.market_chance],
     ['Biggest shocks',(a,b)=>a.market_chance-b.market_chance||b.date.localeCompare(a.date)]];
-  let current=0,titlesOnly=false,sawOnly=false;
-  const list=h('div',{class:'ut-list',id:'ut-list'}),more=h('button',{class:'btn ut-more',type:'button',hidden:true});
-  const tabs=sorts.map(([label],i)=>h('button',{class:'btn',type:'button','aria-controls':'ut-list','aria-pressed':String(!i),text:label,onclick:()=>{current=i;show();}}));
-  const titleToggle=h('button',{class:'btn ut-filter',type:'button','aria-pressed':'false','aria-controls':'ut-list',text:'Title fights only ('+m.title_upsets.length+')',onclick:()=>{titlesOnly=!titlesOnly;show();}});
-  const sawToggle=h('button',{class:'btn ut-filter',type:'button','aria-pressed':'false','aria-controls':'ut-list',
-    title:'Upsets where the UPSET forecast had already made the betting underdog the favorite',
-    text:'UPSET saw it coming ('+int(m.upset_saw_it)+')',onclick:()=>{sawOnly=!sawOnly;show();}});
+  const filters=[['All',null],['Title fights',b=>b.title]];
+  let sort=0,filter=0;
+  const scope=h('p');
+  const list=h('div',{class:'uk-list',id:'ut-list'}),more=h('button',{class:'btn uk-showmore',type:'button',hidden:true});
+  const group=(label,items,pick)=>h('div',{class:'uk-group',role:'group','aria-label':label},h('span',{text:label}),
+    items.map(([text],i)=>h('button',{type:'button','aria-controls':'ut-list',text,onclick:()=>{pick(i);show();}})));
+  const sortBar=group('Sort',sorts,i=>{sort=i;}),filterBar=group('Show',filters,i=>{filter=i;});
   function show(){
-    tabs.forEach((tab,i)=>tab.setAttribute('aria-pressed',String(i===current)));
-    titleToggle.setAttribute('aria-pressed',String(titlesOnly));sawToggle.setAttribute('aria-pressed',String(sawOnly));
-    let bouts=titlesOnly?m.title_upsets.filter(b=>!sawOnly||b.upset_saw_it):sawOnly?(current?m.saw_it:m.saw_it_latest):(current?m.shocks:m.latest_upsets);
-    bouts=[...bouts].sort(sorts[current][1]);
-    list.replaceChildren(...(bouts.length?bouts.slice(0,6).map(utCardMarket):[h('p',{class:'muted',text:'No upsets match these filters.'})]));
-    more.hidden=bouts.length<=6;
-    more.textContent='Show '+(bouts.length-6)+' more';
-    more.onclick=()=>{list.append(...bouts.slice(6).map(utCardMarket));more.hidden=true;};
+    [[sortBar,sort],[filterBar,filter]].forEach(([bar,on])=>bar.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===on))));
+    const base=filter===1?m.title_upsets:(sort?m.shocks:m.latest_upsets);
+    const bouts=[...base].sort(sorts[sort][1]),byDate=sort===0;
+    const total=[m.upsets,m.title_upsets.length][filter];
+    scope.textContent=total>bouts.length?'The '+bouts.length+(sort?' biggest':' most recent')+' of '+int(total):'All '+int(total);
+    list.replaceChildren(...(bouts.length?utRows(bouts.slice(0,PAGE),byDate):[h('p',{class:'muted',text:'No upsets match.'})]));
+    more.hidden=bouts.length<=PAGE;
+    more.textContent='Show '+(bouts.length-PAGE)+' more';
+    more.onclick=()=>{list.replaceChildren(...utRows(bouts,byDate));more.hidden=true;};
   }
   show();
   const upcoming=data.upcoming;
-  const noForecast=m.upsets-m.with_upset_forecast;
   $('content').replaceChildren(...[header,
-    h('div',{class:'ut-stats'},
-      stat(int(m.upsets),'upsets found'),
-      stat(int(m.decided_bouts),'decisive fights with odds'),
-      stat(Math.round(100*m.upsets/m.decided_bouts)+'%','ended in an upset'),
-      stat(m.first.slice(0,4)+'–'+m.latest.slice(0,4),'seasons covered')),
-    h('details',{class:'ut-about'},h('summary',{text:'How upsets are counted'}),
-      h('p',{text:'An upset is a fight won by a clear betting underdog: a fighter the market gave less than a '+Math.round(100*(m.upset_line||.5))+
-        '% chance before the fight (about +120 or longer). Near coin flips, draws and no contests don’t count. Debuts count too, which is where many of the biggest shocks happen.'}),
-      h('p',{text:m.source+' Only fights with a matched price enter the tracker.'}),
-      h('p',{text:'UPSET favored the winner in '+int(m.upset_saw_it)+' of these upsets. '+int(noForecast)+
-        ' have no saved pick or historical replay. Judge scores appear where we have checked the round-by-round cards.'})),
-    h('div',{class:'ut-bar'},h('h2',{text:'The upsets'}),h('div',{class:'ut-controls'},h('div',{class:'ut-tabs',role:'group','aria-label':'Sort upsets'},tabs),titleToggle,sawToggle)),
-    list,more,
-    m.repeat_winners.length?h('section',{class:'ut-section'},
-      h('h2',{text:'Serial upsetters'}),
-      h('p',{text:'Fighters who won more than once as the betting underdog between '+niceDate(m.recent_since)+' and '+niceDate(m.latest)+'.'}),
-      h('div',{class:'ut-repeat'},m.repeat_winners.map(row=>h('article',{class:'ut-r'},
+    h('div',{class:'uk-stats'},
+      stat(utPct(m.upsets/m.decided_bouts),'of fights with saved odds end in an upset'),
+      stat(int(m.upsets),'upsets in '+int(m.decided_bouts)+' fights, '+m.first.slice(0,4)+'–'+m.latest.slice(0,4)),
+      stat(int(m.title_upsets.length),'title fights won by the underdog')),
+    m.recent_shock?utSpotlight(m.recent_shock):null,
+    h('section',{class:'uk-section'},
+      h('div',{class:'uk-bar'},h('div',null,h('h2',{text:'The upsets'}),scope),h('div',{class:'uk-controls'},sortBar,filterBar)),
+      h('div',{class:'uk-cols','aria-hidden':'true'},h('span',{text:'Betting odds'}),h('span',{text:'Upset'}),h('span',{text:'How'})),
+      list,more),
+    upcoming?utNextCard(upcoming):null,
+    m.repeat_winners.length?h('section',{class:'uk-section'},
+      h('div',{class:'uk-bar'},h('div',null,h('h2',{text:'Repeat upsetters'}),h('p',{text:'Won as the underdog more than once in the past year.'}))),
+      h('div',{class:'uk-repeat'},m.repeat_winners.map(row=>h('div',null,
         h('a',{class:'name',href:viewerUrl('/fighter/'+encodeURIComponent(row.fighter.id)),text:row.fighter.name}),
-        h('div',{class:'count'},h('b',{text:row.wins}),'upset wins in '+row.opportunities+' fights as the underdog'),
-        h('ul',null,row.recent_results.map(bout=>h('li',null,'Beat ',h('a',{href:fightUrl(bout.id),text:bout.opponent.name}),
-          ' · '+Math.round(100*bout.winner_chance)+'% betting chance · '+niceDate(bout.date)))))))):null,
-    upcoming?.bouts.length?h('section',{class:'ut-section'},
-      h('h2',{text:'Upset watch · '+upcoming.name}),
-      h('p',{text:'These fights are within '+data.close_gap+' rating points, so either result would be no surprise. Ratings use fights before '+niceDate(upcoming.before)+'.'}),
-      h('div',{class:'ut-watch'},upcoming.bouts.map(bout=>h('a',{class:'ut-w',href:comparisonUrl(bout.fighters,upcoming.before)},
-        h('span',{class:'s'},gradeChip(bout.fighters[0].grade),h('span',{text:bout.fighters[0].name})),
-        bout.forecast?.status==='available'&&typeof v5ForecastBar==='function'?h('span',{class:'m',style:'min-width:150px'},v5ForecastBar(bout.forecast,true)):
-        h('span',{class:'m',text:'Gap '+Math.abs(bout.fighters[0].grade-bout.fighters[1].grade)}),
-        h('span',{class:'s b'},gradeChip(bout.fighters[1].grade),h('span',{text:bout.fighters[1].name}))))),
-      h('a',{class:'event-time-link',href:eventUrl(upcoming.slug),text:'View the full '+upcoming.name+' card →'})):null
+        h('span',{class:'tally',text:row.wins+' of '+row.opportunities+' as the underdog'}),
+        h('ul',null,row.recent_results.map(bout=>h('li',null,h('b',{text:utPct(bout.winner_chance)}),' chance, beat ',h('a',{href:fightUrl(bout.id),text:bout.opponent.name}),
+          h('small',{text:niceDate(bout.date)})))))))):null,
+    h('details',{class:'ut-about'},h('summary',{text:'How upsets are counted'}),
+      h('p',{text:'The winner had less than a '+utPct(m.upset_line||.5)+' chance (about +120 or longer) with the bookmaker’s margin removed. Draws and no contests don’t count.'}),
+      h('p',{text:m.source}))
   ].filter(Boolean));
 }
 function renderUpsets(data){
@@ -2451,9 +2591,9 @@ function renderTimeMachine(fight,signal){
       reveal));
   }
   $('content').replaceChildren(
-    eventHeader('Time Machine','Go back to fight night. See the numbers both fighters brought into the cage, pick a winner, then reveal what happened.',
+    eventHeader('Time Machine','Go back to fight night. Pick a winner, then see what happened.',
       {href:viewerUrl('/events'),text:'← All events'}),
-    h('p',{class:'tm-note',text:'Each round is a random UFC title fight or recent main event. Your score stays in this browser until you close the tab.'}),
+    h('p',{class:'tm-note',text:'Random title fights and recent main events.'}),
     scoreBox,stage,h('div',{class:'tm-controls'},next));
   if(fight)show(fight).finally(()=>{next.disabled=false;});
   else stage.replaceChildren(h('p',{class:'card muted',text:'No Time Machine matchups are available in this release.'}));
@@ -2838,10 +2978,10 @@ const V5_INPUTS={sig_landed_per_minute:['Significant strikes landed / min',2],si
   takedown_accuracy:['Takedown accuracy','%'],takedown_defense:['Takedown defense','%'],control_share:['Share of fight time in control','%'],
   submission_attempts_per_15_minutes:['Submission attempts / 15 min',2],submission_wins_per_bout:['Submission wins / fight',2],
   submission_losses_per_opponent_attempt:['Submission losses / opponent attempt',2],ground_strike_differential_per_minute:['Ground-strike difference / min',2]};
-const V5_PART_TEXT={striking:'Opponent-adjusted output, accuracy, defense, knockdowns and knockouts on the feet.',
-  wrestling:'Opponent-adjusted takedowns, takedown defense and control time.',
-  grappling:'Opponent-adjusted submission threat, submission wins and ground striking.',
-  results:'Who they beat and lost to, how (finishes count fully, split decisions less) and how strong those opponents were at the time.'};
+const V5_PART_TEXT={striking:'Output, accuracy, defense and knockouts.',
+  wrestling:'Takedowns, takedown defense and control.',
+  grappling:'Submissions and ground striking.',
+  results:'Who they beat, who beat them, and how.'};
 function v5Signed(x){return (x>0?'+':x<0?'−':'±')+Math.abs(x).toFixed(1);}
 function v5Top(data){
   const r=data.rating,last=(r.last_results||[])[0];
@@ -2855,7 +2995,7 @@ function v5Top(data){
   const notes=[];
   if(r.outcome_hold==='held_after_win')notes.push('Held level: a win never lowers a rating.');
   if(r.outcome_hold==='held_after_loss')notes.push('Held level: a loss never raises a rating.');
-  if((r.passed||[]).length&&last)notes.push('Moved up to at least '+last.opponent+'’s level: a winner is never rated below the fighter they just beat.');
+  if((r.passed||[]).length&&last)notes.push('Moved up to at least '+last.opponent+'’s level after the win.');
   const months=Math.floor((r.days_since_rated_fight||0)/30.4);
   const below=r.scale?.provisional_below||4;
   const chips=[h('span',{class:'v5-chip',text:r.bouts+' UFC fight'+(r.bouts===1?'':'s')}),
@@ -2881,12 +3021,12 @@ function v5Meaning(r){
     h('div',{class:'mark',style:'left:'+pos(r.score)+'%'},h('b',{text:r.score})));
   const chance=v5Chance(r.score);
   return h('section',null,h('h3',{text:'What '+r.score+' means'}),
-    h('p',{text:'80 is the median UFC fighter active in the last two years. Every 5 points doubles the odds between two established fighters, the same idea as 400 points meaning 10-to-1 in chess ratings.'}),
+    h('p',{text:'80 is a typical active UFC fighter. Every 5 points doubles the odds.'}),
     scale,
     h('div',{class:'v5-odds'},
       h('div',null,h('b',{text:Math.round(chance*100)+'%'}),'chance against a typical (80) UFC fighter'),
       ...[['2-to-1','an 85 over an 80'],['4-to-1','a 90 over an 80'],['8-to-1','a 95 over an 80']].map(([odds,text])=>h('div',null,h('b',{text:odds}),text))),
-    h('p',{class:'v5-fine',style:'margin-top:8px',text:'Stars group the scale the way fight games do: '+levels.slice().reverse().map(l=>l.stars+'★ '+l.label+' ('+l.min_score+'+)').join(' · ')+' · '+(r.star_levels?.bottom?.stars)+'★ '+(r.star_levels?.bottom?.label)+'. The cut-offs were set once from the active roster and do not move.'}));
+    h('p',{class:'v5-fine',style:'margin-top:8px',text:levels.slice().reverse().map(l=>l.stars+'★ '+l.label+' ('+l.min_score+'+)').join(' · ')+' · '+(r.star_levels?.bottom?.stars)+'★ '+(r.star_levels?.bottom?.label)}));
 }
 function v5Built(r){
   const c=r.contributions||{},skills=c.skills||0,results=c.results||0,max=Math.max(8,Math.abs(skills),Math.abs(results));
@@ -2896,8 +3036,8 @@ function v5Built(r){
   return h('section',null,h('h3',{text:'How it is built'}),
     h('div',{class:'v5-built'},row('Skills',skills),row('Results',results)),
     h('p',{class:'v5-sum',text:'80 baseline '+v5Signed(skills)+' skills '+v5Signed(results)+' results ≈ '+r.score}),
-    h('p',{text:'Skills come from recorded fight stats, adjusted for the quality of the opponents they were recorded against. Results come from wins and losses: who the opponent was at the time and how the fight ended. How much each counts was set by what predicted UFC fights from 2010 to 2018.'+
-      (r.scale?.display_ramp?' A number has to be earned: until a fighter’s '+r.scale.display_ramp+'th UFC fight, their stats count only partly (one '+r.scale.display_ramp+'th per fight), so two dominant wins cannot outrank a long title run.':'')}));
+    h('p',{text:'Skills are fight stats adjusted for opponents. Results are who they beat, who beat them and how.'+
+      (r.scale?.display_ramp?' Stats count in full from the '+r.scale.display_ramp+'th UFC fight.':'')}));
 }
 function v5Value(value,unit){
   if(value==null||!Number.isFinite(value))return 'Not recorded';
@@ -2914,7 +3054,7 @@ function v5Attributes(r){
       h('div',{class:'rows'},h('p',{text:V5_PART_TEXT[part.key]||''}),
         part.key==='results'?h('div',null,h('span',{text:'Decisive UFC fights counted'}),h('b',{text:part.metrics?.decisive_ufc_bouts??'—'})):null,
         metrics.map(([key,value])=>h('div',null,h('span',{text:V5_INPUTS[key][0]}),h('b',{text:v5Value(value,V5_INPUTS[key][1])})))));
-  })),h('p',{class:'v5-fine',style:'margin-top:8px',text:'Attributes use the same 60–99 scale. The last column is the change from before the latest fight.'}));
+  })),h('p',{class:'v5-fine',style:'margin-top:8px',text:'Last column: change since the latest fight.'}));
 }
 function v5History(data){
   const r=data.rating,points=r.history||[];
@@ -2974,19 +3114,15 @@ function v5Wins(r){
     h('div',{class:'v5-win'},gradeChip(w.opponent_rating),h('a',{href:fightUrl(w.fight_id),text:w.opponent}),h('span',{text:methodWords(w.method)+' · '+niceDate(w.date)})))));
 }
 function v5Record(r){
-  const t=r.track_record||{},f=r.forecast_record||{},m=r.market_check;
+  const t=r.track_record||{};
   return h('section',null,h('h3',{text:'Track record and rules'}),
-    h('p',{text:'In '+int(t.total)+' UFC fights since 2019 where the two ratings differed, the higher-rated fighter won '+pct1(t.accuracy)+', using only ratings from before each fight.'+
-      (f.test?' The separate matchup forecast picked the winner in '+pct1(f.test.accuracy)+' of fights since 2019 and '+pct1(f.recent.accuracy)+' since 2025.':'')+
-      (m?' On the '+m.bouts+' recent fights with archived betting lines, the betting favorite won '+pct1(m.market.accuracy)+' and the forecast '+pct1(m.v5_forecast.accuracy)+', so the market is still ahead.':'')}),
+    h('p',{text:'Since 2019 the higher-rated fighter won '+pct1(t.accuracy)+' of '+int(t.total)+' fights. For a single matchup, the forecast is more accurate.'}),
     h('ul',{class:'v5-rules'},
-      h('li',{text:'The number changes only after a recorded UFC fight. Draws and no contests leave it unchanged.'}),
-      h('li',{text:'A win never lowers it and a loss never raises it.'}),
-      r.scale?.display_ramp?h('li',{text:'Stats count in full only from the '+r.scale.display_ramp+'th UFC fight. The win-chance forecast still uses them in full, because they predict well even early.'}):null,
+      h('li',{text:'Only a UFC fight changes the number. Draws and no contests don’t.'}),
+      h('li',{text:'A win never lowers it. A loss never raises it.'}),
       h('li',{text:'Right after a fight, the winner is rated at least as high as the fighter they beat.'}),
-      h('li',{text:'Later fights can carry a fighter past someone who beat them. Comparisons show every head-to-head result next to the numbers.'}),
-      h('li',{text:'Settings were chosen on 2010–2018 fights. Every fight since 2019 was then scored once, in date order, with nothing from the future.'})),
-    h('p',{class:'v5-fine',text:(r.evaluation_label||'')+' Version '+r.version+' · data through '+niceDate(r.data_through)+'.'}));
+      h('li',{text:'Settings came from 2010–2018 fights and were scored once on everything since. That’s a historical test, not a live record.'})),
+    h('p',{class:'v5-fine',text:'Version '+r.version+' · data through '+niceDate(r.data_through)+'.'}));
 }
 function v5Dialog(data){
   const r=data.rating,has=isV5(r);
@@ -2998,7 +3134,7 @@ function v5Dialog(data){
     h('button',{type:'button',class:'rating-dialog-close','aria-label':'Close rating details',text:'×',onclick:close})));
   if(has)dialog.append(...[v5Top(data),v5Attributes(r),v5History(data),v5Wins(r),v5Meaning(r),v5Built(r),v5Record(r)].filter(Boolean));
   else dialog.append(h('p',{class:'rating-dialog-notice',text:(r&&r.message)||'Rated after the first decisive UFC fight.'}),
-    h('p',{class:'rating-dialog-explanation',text:'The UPSET Rating starts after a fighter’s first UFC win or loss with recorded stats. Until then, the recorded numbers on this page are the only measure.'}));
+    h('p',{class:'rating-dialog-explanation',text:'It starts after a fighter’s first UFC win or loss with recorded stats.'}));
   document.body.append(dialog);
   if(dialog.showModal)dialog.showModal();else dialog.setAttribute('open','');
   return dialog;
@@ -3032,13 +3168,13 @@ function v6Steps(f,A,B){
       const points=Math.round(100*Math.abs(step.effect));
       return h('div',null,h('dt',{text:step.label+(detail[step.key]||'')}),
         h('dd',{class:points?(step.effect>0?'a':'b'):'',text:points?'+'+points+' '+name(step.effect):'even'}));
-    })),unknown.length?h('p',{class:'v5-fc-note',text:unknown.join(' and ')+(unknown.length>1?' have':' has')+' no birth date on file, so the forecast assumes age 30. Treat the age step with care.'}):null);
+    })),unknown.length?h('p',{class:'v5-fc-note',text:unknown.join(' and ')+(unknown.length>1?' have':' has')+' no birth date on file, so the forecast assumes age 30.'}):null);
 }
 function v6MarketLine(f,A,B){
   const m=f.with_market;if(!m)return null;
   const i=m.probabilities[0]>=.5?0:1,j=m.market>=.5?0:1,p=x=>Math.round(100*x)+'%';
-  return h('p',{class:'v5-fc-note',text:'UPSET + market: '+[A,B][i].name+' '+p(m.probabilities[i])+'. This second forecast adds the current odds, which give '+
-    [A,B][j].name+' '+p(j?1-m.market:m.market)+'. The bar above doesn’t use them.'});
+  return h('p',{class:'v5-fc-note',text:'With the current odds added: '+[A,B][i].name+' '+p(m.probabilities[i])+'. Odds alone: '+
+    [A,B][j].name+' '+p(j?1-m.market:m.market)+'.'});
 }
 function v5FactorsNote(f,A,B){
   const x=f.factors;if(!x)return null;
@@ -3085,10 +3221,8 @@ function roundMatchupPanel(forecast, fighters, scheduled) {
       h('p',{class:'rm-result'}, h('b',{text:'Fight edge · '+edge(model.win_a)}),' · Goes to decision '+pct(model.decision)),
       h('table',null,h('thead',null,h('tr',null,['Round','Reached','Round edge','Control '+names.join(' / ')].map(text=>h('th',{scope:'col',text})))),
         h('tbody',null,rows)),
-      h('p',{class:'rm-note',text:'Round edge includes a finish or winning the score for that round, if reached. Control and range percentages apply to rounds that go five minutes. Other completed rounds are mixed.'}),
       h('h4',{text:'After early control'}),h('ul',null,transitions),
-      h('p',{class:'rm-note',text:'Based on '+names[0]+'’s '+data.history_bouts[0]+' and '+names[1]+'’s '+data.history_bouts[1]+' prior bouts with usable rounds. Control includes clinch time. At range means most significant attempts came at distance, with neither fighter ahead by a minute of control.'}),
-      h('p',{class:'rm-note',text:'Experimental. The official meter has the better historical winner record. Five-round simulations have also ended too often before a decision.'})
+      h('p',{class:'rm-note',text:'Experimental. Round edge means finishing or winning that round. Control includes the clinch. Based on '+data.history_bouts[0]+' '+names[0]+' fights and '+data.history_bouts[1]+' '+names[1]+' fights.'})
     );
   }
   select(scheduled === 5 ? 5 : 3);
@@ -3107,20 +3241,19 @@ function v5ForecastPanel(res){
     h('div',{class:'v5-fc-head'},h('span',{class:'rating-label',text:'UPSET FORECAST'+(f.revision?' '+f.revision:'')}),h('small',{text:fav?fav.name+' favored · '+f.odds:'Pick ’em'})),
     h('div',{class:'v5-fc-names'},h('b',{text:A.name}),h('b',{text:B.name})),
     v5ForecastBar(f),
-    disagree?h('p',{class:'v5-fc-note',text:'The ratings ('+ra.score+' vs '+rb.score+') and the forecast point different ways. '+
-      (f.with_market||f.factors?.steps?'The forecast also learns from past odds, margins and age.':f.factors?'The forecast also weighs age and odds from earlier fights.':'Ratings must respect who beat whom; the forecast only predicts the next fight.')}):null,
-    f.provisional?h('p',{class:'v5-fc-note',text:'At least one fighter has fewer than four UFC fights, so this is less certain than it looks.'}):null,
-    f.stale?h('p',{class:'v5-fc-note',text:'At least one fighter has not fought in over two years.'+(f.factors?.steps?' The forecast allows for the layoff, but such cases are rare and less certain.':f.factors?' Age is in the forecast; layoffs and weight changes are not.':' Layoffs, age and weight changes are not in the model.')}):null,
+    disagree?h('p',{class:'v5-fc-note',text:'The ratings ('+ra.score+' vs '+rb.score+') lean the other way. '+
+      (f.with_market||f.factors?.steps?'The forecast also weighs age, size and past odds.':f.factors?'The forecast also weighs age and odds from earlier fights.':'Ratings must respect who beat whom; the forecast only predicts the next fight.')}):null,
+    f.provisional?h('p',{class:'v5-fc-note',text:'Less certain: under four UFC fights for at least one fighter.'}):null,
+    f.stale?h('p',{class:'v5-fc-note',text:'Less certain: over two years off for at least one fighter.'}):null,
     v5FactorsNote(f,A,B),
     v6MarketLine(f,A,B),
     roundMatchupPanel(f,[A,B],null),
     f.division_note?h('p',{class:'v5-fc-note',text:f.division_note}):null,
     f.market_disagreement&&f.market?h('p',{class:'v5-fc-note',text:'Bettors favor '+(f.market.probabilities[0]>.5?A:B).name.split(' ').slice(-1)[0]+' ('+
-      Math.round(100*Math.max(...f.market.probabilities))+'%). Since 2019, when UPSET and the market disagreed this much, the market was right '+
-      Math.round(100*f.market_disagreement.market_right_rate)+'% of the time ('+f.market_disagreement.market_right+' of '+f.market_disagreement.cases+' fights).'}):null,
-    h('p',{class:'v5-fine',text:'Prediction-only companion to the ratings, tested fight by fight with nothing from the future: its favorite won '+pct1(rec.since_2019?.accuracy)+' of '+int(rec.since_2019?.bouts)+' UFC fights since 2019 and '+pct1(rec.since_2025?.accuracy)+' since 2025.'+
-      (m?(m.since?' Betting favorites won '+pct1(m.market.accuracy)+' of the '+int(m.bouts)+' with saved odds; UPSET’s won '+pct1(m.v5_forecast.accuracy)+' of the same fights.'
-        :' Archived betting favorites won '+pct1(m.market.accuracy)+' of the '+m.bouts+' recent fights we could match.'):'')+' Not betting advice.'}));
+      Math.round(100*Math.max(...f.market.probabilities))+'%). When they disagree with UPSET by this much, they’ve been right '+
+      Math.round(100*f.market_disagreement.market_right_rate)+'% of the time.'}):null,
+    h('p',{class:'v5-fine',text:'UPSET’s favorite has won '+pct1(rec.since_2019?.accuracy)+' of '+int(rec.since_2019?.bouts)+' UFC fights since 2019.'+
+      (m?' On the '+int(m.bouts)+' with saved odds, betting favorites won '+pct1(m.market.accuracy)+' and UPSET’s '+pct1(m.v5_forecast.accuracy)+'.':'')+' Not betting advice.'}));
 }
 (function(){
   const previousCompare=renderCompare;
@@ -3328,7 +3461,7 @@ function renderFight(fight){
     eventHeader(fight.fighters.map(f=>f.name).join(' vs '),where,back),
     fpHero(fight,reports),
     fight.official_result?h('p',{class:'card fp-section',text:[fight.title_result,fight.official_result].filter(Boolean).join(' · ')}):null,
-    fight.totals?fpTotals(fight):h('p',{class:'card fp-section',text:'Official result. Paired fight statistics are unavailable for this bout.'}),
+    fight.totals?fpTotals(fight):h('p',{class:'card fp-section',text:'Results only. No fight stats were recorded for this one.'}),
     fight.totals?fpMap(fight):null,
     fpRounds(fight),
     fight.scorecard_source&&fight.scorecards?.length?h('section',{class:'card fp-section'},
@@ -3420,9 +3553,9 @@ function renderFight(fight){
     select.onchange=show;
     show();
     return h('details',{class:'rm-panel'},h('summary',{text:'Round 1 scenarios'}),
-      h('div',{class:'rm-body'},h('p',{text:'Estimated chance to win the fight after a completed first round. Saved December 12 at 5:13 p.m. CT.'}),
-        event.bouts.some(b=>b.round_one_review)?h('p',{text:"Five matchups reached a completed first round and had a winner. The saved scenarios scored 0.598 log loss against 0.550 for the same pre-fight picks. Lower is better. One first-round finish and one no contest were excluded."}):null,
-        select,result,h('small',{text:'Control means at least one minute more control time. Otherwise, a majority of significant strike attempts at distance counts as mostly at distance.'})));
+      h('div',{class:'rm-body'},h('p',{text:'Chance to win after a completed first round. Saved December 12 at 5:13 p.m. CT.'}),
+        event.bouts.some(b=>b.round_one_review)?h('p',{text:"These did worse than the pre-fight picks on the five fights they covered: 0.598 log loss against 0.550."}):null,
+        select,result,h('small',{text:'Control means at least a minute more control time than the opponent.'})));
   }
   const previousEvent=renderEvent;
   const bySection=bouts=>{
@@ -3572,7 +3705,7 @@ function dcReportDialog(){
   const close=()=>{if(dialog.open)dialog.close();dialog.remove();};
   dialog.addEventListener('close',()=>dialog.remove());
   dialog.append(h('h2',{text:'Report a data error'}),
-    h('p',{text:'Every report is checked against an official source before anything changes. Fixed errors are listed on the Data checks page.'}),
+    h('p',{text:'Reports save in this browser. Copy one to send it.'}),
     h('div',{class:'where',text:'Page: '+where}),
     h('label',null,'What’s wrong',kind),h('label',null,'Details',details),h('label',null,'Source (optional)',source),
     h('div',{class:'row'},
@@ -3595,7 +3728,7 @@ function dcItem(title,meta,body,links){
 }
 async function renderCorrections(){
   const c=$('content');
-  c.replaceChildren(eventHeader('Data checks & corrections','What UPSET checks, what it has changed and why, and where it still differs from other sources.',
+  c.replaceChildren(eventHeader('Data checks & corrections','Every result UPSET has corrected, and where sources still disagree.',
     {href:viewerUrl('/methodology'),text:'← Methodology'}),h('div',{class:'hp-skeleton card'}));
   let d;
   try{d=await api('/api/corrections');}catch{c.lastChild.replaceWith(h('p',{class:'card muted',text:'The checks are not available from this server yet. Restart UPSET to load them.'}));return;}
@@ -3604,30 +3737,30 @@ async function renderCorrections(){
   const tile=(value,label)=>h('div',{class:'dc-tile'},h('strong',{text:value}),h('span',{text:label}));
   const saved=dcSavedReports();
   c.replaceChildren(
-    eventHeader('Data checks & corrections','What UPSET checks, what it has changed and why, and where it still differs from other sources.',{href:viewerUrl('/methodology'),text:'← Methodology'}),
+    eventHeader('Data checks & corrections','Every result UPSET has corrected, and where sources still disagree.',{href:viewerUrl('/methodology'),text:'← Methodology'}),
     audit?h('div',{class:'dc-tiles'},
       tile(int(counts.compared),'fights checked against a second, independent provider'),
       tile(int(counts.agree),'agree on winner, method, round and time · '+int(counts.disagree)+' differ, listed below'),
       tile(int(d.amended_results.length),'official result changes applied, each with its source'),
       tile(int(d.aliases),'nicknames and alternate names you can search')):null,
     h('section',{class:'dc-section'},h('h2',{text:'Official result changes'}),
-      h('p',{text:'When a commission overturns or amends a result, UPSET shows the reviewed result everywhere, including past ratings.'}),
+      h('p',{text:'Overturned and amended results, applied everywhere, including past ratings.'}),
       h('div',{class:'dc-list'},d.amended_results.length?d.amended_results.map(row=>dcItem(row.fighters.join(' vs '),niceDate(row.date)+(row.authority?' · '+row.authority:''),
         [h('div',{class:'change',text:'Recorded: '+(row.original.winner?row.original.winner+' by '+(row.original.method||'—'):(row.original.method||'—'))+'  →  Now: '+
           (row.reviewed.outcome==='draw'?'Draw':['nc','no_contest'].includes(row.reviewed.outcome)?'No contest':(row.reviewed.winner||'')+' '+(row.reviewed.method||''))}),row.reason?h('p',{text:row.reason}):null],
         [[fightUrl(row.fight_id),'Fight page'],...row.sources.map((url,i)=>[url,'Source '+(i+1)+' ↗'])])):[dcItem('None','',[])])),
     audit?h('section',{class:'dc-section'},h('h2',{text:'Where the two providers differ'}),
-      h('p',{text:'Historical results come from UFCStats. A separate capture of the same fights ('+(audit.provider||'second provider')+') is compared fight by fight. Differences are listed, not hidden.'}),
+      h('p',{text:'UFCStats against a second source, fight by fight.'}),
       h('div',{class:'dc-list'},(audit.disagreements||[]).length?audit.disagreements.map(row=>dcItem(row.fighters.join(' vs '),niceDate(row.date)+(row.event?' · '+row.event:''),
         [h('p',{text:'UPSET: '+[row.upset.winner||'no winner',row.upset.family,'R'+row.upset.round,row.upset.time].join(' · ')+'   ·   Other provider: '+[row.provider.winner||'no winner',row.provider.family,'R'+row.provider.round,row.provider.time].join(' · ')}),
          h('p',{text:row.fields.join(', ')==='family'&&row.upset.family!=='decision'?'Both record no winner; the providers label the result differently.':'Under review.'})],
         [[fightUrl(row.fight_id),'Fight page']])):[dcItem('No differences','',[])])):null,
     audit?h('section',{class:'dc-section'},h('h2',{text:'Fights the other provider has that UPSET does not'}),
-      h('p',{text:d.provider_only_early+' are early-1990s tournament alternate bouts that UFCStats never recorded. More recent ones are listed here until they are reviewed and added.'}),
+      h('p',{text:d.provider_only_early+' are early-1990s tournament alternates that UFCStats never recorded. Newer ones wait here for review.'}),
       h('div',{class:'dc-list'},d.provider_only_recent.length?d.provider_only_recent.map(row=>dcItem(row.fighters.join(' vs '),niceDate(row.date)+' · '+(row.event||''),
-        [h('p',{text:'Recorded elsewhere as '+(row.method||'a result')+'. Awaiting identity and result review before it can count toward records and ratings.'})])):[dcItem('None','',[])])):null,
+        [h('p',{text:'Recorded elsewhere as '+(row.method||'a result')+'. Not counted until it’s reviewed.'})])):[dcItem('None','',[])])):null,
     h('section',{class:'dc-section'},h('h2',{text:'Found something wrong?'}),
-      h('p',{text:'Report it from any page with the link at the bottom. Include an official source if you have one.'}),
+      h('p',{text:'Use the link at the bottom of any page. Add an official source if you have one.'}),
       h('div',{class:'dc-actions'},h('button',{class:'btn primary',type:'button',text:'Report a data error',onclick:dcReportDialog})),
       saved.length?h('div',{class:'dc-list',style:'margin-top:14px'},saved.map(r=>dcItem(r.kind,niceDate(r.at.slice(0,10))+' · saved in this browser',[h('p',{text:r.details}),
         h('p',{text:r.page})],r.source?[[r.source,'Source ↗']]:[]))):null),
@@ -3682,7 +3815,7 @@ async function renderCorrections(){
 .cp-section h2{margin:0 0 10px;font:400 20px/1.1 var(--brand);text-transform:uppercase}
 .cp-section p{margin:0 0 12px;color:var(--text-2);font-size:13px}
 .cp-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1px;background:var(--line-soft);border:1px solid var(--line-soft)}
-.cp-chip{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;background:var(--surface);color:var(--text);text-decoration:none;font-size:14px}
+.cp-chip{display:grid;align-content:center;gap:3px;padding:12px 14px;background:var(--surface);color:var(--text);text-decoration:none;font-size:14px}
 .cp-chip:hover{background:var(--surface-2)}
 .cp-chip small{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
 @media(max-width:760px){
@@ -3708,6 +3841,7 @@ async function renderCorrections(){
 .tr-head h2{margin:4px 0 0;font:400 26px/1.05 var(--brand);text-transform:uppercase}
 .tr-head .meta{color:var(--text-2);font-size:12.5px;line-height:1.6}
 .tr-lock{display:inline-flex;align-items:center;gap:7px;font:600 11px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:#6fd3a8}
+.tr-lock.late{color:#f3cf7e}
 .tr-fp{font:500 12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--text-2);overflow-wrap:anywhere}
 .tr-links{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px}
 .tr-links a{color:var(--text);text-underline-offset:3px}
@@ -3860,10 +3994,10 @@ async function renderCorrections(){
     const goRow=h('div',{class:'cp-go'});
     function drawGo(){
       goRow.replaceChildren(...[chosen[0]&&chosen[1]?h('button',{class:'btn primary',type:'button',text:'View matchup →',onclick:finish}):null,
-        h('small',{class:'muted',text:'Tip: the matchup page can compare fighters as of any past date, to see how a fight looked going in.'})].filter(Boolean));
+        h('small',{class:'muted',text:'You can also compare them as of any past date.'})].filter(Boolean));
     }
     content.replaceChildren(
-      eventHeader('Compare fighters','Pick any two UFC fighters to see their records, UPSET ratings, the forecast and fight stats side by side.'),
+      eventHeader('Compare fighters','Pick any two UFC fighters.'),
       wrap,goRow,week);
     draw(chosen[0]&&!chosen[1]?1:(!chosen[0]?0:null));
     // One-tap matchups from the next card.
@@ -3875,8 +4009,7 @@ async function renderCorrections(){
       if(signal.aborted)return;
       const bouts=card.bouts.filter(b=>b.fighters.every(f=>f.id));
       if(!bouts.length)return;
-      week.replaceChildren(h('h2',{text:'This week · '+eventTitle(card)}),
-        h('p',{text:'One tap to compare any fight on the next card.'}),
+      week.replaceChildren(h('h2',{text:'Next card · '+eventTitle(card)}),
         h('div',{class:'cp-chips'},bouts.map(b=>{
           const p=b.forecast?.status==='available'?b.forecast.probabilities:null;
           return h('a',{class:'cp-chip',href:viewerUrl('/compare/'+encodeURIComponent(b.fighters[0].id)+'/'+encodeURIComponent(b.fighters[1].id))},
@@ -3919,7 +4052,7 @@ async function renderCorrections(){
     const scored=s.graded?s.correct+'–'+(s.graded-s.correct)+' ('+pct(s.correct/s.graded)+')':null;
     return h('section',{class:'tr-event'},
       h('div',{class:'tr-head'},
-        h('div',null,h('span',{class:'tr-lock',text:'🔒 Locked '+lockTime(item.frozen_at)}),
+        h('div',null,item.published_after_start?h('span',{class:'tr-lock late',text:'Late · not counted'}):h('span',{class:'tr-lock',text:'🔒 Locked '+lockTime(item.frozen_at)}),
           h('h2',{text:eventTitle(e)}),
           h('div',{class:'meta',text:[niceDate(e.date),e.venue,item.picks.length+' picks'+(item.not_picked.length?' · '+item.not_picked.length+(item.not_picked.length===1?' bout':' bouts')+' not forecast':'')].filter(Boolean).join(' · ')})),
         h('div',{style:'display:grid;gap:6px;justify-items:start'},
@@ -3928,18 +4061,18 @@ async function renderCorrections(){
             h('a',{href:'/published/picks.json?slug='+encodeURIComponent(item.slug),download:item.slug+'-picks.json',text:'Download picks.json'}),
             h('a',{href:eventUrl(e.slug),text:'Event page →'})))),
       // A card can be re-locked before it starts; the earlier lock stays on file and is shown here, never counted.
-      item.published_after_start?h('p',{class:'tr-replaced',text:'This file was published after the scheduled event start. These grades describe its saved forecasts; this publication is not a verified pre-event lock.'}):null,
-      (item.replaces||[]).map(old=>h('p',{class:'tr-replaced'},'Re-locked with forecast '+(item.model?.forecast_revision||'—')+'. It replaces the lock from '+lockTime(old.frozen_at)+
-        (old.forecast_revision?' (forecast '+old.forecast_revision+')':'')+', fingerprint '+shortPrint(old.sha256||'')+', which is kept on file and not graded. ',
-        old.sha256?h('a',{href:'/published/picks.json?slug='+encodeURIComponent(old.slug),download:old.slug+'-picks.json',text:'Download the replaced picks'}):null)),
+      item.published_after_start?h('p',{class:'tr-replaced',text:'Published '+lockTime(item.frozen_at)+', after the card had started ('+lockTime(e.starts_at)+'). The grades are shown but don’t go in the record.'}):null,
+      (item.replaces||[]).map(old=>h('p',{class:'tr-replaced'},'Re-locked with forecast '+(item.model?.forecast_revision||'—')+'. The earlier lock ('+lockTime(old.frozen_at)+
+        (old.forecast_revision?', forecast '+old.forecast_revision:'')+') is kept but not graded. ',
+        old.sha256?h('a',{href:'/published/picks.json?slug='+encodeURIComponent(old.slug),download:old.slug+'-picks.json',text:'Download it'}):null)),
       h('div',{class:'tr-rows'},
         h('div',{class:'tr-row head'},h('span',{text:'UPSET pick'}),h('span',{text:'Chance'}),h('span',{text:'Market'}),h('span',{text:'Result'})),
         ...item.picks.map(pickRow)),
       h('div',{class:'tr-foot',text:scored?'UPSET went '+scored+' on this card'+(s.market_bouts?'; the market went '+s.market_correct+'–'+(s.market_bouts-s.market_correct)+' on the '+s.market_bouts+' fights it priced':'')+
-        '. Log loss '+s.log_loss+(s.market_log_loss!=null?' vs market '+s.market_log_loss:'')+' (lower is better).'+
+        '. Log loss '+s.log_loss+(s.market_log_loss!=null?' vs market '+s.market_log_loss:'')+'.'+
         (s.with_market_bouts?' UPSET + market went '+s.with_market_correct+'–'+(s.with_market_bouts-s.with_market_correct)+', log loss '+s.with_market_log_loss+'.':'')+
         (s.line_moves?' After the lock, '+s.line_moves_toward_upset+' of '+s.line_moves+' lines moved toward UPSET.':'')
-        :'Picks are graded once official results are in. Market prices come from '+(item.market_source?.name||'—')+' as captured before the lock.'}));
+        :'Graded once results are official. Market prices: '+(item.market_source?.name||'—')+', saved before the lock.'}));
   }
   async function renderRecord({signal}){
     $('filters').hidden=true;
@@ -3948,14 +4081,11 @@ async function renderCorrections(){
     if(signal.aborted)return;
     const header=eventHeader('Track record','UPSET’s picks, locked before each card and graded after it.');
     if(!record){$('content').replaceChildren(header,h('p',{class:'card muted',text:'The track record is not available from this server yet. Restart UPSET to load it.'}));return;}
-    const latest=record.events.find(e=>!e.error);
     const tile=(value,label)=>h('div',{class:'tr-tile'},h('strong',{text:value}),h('span',{text:label}));
     const about=h('details',{class:'ut-about tr-about'},h('summary',{text:'How picks are locked and graded'}),
-      h('p',{text:'Picks are frozen before the first fight, and the exact time is shown. Each card’s file gets a SHA-256 fingerprint: '+
-        'download it and check, because changing a single digit changes the fingerprint.'}),
-      h('p',{text:(latest?.rules||'')+' Every miss stays on the page.'}),
-      h('p',{text:'The market column uses a saved pre-fight price with the bookmaker margin removed. UFC 335 uses the separately published December 12 DraftKings preview. '+
-        'It’s there to show where UPSET disagrees. Nothing here is betting advice.'}));
+      h('p',{text:'Picks are saved before the first fight with a fingerprint (SHA-256) that changes if a single digit does. A late card is shown but not counted. Every miss stays up.'}),
+      h('p',{text:'A pick is right when UPSET’s favorite wins. Draws, no contests and changed fights aren’t graded. Log loss scores the percentages: lower is better, and a coin flip is 0.693.'}),
+      h('p',{text:'Market prices are pre-fight odds with the bookmaker’s margin removed. UFC 335 uses DraftKings prices published December 12. Not betting advice.'}));
     function seasonPart(season){
       const s=season.summary,goal=season.minimum_priced_fights,open=!season.closed_on;
       const cards=record.events.filter(e=>e.season===season.season);
@@ -3970,7 +4100,9 @@ async function renderCorrections(){
         h('div',{class:'tr-season-head'},h('h2',{text:season.label}),h('span',{text:season.forecasts+(open?'':' · closed '+niceDate(season.closed_on))})),
         season.closed_reason?h('p',{text:season.closed_reason}):null,
         h('div',{class:'tr-tiles',style:'grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))'},graded),
-        season.rules?h('details',{class:'ut-about tr-about',open:s.graded?null:''},h('summary',{text:season.label+' rules, set before its first card'}),h('ul',null,season.rules.map(text=>h('li',{text})))):null),
+        season.rules?h('details',{class:'ut-about tr-about'},h('summary',{text:season.label+' rules, set before its first card'}),h('ul',null,season.rules.map(text=>h('li',{text})))):null),
+        ...(!season.late_cards||!season.summary_with_late?.graded?[]:[h('div',{class:'tr-missed'},h('b',{text:'One card doesn’t count'}),' · Its picks were published after it started. With it, the season was '+
+          season.summary_with_late.correct+'–'+(season.summary_with_late.graded-season.summary_with_late.correct)+', log loss '+season.summary_with_late.log_loss.toFixed(3)+'.')]),
         ...(season.missed_cards||[]).map(card=>h('div',{class:'tr-missed'},h('b',{text:card.name}),' · '+niceDate(card.date)+'. '+card.reason)),
         ...cards.map(eventCard)];
     }
@@ -3991,10 +4123,9 @@ async function renderCorrections(){
       const item=record?.events.find(e=>!e.error&&(e.slug===event.slug||(e.event.date===event.date&&e.event.name===event.name)));
       if(!item||state.view!=='event'||document.querySelector('.pk-banner'))return;
       const s=item.summary;
-      const text=s.graded?['UPSET went ',h('b',{text:s.correct+'–'+(s.graded-s.correct)}),' on this card with picks locked '+lockTime(item.frozen_at)+'.']
-        :[h('b',{text:'🔒 UPSET picks locked'}),' '+lockTime(item.frozen_at)+(item.model?.revision?' (forecast '+(item.model.forecast_revision||item.model.revision)+')':'')+
-          ' · fingerprint '+shortPrint(item.sha256)+'. Each fight shows the locked pick in green under today’s forecast bar'+
-          ((event.bouts||[]).find(b=>b.forecast?.revision)?' ('+event.bouts.find(b=>b.forecast?.revision).forecast.revision+')':'')+'. Only locked picks are graded.'];
+      const text=item.published_after_start?['UPSET’s picks for this card were published after it started, so they aren’t in the record.']
+        :s.graded?['UPSET went ',h('b',{text:s.correct+'–'+(s.graded-s.correct)}),' on this card. Picks locked '+lockTime(item.frozen_at)+'.']
+        :[h('b',{text:'🔒 UPSET picks locked'}),' '+lockTime(item.frozen_at)+(item.model?.revision?' (forecast '+(item.model.forecast_revision||item.model.revision)+')':'')+'. The locked pick is in green under today’s forecast.'];
       const banner=h('div',{class:'pk-banner'},h('span',null,...text),h('a',{href:viewerUrl('/record'),text:'See the track record →'}));
       const head=$('content').querySelector('.event-header');
       if(head)head.after(banner);else $('content').prepend(banner);
@@ -4163,7 +4294,7 @@ async function renderCorrections(){
     const data=recorded(r);
     return h('details',{class:'profile-evidence-details sk-method'},
       h('summary',{text:'How the grades work'}),
-      h('p',{text:'Grades run from 60 to 99. Around 80 is the middle of the comparison group.'+(d.grade_version>=2?' Limited evidence pulls a grade toward the middle.':'')}),
+      h('p',{text:'60 to 99, with 80 in the middle.'+(d.grade_version>=2?' Less evidence pulls a grade toward the middle.':'')}),
       h('dl',{class:'profile-evidence-list'},d.skills.flatMap(k=>[
         h('dt',{text:k.label}),h('dd',{text:k.about+'. '+(k.opportunities===0?'No observed opportunities.':'Estimated grade '+score(k.percentile)+' · approximate range '+score(k.low)+'–'+score(k.high)+'.')+powerEvidence(k.evidence)})
       ])),rawDetails(r,data));
@@ -4215,7 +4346,7 @@ async function renderCorrections(){
         gaps.length?h('ul',{class:'sk-edges'},gaps.map(g=>h('li',null,h('b',{text:last((g.delta>0?A:B).name)}),
           ' has the edge in '+g.label.toLowerCase()+' ('+Math.max(g.va,g.vb)+' to '+Math.min(g.va,g.vb)+').'))):
           h('p',{class:'sk-line',text:'The available stats leave the skill edges uncertain.'}),
-        h('p',{class:'sk-fine',text:'UPSET skill grades · 60–99. Edges are highlighted when the estimated ranges are apart.'})));
+        h('p',{class:'sk-fine',text:'Skill grades, 60–99.'})));
   }
   const currentCareer=()=>coversFullStatsArchive(state.before,state.window);
   const place=node=>{const c=$('content'),old=c.querySelector('.sk-card');if(old)old.remove();
@@ -4311,6 +4442,20 @@ a.rd-fight:hover{border-color:var(--accent)}
 .rd-table th:first-child{text-align:left}
 .rd-official .rd-strip{margin-top:8px}
 @media(max-width:980px){.rd-card{grid-template-columns:1fr}}
+.rd-card[hidden]{display:none}
+.rd-body{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(170px,1fr);gap:16px 24px;align-items:start;margin-top:14px}
+.rd-body .rd-tiles{grid-template-columns:1fr}
+.rd-chart .cap{font:600 10.5px/1.2 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--text-2);margin-bottom:12px}
+.rd-cols{display:flex;align-items:flex-end;gap:10px;max-width:520px}
+.rd-col{flex:1;display:grid;justify-items:center;gap:5px;min-width:0}
+.rd-col b{font:400 17px/1 var(--brand);color:var(--text)}
+.rd-col span{font:700 11px/1 var(--body);color:var(--text-2)}
+.rd-col small{font-size:10.5px;color:var(--muted);white-space:nowrap}
+.rd-bar{width:100%;max-width:64px;display:flex;align-items:flex-end;background:var(--line)}
+.rd-bar i{display:block;width:100%;background:var(--text-2)}
+.rd-col.thin{opacity:.5}
+.rd-key i.thrown{background:var(--line)}.rd-key i.landed{background:var(--text-2);border-color:var(--text-2)}
+@media(max-width:620px){.rd-body{grid-template-columns:1fr}}
 </style>
 <script id="refresh-round-profile-js">
 (()=>{
@@ -4319,40 +4464,38 @@ a.rd-fight:hover{border-color:var(--accent)}
     if(!cache.has(id))cache.set(id,fetch('/api/rounds?id='+encodeURIComponent(id)).then(r=>r.ok?r.json():null).catch(()=>null));
     return cache.get(id);
   }
-  const pair=(before,after)=>fmt(before,1)+' → '+fmt(after,1);
+  // Dec 28, 2026: split-half checks (outputs/round-check-2026-12-28) showed overall pace and wrestling share describe a
+  // fighter, while the round 1 to later change, pace when wrestled and pace after wrestling are mostly noise. Those are gone.
   function tiles(d){
-    const out=[];
-    function tile(label,value,sub,extra){
-      out.push(h('div',{class:'rd-tile'},h('div',{class:'cap',text:label}),h('div',{class:'big',text:value}),extra||null,h('div',{class:'sub',text:sub})));
+    const out=[],tile=(label,value,sub)=>out.push(h('div',{class:'rd-tile'},h('div',{class:'cap',text:label}),h('div',{class:'big',text:value}),h('div',{class:'sub',text:sub})));
+    const total=(d.pace||[]).reduce((n,p)=>n+p.minutes,0);
+    if(total>=10)tile('Strikes thrown / min',fmt(d.pace.reduce((n,p)=>n+p.thrown*p.minutes,0)/total,1),'Significant strike attempts across '+int(Math.round(total))+' minutes.');
+    if(d.rounds>=10&&d.wrestles_pct!=null){
+      const rank=d.percentiles?.wrestles;
+      tile('Rounds with grappling control',d.wrestles_pct+'%','Landed a takedown or held at least a minute of control.'+(rank==null?'':' More often than '+rank+'% of active UFC fighters.'));
     }
-    if(d.r1!=null&&d.later!=null){
-      const rows=d.pace.filter(r=>r.minutes>=1),max=Math.max(12,...rows.map(r=>r.thrown));
-      const bars=h('div',{class:'rd-bars','aria-hidden':'true'},rows.map(r=>h('span',{class:r.minutes<10?'thin':null,title:'R'+r.round+' · '+r.thrown+' attempts/min over '+r.minutes+' minutes'},
-        h('i',{style:'height:'+Math.max(2,Math.round(32*r.thrown/max))+'px'}),'R'+r.round)));
-      tile('Strikes thrown / min',pair(d.r1,d.later),'Significant attempts · round 1 → later rounds',bars);
-    }
-    if(d.wrestles_pct!=null)tile('Rounds with wrestling',d.wrestles_pct+'%','Rounds with a landed takedown or at least one minute of control by this fighter.');
-    if(d.wrestled)tile('Opponent wrestling',pair(d.wrestled.clean,d.wrestled.thrown),'Significant attempts/min without → with an opponent takedown or a minute of opponent control. '+fmt(d.wrestled.minutes,1)+' min in the second group.');
-    const w=d.wrestling_pace;
-    if(w&&w.before!=null&&w.after!=null)tile('Round after wrestling',pair(w.before,w.after),'Attempts/min in a round with two missed takedowns or 90 seconds of control → the following round. '+int(w.pairs)+' qualifying pairs of full rounds.');
-    return h('div',{class:'rd-tiles'},out);
+    return out.length?h('div',{class:'rd-tiles'},out):null;
+  }
+  function paceChart(d){
+    const rows=(d.pace||[]).filter(p=>p.minutes>=1);
+    if(rows.length<2)return null;
+    const max=Math.max(...rows.map(p=>p.thrown),1),thin=rows.some(p=>p.minutes<15);
+    return h('div',{class:'rd-chart'},
+      h('div',{class:'cap',text:'Significant strikes per minute, by round'}),
+      h('div',{class:'rd-cols'},rows.map(p=>h('div',{class:'rd-col'+(p.minutes<15?' thin':''),role:'img',
+        'aria-label':'Round '+p.round+': '+fmt(p.thrown,1)+' thrown and '+fmt(p.landed,1)+' landed per minute over '+fmt(p.minutes,0)+' minutes'},
+        h('b',{text:fmt(p.thrown,1)}),
+        h('div',{class:'rd-bar',style:'height:'+Math.max(3,Math.round(96*p.thrown/max))+'px'},h('i',{style:'height:'+(p.thrown?Math.min(100,Math.round(100*p.landed/p.thrown)):0)+'%'})),
+        h('span',{text:'R'+p.round}),h('small',{text:fmt(p.minutes,0)+' min'})))),
+      h('div',{class:'rd-key'},h('span',null,h('i',{class:'thrown'}),'Thrown'),h('span',null,h('i',{class:'landed'}),'Landed')),
+      h('p',{class:'sk-fine',text:'Later rounds include only the fights that got that far, so rounds are not a like-for-like cardio test.'+(thin?' Faded rounds have under 15 minutes of fighting.':'')}));
   }
   function pace(d){
-    const paceRows=d.pace||[];
-    const late=d.rounds>=10?d.percentiles?.late:null;
-    const headline=late>=90&&d.late_change>0?'Picks up the pace':late!=null&&late<=10&&d.late_change<0?'Fast starter':
-      d.rounds>=10&&d.percentiles?.wrestles>=90?'Takes it to the mat':'Round by round';
     return h('div',{class:'rd-pace'},
-      h('div',{class:'sk-eyebrow',text:'Recorded pace · '+d.rounds+' rounds'}),
-      h('h2',{class:'sk-type distressed',text:headline}),
+      h('div',{class:'sk-eyebrow',text:'Recorded pace · '+d.rounds+(d.rounds===1?' round':' rounds')}),
+      h('h2',{class:'sk-type distressed',text:d.rounds>=10&&d.percentiles?.wrestles>=90?'Takes it to the mat':'Round by round'}),
       d.rounds<10?h('p',{class:'sk-fine',text:'Small sample · '+d.rounds+' recorded '+(d.rounds===1?'round':'rounds')}):null,
-      d.late_change!=null?h('p',{class:'rd-line',text:'Significant strike attempts per minute '+(d.late_change===0?'were the same in round one and later rounds.':(d.late_change>0?'rose ':'fell ')+Math.abs(d.late_change)+'% from round one to later rounds.') }):null,
-      tiles(d),
-      paceRows.length?h('details',{class:'profile-evidence-details'},h('summary',{text:'Pace and minutes by round'}),
-        h('div',{class:'rd-table-wrap'},h('table',{class:'rd-table'},
-          h('thead',null,h('tr',null,['Round','Min observed','Attempts/min','Lands/min'].map(text=>h('th',{scope:'col',text})))),
-          h('tbody',null,paceRows.map(p=>h('tr',null,h('th',{scope:'row',text:'R'+p.round}),...[p.minutes,p.thrown,p.landed].map(v=>h('td',{text:fmt(v,1)}))))))),
-        h('p',{class:'sk-fine',text:'Each rate uses recorded fight time in that round. The archive lists round-specific rates from one observed minute.'})):null);
+      h('div',{class:'rd-body'},paceChart(d),tiles(d)));
   }
   function verified(f,uid){
     const c=OFFICIAL_SCORECARDS[f.fight_id]||cardsByPair.get(pairKey(f.date,uid,f.opponent_id));
@@ -4409,9 +4552,7 @@ a.rd-fight:hover{border-color:var(--accent)}
   function estimates(d){
     if(!d?.recent?.length)return null;
     return h('details',{class:'rd-model profile-evidence-details'},h('summary',{text:'View UPSET model estimates'}),
-      h('p',{class:'sk-fine',text:'These estimates use round statistics. '+(d.scoring?'In testing, the model picked the fight winner in '+d.scoring.picks_official_winner+'% of decisions and matched one judge’s count of rounds won '+d.scoring.same_count_as_judge+'% of the time. Neither figure measures agreement on individual rounds.':'Individual round accuracy has not been established.')}),
-      d.scoring?h('p',{class:'sk-fine',text:'Nov 19, 2026 score-sheet check · We refit the model with the reviewed bouts held out. Across the 18 selected bouts with matching round stats, it agreed with the judges’ majority on 43 of 47 rounds and with individual ballots on 125 of 141 judge scores.'}):null,
-      h('p',{class:'sk-fine',text:'Green favors this fighter. Red favors the opponent. Dashed boxes indicate a close estimate.'}),
+      h('p',{class:'sk-fine',text:'UPSET’s read of each round from the stats, not the judges’ scores.'+(d.scoring?' It picks the winner of '+d.scoring.picks_official_winner+'% of decisions.':'')+' Green: this fighter. Red: the opponent. Dashed: close.'}),
       h('div',{class:'rd-strip'},d.recent.map(f=>h('a',{class:'rd-fight',href:fightUrl(f.fight_id)},
         h('span',{class:'rd-name'},h('b',{text:f.opponent}),h('small',{text:niceDate(f.date)})),
         h('span',{class:'rd-boxes'},f.rounds.map((rr,i)=>estimateBox(rr,i+1)))))));
@@ -4419,16 +4560,16 @@ a.rd-fight:hover{border-color:var(--accent)}
   function officialPanel(r){
     const history=reviewedHistory(r);
     const fights=r.window?history.slice(0,r.window):history;
-    const rows=fights.map(f=>({fight:f,card:verified(f,r.id)}));
-    const reviewed=rows.filter(row=>row.card);
-    const votes=reviewed.flatMap(({card:c})=>c.judges[0].rounds.map((_,i)=>majority(c.judges,i,c.red===r.id?0:1)));
+    const rows=fights.map(f=>({fight:f,card:verified(f,r.id)})).filter(row=>row.card?.judges[0].rounds.length);
+    if(!rows.length)return null;
+    const votes=rows.flatMap(({card:c})=>c.judges[0].rounds.map((_,i)=>majority(c.judges,i,c.red===r.id?0:1)));
     const display=({fight,card})=>officialRow(fight,card,r.id);
     return h('div',{class:'rd-official'},
       h('h3',{class:'sk-eyebrow rd-score-title',text:'Official scorecards'}),
-      h('p',{class:'sk-fine',text:reviewed.length+' of '+fights.length+' fights with a verified sheet'+(votes.length?' · '+votes.filter(v=>v==='W').length+' of '+votes.length+' rounds won by majority.':'.')}),
-      reviewed.length?h('div',{class:'rd-key'},h('span',null,h('i',{class:'W'}),'Won'),h('span',null,h('i',{class:'L'}),'Lost'),h('span',{text:'Select a fight for each judge’s scores.'})):null,
+      h('p',{class:'sk-fine',text:'Real judges’ scores from '+rows.length+(rows.length===1?' fight':' fights')+' · '+votes.filter(v=>v==='W').length+' of '+votes.length+' rounds won by majority.'}),
+      h('div',{class:'rd-key'},h('span',null,h('i',{class:'W'}),'Won'),h('span',null,h('i',{class:'L'}),'Lost'),h('span',{text:'Select a fight for each judge’s scores.'})),
       h('div',{class:'rd-strip'},rows.slice(0,6).map(display)),
-      rows.length>6?h('details',{class:'profile-evidence-details'},h('summary',{text:'Show '+(rows.length-6)+' earlier fights'}),h('div',{class:'rd-strip'},rows.slice(6).map(display))):null);
+      rows.length>6?h('details',{class:'profile-evidence-details'},h('summary',{text:'Show '+(rows.length-6)+' earlier '+(rows.length===7?'fight':'fights')}),h('div',{class:'rd-strip'},rows.slice(6).map(display))):null);
   }
   const previousFight=renderFight;
   renderFight=function(fight){
@@ -4445,13 +4586,16 @@ a.rd-fight:hover{border-color:var(--accent)}
   renderFighter=function(r){
     previousFighter(r);
     if(!r.history.length&&!r.results_only_history?.length)return;
-    const panel=h('section',{class:'rd-card rd-official-only','aria-label':'Round by round and official scorecards'},officialPanel(r));
-    const content=$('content'),anchor=content.querySelector('.sk-card')||content.querySelector('.v5-forecast')||content.firstElementChild;
+    const official=officialPanel(r);
+    const panel=h('section',{class:'rd-card rd-official-only','aria-label':'Round by round and official scorecards',hidden:!official},official);
+    const content=$('content'),anchor=content.querySelector('.rounds-slot')||content.firstElementChild;
     anchor?anchor.after(panel):content.append(panel);
     if(!coversFullStatsArchive(r.before,r.window))return;
     load(r.id).then(d=>{
       if(!panel.isConnected||d?.status!=='available')return;
-      panel.classList.remove('rd-official-only');
+      if(!official&&!paceChart(d)&&!tiles(d))return;   // a single short round has nothing to show
+      panel.hidden=false;
+      panel.classList.toggle('rd-official-only',!official);
       panel.prepend(pace(d));
       const model=estimates(d);
       if(model)panel.firstElementChild.append(model);
@@ -4577,8 +4721,7 @@ a.pr-card:hover{border-color:var(--accent)}
   async function judges(){
     const d=await get('judges'),m=d.model;
     return [
-      h('p',{class:'in-lead'},'Every UFC decision since 2005 with round stats, read the way judges score. Each round shows how likely a judge was to give it to the winner, and the ',
-        h('b',{text:'robbery meter'}),' combines the rounds: how often the stats would have handed the decision to the fighter who lost. Judges’ cards are the official totals, winner first.'),
+      h('p',{class:'in-lead'},'Every UFC decision since 2005 with round stats. The ',h('b',{text:'robbery meter'}),' shows how often those stats would have given the fight to the loser.'),
       h('div',{class:'in-stats'},stat(d.decisions.toLocaleString(),'decisions read'),
         stat(pctTxt(d.stats_favored_loser/d.decisions),'where the stats favor the loser'),
         stat(pctTxt(d.split_stats_favored_loser/d.split_decisions),'of split decisions, same'),
@@ -4588,8 +4731,7 @@ a.pr-card:hover{border-color:var(--accent)}
       ...showMore(d.disputed.map(judgeRow),10),
       h('div',{class:'in-h',text:'Latest decisions with judges’ cards'}),
       ...showMore(d.latest.map(judgeRow),10),
-      h('p',{class:'in-fine',text:'Round calls are UPSET estimates, not the judges’ round scores: a model learned from '+m.trained_on.decisions.toLocaleString()+' decisions and '+m.trained_on.judge_cards+
-        ' judges’ cards that matches a judge’s round count '+pctTxt(m.same_count_as_judge)+' of the time (two real judges match each other '+pctTxt(m.two_real_judges_same_count)+'). It cannot see damage, so a meter near 100% means “the numbers say otherwise”, not proof of a bad call.'})];
+      h('p',{class:'in-fine',text:'Round calls are UPSET’s estimates, not the judges’ scores, and they can’t see damage. They match a judge’s round count '+pctTxt(m.same_count_as_judge)+' of the time; two judges match each other '+pctTxt(m.two_real_judges_same_count)+'.'})];
   }
 
   /* ---------- prospect watch ---------- */
@@ -4604,15 +4746,15 @@ a.pr-card:hover{border-color:var(--accent)}
   async function prospects(){
     const d=await get('prospects'),hs=d.history,big=hs.prospect_big_favorite,all=hs.prospect_vs_veteran;
     return [
-      h('p',{class:'in-lead'},'Unbeaten fighters early in their UFC run. Upsets like Bilal Hasan’s stick in the memory, but history leans the other way: since 2015, young unbeaten prospects the betting market made ',
-        h('b',{text:'75%+ favorites against UFC veterans won '+pctTxt(big.won)}),' of '+big.bouts+' fights, against the '+pctTxt(big.market_said)+' the odds implied.'),
+      h('p',{class:'in-lead'},'Unbeaten fighters early in their UFC run. The hype is usually real: since 2015, prospects priced at ',
+        h('b',{text:'75% or better against veterans won '+pctTxt(big.won)}),' of '+big.bouts+' fights. The odds implied '+pctTxt(big.market_said)+'.'),
       h('div',{class:'in-stats'},stat(String(d.fighters.length),'prospects right now'),
         stat(pctTxt(all.won),'prospects vs veterans won, since 2015 ('+all.bouts+')'),
         stat(pctTxt(big.won),'when the market made them 75%+ favorites'),
         stat(pctTxt(big.upset_52_said),'what UPSET gave them in those fights')),
       h('div',{class:'in-h',text:'Prospect watch · ranked by UPSET rating'}),
       h('div',{class:'pr-grid'},d.fighters.map(prospectCard)),
-      h('p',{class:'in-fine',text:d.definition+' Prospects in the history numbers: two or fewer UFC fights, unbeaten, 29 or younger, against fighters with six or more UFC fights. Ratings for one- and two-fight fighters are provisional.'})];
+      h('p',{class:'in-fine',text:d.definition+' The history covers unbeaten fighters 29 or younger with two or fewer UFC fights, against opponents with six or more.'})];
   }
 
   /* ---------- age curves ---------- */
@@ -4653,9 +4795,9 @@ a.pr-card:hover{border-color:var(--accent)}
       chips.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.name===name)));
       const legend=()=>ref?h('div',{class:'ag-legend'},h('span',null,h('i'),name==='Women'?'Women’s divisions':name),h('span',null,h('i',{class:'ref'}),'All divisions')):null;
       holder.replaceChildren(h('div',{class:'ag-grid'},
-        h('div',{class:'ag-card'},h('h3',{text:'Win rate by age'}),h('p',{text:'How often a fighter of this age won · '+div.fights.reduce((a,b)=>a+b,0).toLocaleString()+' fighter appearances since 2005'}),
+        h('div',{class:'ag-card'},h('h3',{text:'Win rate by age'}),h('p',{text:'Based on '+div.fights.reduce((a,b)=>a+b,0).toLocaleString()+' fighter appearances since 2005'}),
           chart(d.buckets,div.win_rate,div.fights,ref&&ref.win_rate,'All divisions','Won'),legend()),
-        h('div',{class:'ag-card'},h('h3',{text:'The older fighter, by age gap'}),h('p',{text:'How often the older of the two won, by how many years older'}),
+        h('div',{class:'ag-card'},h('h3',{text:'The older fighter, by age gap'}),h('p',{text:'How often the older of the two won'}),
           chart(d.gap_buckets,div.older_win_rate,div.gap_fights,ref&&ref.older_win_rate,'All divisions','Older fighter won'),legend())));
     }
     d.divisions.forEach(x=>chips.append(h('button',{type:'button','data-name':x.name,text:x.name==='All'?'All divisions':x.name==='Women'?'Women’s divisions':x.name,onclick:()=>draw(x.name)})));
@@ -4664,11 +4806,11 @@ a.pr-card:hover{border-color:var(--accent)}
     try{older=(await get('prospects')).history.older_38_plus;}catch{}
     return [
       h('p',{class:'in-lead'},'Fighters peak young in the UFC: under-24s win ',h('b',{text:pctTxt(all.win_rate[0])}),' of the time and fighters 38 and up win ',h('b',{text:pctTxt(all.win_rate[all.win_rate.length-1])}),
-        '. The bigger the age gap, the worse the older fighter does. Pick a division to compare it with the whole UFC.'),
+        '. The bigger the age gap, the worse the older fighter does.'),
       older?h('div',{class:'in-stats'},stat(pctTxt(older.won_when_priced),'fighters 38+ actually won (since 2015)'),stat(pctTxt(older.market_said),'what the betting market gave them'),
         stat(pctTxt(older.upset_52_said),'what UPSET gave them')):null,
       chips,holder,
-      h('p',{class:'in-fine',text:'Hollow points have fewer than 40 fights behind them. Only fighters good enough to keep their UFC spot reach 38, so the old end of the curve flatters age; the gap chart, which compares two fighters in the same fight, is the fairer view.'})];
+      h('p',{class:'in-fine',text:'Hollow points have under 40 fights. Only the best are still around at 38, so the age-gap chart is the fairer view.'})];
   }
 
   async function renderInsights({parts,signal}){
