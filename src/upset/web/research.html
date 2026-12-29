@@ -119,12 +119,6 @@ main.loading{opacity:.45}
 .section-title h3{margin:0;font:400 19px/1.15 var(--brand);text-transform:uppercase;letter-spacing:.02em}
 .section-title small{color:var(--muted);font-size:12px;text-align:right}
 .spacer{height:18px}
-.compare-more{border:1px solid var(--line-soft);background:var(--surface)}
-.compare-more>summary{cursor:pointer;padding:16px 18px;color:var(--text-2);font-size:13px}
-.compare-more>summary strong{color:var(--text);font:700 18px/1.2 var(--display);letter-spacing:.04em;text-transform:uppercase;margin:0 10px 0 6px}
-.compare-more[open]>summary{border-bottom:1px solid var(--line-soft)}
-.compare-more-body{padding:18px}
-@media(max-width:640px){.compare-more>summary span{display:block;margin:6px 0 0 20px}.compare-more-body{padding:12px 10px}}
 .power-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .power-stat{min-width:0;border-left:2px solid var(--line);padding-left:12px}
 .power-stat .lbl{font-size:13px;color:var(--text-2)}
@@ -1084,7 +1078,6 @@ function matchupContext(A,B){
           ' ('+opposition.rated_fights+' of '+opposition.fights+' fights).'}));
     })));
 }
-let compareMoreOpen=false;   // stays open while the stats window or the fighters change
 function renderCompare(res){
   const [A,B]=res.fighters,c=$('content');
   const range=timelineRange(A.history,B.history);
@@ -1092,10 +1085,8 @@ function renderCompare(res){
     h('section',{class:'card faceoff'},corner(A,'red'),h('div',{class:'bigvs'},h('span',{class:'distressed',text:'VS'})),corner(B,'blue')),
     ...(state.meta?.share_routes?[matchupShare(A,B)]:[]),
     ...(FEATURED_EVENT.fighters.every(name=>[A.name,B.name].includes(name))?[fightWeekContext()]:[]));
-  // Forecast and skill clash go in above. Then the numbers side by side, their shared history, and the rest folded.
-  const more=h('details',{class:'compare-more',open:compareMoreOpen?'':null},
-    h('summary',null,h('strong',{text:'More stats'}),h('span',{text:'Power, strike maps, how fights end, fight by fight'})),h('div',{class:'compare-more-body'}));
-  const fillMore=()=>{if(more.lastChild.childElementCount)return;more.lastChild.append(...[
+  // Forecast and skill clash go in above. Then the numbers side by side, their shared history, and everything else.
+  const more=[
     h('div',{class:'grid g2'},[A,B].map(r=>h('div',null,h('p',{class:'comparison-name',text:r.name}),powerDurability(r)))),
     h('div',{class:'spacer'}),
     h('div',{class:'grid g2'},[A,B].map((r,i)=>h('section',{class:'card'},h('div',{class:'section-title'},h('h3',null,h('span',{style:`display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:10px;vertical-align:3px;background:var(--${i?'blue':'red'})`}),r.name),h('small',{text:'Strike map'})),r.metrics.bouts?strikeMap(r.metrics,i?'var(--blue)':'var(--red)'):h('p',{class:'muted',text:'No fights in window.'})))),
@@ -1103,9 +1094,7 @@ function renderCompare(res){
     h('div',{class:'grid g2'},[A,B].map((r,i)=>h('section',{class:'card'},h('div',{class:'section-title'},h('h3',null,h('span',{style:`display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:10px;vertical-align:3px;background:var(--${i?'blue':'red'})`}),r.name),h('small',{text:'How fights end'})),methods(r.metrics)))),
     h('div',{class:'spacer'}),
     ...[A,B].map((r,i)=>h('section',{class:'card',style:'margin-bottom:18px'},h('div',{class:'section-title'},h('h3',null,h('span',{style:`display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:10px;vertical-align:3px;background:var(--${i?'blue':'red'})`}),r.name+' · fight by fight'),h('small',{text:'Sig. strike differential per minute, last '+Math.min(innerWidth<700?10:20,r.history.length)})),timeline(r.history,range))),
-    h('p',{class:'muted',style:'font-size:13px',text:'Raw stats, not adjusted for opponents.'})]);};
-  more.addEventListener('toggle',()=>{compareMoreOpen=more.open;if(more.open)fillMore();});
-  if(compareMoreOpen)fillMore();
+    h('p',{class:'muted',style:'font-size:13px',text:'Raw stats, not adjusted for opponents.'})];
   const meetings=previousMeetingSection(res);
   c.replaceChildren(...[
     windowNoteCompare(A,B),
@@ -1119,7 +1108,7 @@ function renderCompare(res){
     h('div',{class:'spacer'}),
     commonOpponentSection(res),
     h('div',{class:'spacer'}),
-    more,
+    ...more,
     provenance([A,B])].filter(Boolean));
   fitMatchupNames();
 }

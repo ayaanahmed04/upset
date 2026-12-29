@@ -10,7 +10,10 @@ from upset.data import ufcalendar_fill as F
 
 KEY = "ufcalendar_private_test_key_123"
 DATABASE = F.DATABASE
-UFC335 = json.loads(Path("data/mappings/ufc_335_official_results.json").read_text())
+SOURCE = Path("data/mappings/ufc_335_official_results.json")
+if not SOURCE.exists():
+    pytest.skip("needs the reviewed UFC 335 stats, which aren't in the public copy", allow_module_level=True)
+UFC335 = json.loads(SOURCE.read_text())
 
 
 class Answer:

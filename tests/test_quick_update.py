@@ -3,11 +3,14 @@ import sqlite3
 from contextlib import closing
 from pathlib import Path
 
+import pytest
+
 from upset.data import quick_update as Q
 
 DATABASE = Path("data/processed/research_2026_11_10_reviewed_v3/upset.sqlite")
 REGISTRY = Path("data/processed/cito_current_2026_11_10_reviewed_v3/fighter_registry.json")
 CARD = Path("data/raw/cito_current/ufc-fight-night-august-29-2026")
+needs_card = pytest.mark.skipif(not CARD.exists() or not DATABASE.exists(), reason="needs the saved card and the local database")
 
 
 def saved(name):
@@ -21,6 +24,7 @@ def test_slugs_and_card_filter():
     assert not Q.is_ufc_card({"title": "Dana White's Contender Series 2026: Week 3"})
 
 
+@needs_card
 def test_results_from_a_saved_card_match_the_database():
     event, bouts = saved("event.json"), saved("bouts.json")
     with closing(sqlite3.connect(DATABASE)) as db:
@@ -44,6 +48,7 @@ def test_results_from_a_saved_card_match_the_database():
     assert agree == len(card["bouts"])
 
 
+@needs_card
 def test_schedule_from_a_card_puts_the_main_event_first():
     event, bouts = saved("event.json"), saved("bouts.json")
     with closing(sqlite3.connect(DATABASE)) as db:
