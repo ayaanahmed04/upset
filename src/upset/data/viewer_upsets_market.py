@@ -123,12 +123,48 @@ def reviewed_market_entries(historical, reviews):
     return out
 
 
-def add_market_upsets(index, db, snapshot, market, estimate, extra=()):
+def published_prices(db, market, review):
+    """Published closing odds for upsets the odds archive misses, and for a few where its one line was far off.
+
+    Returns ({fight id: entry}, ids listed but not counted). Only upsets were looked up for the missing fights, so
+    counting them would inflate the share of fights that end in an upset.
+    """
+    entries, uncounted = {}, set()
+    for row in review["fights"]:
+        fid, (win, lose) = row["fight_id"], row["moneyline"]
+        found = db.execute("SELECT payload FROM fights WHERE id=?", (fid,)).fetchone()
+        bout = found and reviewed_bout(json.loads(found[0]), fid)
+        names = bout and [_name(f["name"]) for f in bout["fighters"]]
+        if not bout or bout["date"] != row["date"] or set(names) != {_name(row["winner"]), _name(row["loser"])} \
+                or bout["fighters"][names.index(_name(row["winner"]))]["id"] != bout["winner_id"]:
+            raise ValueError(f"Published odds don't match the reviewed fight: {row['winner']} vs {row['loser']}.")
+        if ("replaces" in row) != (fid in market):
+            if fid in market:
+                continue                                   # the archive has a price now, so keep that one
+            raise ValueError(f"No archived line to replace: {row['winner']} vs {row['loser']}.")
+        flip = names[0] != _name(row["winner"])
+        lines = [lose, win] if flip else [win, lose]
+        odds = [1 + (n / 100 if n > 0 else 100 / -n) for n in lines]
+        chance = fair(*odds)
+        if chance is None or any(type(n) is not int or abs(n) < 100 for n in lines):
+            raise ValueError(f"Invalid published odds: {row['winner']} vs {row['loser']}.")
+        entries[fid] = {"fighter_ids": [f["id"] for f in bout["fighters"]], "probability_a": chance,
+                        "american": [f"{n:+d}" for n in lines], "books": 1, "date": bout["date"],
+                        "basis": row["book"], "source_url": row["source"]}
+        if fid not in market:
+            uncounted.add(fid)
+    return entries, uncounted
+
+
+def add_market_upsets(index, db, snapshot, market, estimate, extra=(), published=None):
     """Adds index["market"]: lists and counts for the market-based tracker. `extra` adds results-only bouts
-    (see results_only_entries)."""
+    (see results_only_entries), `published` reviewed prices (see published_prices)."""
     eligible, upsets = {}, []
     market = dict(market)
-    extra_bouts, extra_forecast = {}, {}
+    extra_bouts, extra_forecast, uncounted = {}, {}, set()
+    if published:
+        prices, uncounted = published_prices(db, market, published)
+        market.update(prices)
     for item in extra:
         market[item["id"]] = item["market"]
         extra_bouts[item["id"]] = item["bout"]
@@ -156,7 +192,8 @@ def add_market_upsets(index, db, snapshot, market, estimate, extra=()):
             if bout.get("winner_id") is None:
                 continue
             won = ids_.index(bout["winner_id"])
-        eligible[fid] = entry
+        if fid not in uncounted:
+            eligible[fid] = entry
         chance = entry["probability_a"] if won == 0 else 1 - entry["probability_a"]
         if chance >= UPSET_LINE:
             continue
@@ -195,7 +232,8 @@ def add_market_upsets(index, db, snapshot, market, estimate, extra=()):
                 uid = entry["fighter_ids"][0 if p_a < .5 else 1]
                 if uid is not None:
                     chances[uid] = chances.get(uid, 0) + 1
-    for upset in upsets:
+    counted = [u for u in upsets if u["id"] not in uncounted]
+    for upset in counted:
         if upset["winner"]["id"] is not None and recent_since and upset["date"] >= recent_since:
             wins.setdefault(upset["winner"]["id"], []).append(upset)
     repeat = [{"fighter": rows[0]["winner"], "wins": len(rows), "opportunities": chances.get(uid, len(rows)),
@@ -204,10 +242,10 @@ def add_market_upsets(index, db, snapshot, market, estimate, extra=()):
               for uid, rows in wins.items() if len(rows) > 1]
     repeat.sort(key=lambda row: (-row["wins"], row["opportunities"], row["fighter"]["name"]))
     index["market"] = {
-        "first": min((u["date"] for u in upsets), default=None), "latest": latest, "recent_since": recent_since,
-        "decided_bouts": len(eligible), "upsets": len(upsets), "upset_line": UPSET_LINE,
-        "upset_saw_it": sum(u["upset_saw_it"] for u in upsets),
-        "with_upset_forecast": sum(u["upset_chance"] is not None for u in upsets),
+        "first": min((u["date"] for u in counted), default=None), "latest": latest, "recent_since": recent_since,
+        "decided_bouts": len(eligible), "upsets": len(counted), "listed": len(upsets), "upset_line": UPSET_LINE,
+        "upset_saw_it": sum(u["upset_saw_it"] for u in counted),
+        "with_upset_forecast": sum(u["upset_chance"] is not None for u in counted),
         "shocks": shocks[:LIST_LIMIT], "latest_upsets": upsets[:LIST_LIMIT],
         "title_upsets": [u for u in upsets if u["title"]],
         "saw_it": sorted((u for u in upsets if u["upset_saw_it"]), key=lambda u: (u["market_chance"], u["date"]))[:LIST_LIMIT],
@@ -215,6 +253,6 @@ def add_market_upsets(index, db, snapshot, market, estimate, extra=()):
         "repeat_winners": repeat[:8],
         "recent_shock": min((u for u in upsets if recent_since and u["date"] >= recent_since),
                             key=lambda u: u["market_chance"], default=None),
-        "source": "UFC Betting Odds Daily, saved pre-fight lines, and reviewed sportsbook previews. "
+        "source": "UFC Betting Odds Daily, saved pre-fight lines, reviewed sportsbook previews and published closing odds. "
                   "The bookmaker margin is removed in each case."}
     return index

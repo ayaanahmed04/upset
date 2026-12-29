@@ -1,10 +1,10 @@
 {
- "historical_results": "data/processed/official_results_2026_12_13_v1",
- "updated_at": "2026-12-13T22:56:07.512529+00:00",
- "note": "UFC 335 reviewed results, profile statistics, forecast grades and Dallas schedule.",
+ "historical_results": "data/processed/official_results_2026_12_29_v1",
+ "updated_at": "2026-12-29T03:09:18.141744+00:00",
+ "note": "December 5 and UFC 335 fight stats corrected to their final numbers; December 5 rounds added. Results, ratings and picks unchanged.",
  "rating_snapshot": "data/processed/overall_rating_v5_1_interim_2026_12_13_v1",
  "insights": "data/published/insights/insights_2026_12_13_v2",
- "round_profiles": "data/published/rounds/rounds_2026_12_13_v1",
+ "round_profiles": "data/published/rounds/rounds_2026_12_28_v1",
  "skill_profiles": "data/published/skills/skills_2026_12_13_v1.json",
- "forecast_v6": "data/processed/forecast_v6_2026_12_28_v1"
+ "forecast_v6": "data/processed/forecast_v6_2026_12_28_v2"
 }

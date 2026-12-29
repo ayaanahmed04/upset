@@ -1,0 +1,393 @@
+{
+ "note": "Published prices for upsets with no saved odds, and three where two or more outlets agree the one archived line was far off. Upset Tracker only: never an input to a rating or forecast.",
+ "reviewed_on": "2026-12-28",
+ "fights": [
+  {
+   "fight_id": "kaggle_ufc_1994_2026:9f60dd19c5705d45",
+   "date": "2007-04-07",
+   "winner": "Matt Serra",
+   "loser": "Georges St-Pierre",
+   "moneyline": [
+    850,
+    -1300
+   ],
+   "book": "published closing odds",
+   "source": "https://mixedmartialarts.com/editorial/10-biggest-upsets-in-ufc-history-by-the-odds/"
+  },
+  {
+   "fight_id": "kaggle_ufc_1994_2026:08af25ef4252b138",
+   "date": "2015-11-14",
+   "winner": "Holly Holm",
+   "loser": "Ronda Rousey",
+   "moneyline": [
+    830,
+    -1400
+   ],
+   "book": "published closing odds",
+   "source": "https://mixedmartialarts.com/editorial/10-biggest-upsets-in-ufc-history-by-the-odds/",
+   "replaces": "one archived sportsbook line (+525)"
+  },
+  {
+   "fight_id": "kaggle_ufc_1994_2026:37a6fc5e69a7932d",
+   "date": "2020-08-22",
+   "winner": "Shana Dobson",
+   "loser": "Mariya Agapova",
+   "moneyline": [
+    950,
+    -1400
+   ],
+   "book": "MMA Junkie closing odds",
+   "source": "https://sports.yahoo.com/defying-odds-10-biggest-mma-140029590.html",
+   "replaces": "one archived sportsbook line (+750)"
+  },
+  {
+   "fight_id": "kaggle_ufc_1994_2026:0ac5fc42ba039211",
+   "date": "2023-02-11",
+   "winner": "Elves Brener",
+   "loser": "Zubaira Tukhugov",
+   "moneyline": [
+    470,
+    -625
+   ],
+   "book": "MMA Junkie closing odds",
+   "source": "https://ca.sports.yahoo.com/news/defying-odds-10-biggest-mma-214501968.html"
+  },
+  {
+   "fight_id": "kaggle_ufc_1994_2026:a69afe4a88c0ca12",
+   "date": "2023-03-04",
+   "winner": "Alexa Grasso",
+   "loser": "Valentina Shevchenko",
+   "moneyline": [
+    575,
+    -900
+   ],
+   "book": "MMA Junkie closing odds",
+   "source": "https://ca.sports.yahoo.com/news/defying-odds-10-biggest-mma-214501968.html",
+   "replaces": "one archived sportsbook line (+450)"
+  },
+  {
+   "fight_id": "kaggle_ufc_1994_2026:454265014520a3f8",
+   "date": "2023-07-01",
+   "winner": "Elves Brener",
+   "loser": "Guram Kutateladze",
+   "moneyline": [
+    475,
+    -670
+   ],
+   "book": "MMA Junkie closing odds",
+   "source": "https://ca.sports.yahoo.com/news/defying-odds-10-biggest-mma-214501968.html"
+  },
+  {
+   "fight_id": "kaggle_ufc_1994_2026:03c1865919daeaa4",
+   "date": "2025-01-11",
+   "winner": "Christian Rodriguez",
+   "loser": "Austin Bashi",
+   "moneyline": [
+    215,
+    -270
+   ],
+   "book": "MMA Junkie closing odds",
+   "source": "https://inkl.com/news/ufc-upset-winners-2025-complete-list"
+  },
+  {
+   "fight_id": "kaggle_ufc_1994_2026:32cc31b76b32ade1",
+   "date": "2025-01-11",
+   "winner": "Punahele Soriano",
+   "loser": "Uros Medic",
+   "moneyline": [
+    180,
+    -225
+   ],
+   "book": "MMA Junkie closing odds",
+   "source": "https://inkl.com/news/ufc-upset-winners-2025-complete-list"
+  },
+  {
+   "fight_id": "kaggle_ufc_1994_2026:817cd15077a9419e",
+   "date": "2025-01-11",
+   "winner": "Bruno Lopes",
+   "loser": "Magomed Gadzhiyasulov",
+   "moneyline": [
+    215,
+    -275
+   ],
+   "book": "MMA Junkie closing odds",
+   "source": "https://inkl.com/news/ufc-upset-winners-2025-complete-list"
+  },
+  {
+   "fight_id": "kaggle_ufc_1994_2026:8a3281b0d7c168af",
+   "date": "2025-01-11",
+   "winner": "Felipe Bunes",
+   "loser": "Jose Johnson",
+   "moneyline": [
+    150,
+    -180
+   ],
+   "book": "MMA Junkie closing odds",
+   "source": "https://inkl.com/news/ufc-upset-winners-2025-complete-list"
+  },
+  {
+   "fight_id": "kaggle_ufc_1994_2026:f46308108eb9261a",
+   "date": "2025-01-11",
+   "winner": "Mackenzie Dern",
+   "loser": "Amanda Ribas",
+   "moneyline": [
+    160,
+    -190
+   ],
+   "book": "MMA Junkie closing odds",
+   "source": "https://inkl.com/news/ufc-upset-winners-2025-complete-list"
+  },
+  {
+   "fight_id": "kaggle_ufc_1994_2026:340fcdcabc49f142",
+   "date": "2025-01-18",
+   "winner": "Ailin Perez",
+   "loser": "Karol Rosa",
+   "moneyline": [
+    205,
+    -250
+   ],
+   "book": "MMA Junkie closing odds",
+   "source": "https://inkl.com/news/ufc-upset-winners-2025-complete-list"
+  },
+  {
+   "fight_id": "kaggle_ufc_1994_2026:d14f98b24691d082",
+   "date": "2025-01-18",
+   "winner": "Raoni Barcelos",
+   "loser": "Payton Talbott",
+   "moneyline": [
+    750,
+    -1200
+   ],
+   "book": "MMA Junkie closing odds",
+   "source": "https://inkl.com/news/ufc-upset-winners-2025-complete-list"
+  },
+  {
+   "fight_id": "kaggle_ufc_1994_2026:e5e3d396a9b1c5ae",
+   "date": "2025-01-18",
+   "winner": "Muin Gafurov",
+   "loser": "Rinya Nakamura",
+   "moneyline": [
+    490,
+    -675
+   ],
+   "book": "MMA Junkie closing odds",
+   "source": "https://inkl.com/news/ufc-upset-winners-2025-complete-list"
+  },
+  {
+   "fight_id": "kaggle_ufc_1994_2026:f39941b3743bf18c",
+   "date": "2025-01-18",
+   "winner": "Merab Dvalishvili",
+   "loser": "Umar Nurmagomedov",
+   "moneyline": [
+    225,
+    -280
+   ],
+   "book": "MMA Junkie closing odds",
+   "source": "https://inkl.com/news/ufc-upset-winners-2025-complete-list"
+  },
+  {
+   "fight_id": "kaggle_ufc_1994_2026:426e7a3de68117b0",
+   "date": "2025-02-01",
+   "winner": "Michael Page",
+   "loser": "Shara Magomedov",
+   "moneyline": [
+    180,
+    -220
+   ],
+   "book": "MMA Junkie closing odds",
+   "source": "https://inkl.com/news/ufc-upset-winners-2025-complete-list"
+  },
+  {
+   "fight_id": "kaggle_ufc_1994_2026:70b8dca3addcf4de",
+   "date": "2025-02-01",
+   "winner": "Vinicius Oliveira",
+   "loser": "Said Nurmagomedov",
+   "moneyline": [
+    180,
+    -220
+   ],
+   "book": "MMA Junkie closing odds",
+   "source": "https://inkl.com/news/ufc-upset-winners-2025-complete-list"
+  },
+  {
+   "fight_id": "kaggle_ufc_1994_2026:85e79748b75eb30e",
+   "date": "2025-02-01",
+   "winner": "Nassourdine Imavov",
+   "loser": "Israel Adesanya",
+   "moneyline": [
+    140,
+    -170
+   ],
+   "book": "MMA Junkie closing odds",
+   "source": "https://inkl.com/news/ufc-upset-winners-2025-complete-list"
+  },
+  {
+   "fight_id": "kaggle_ufc_1994_2026:1f70a4516a70abf2",
+   "date": "2025-02-08",
+   "winner": "Rongzhu",
+   "loser": "Kody Steele",
+   "moneyline": [
+    270,
+    -340
+   ],
+   "book": "MMA Junkie closing odds",
+   "source": "https://inkl.com/news/ufc-upset-winners-2025-complete-list"
+  },
+  {
+   "fight_id": "kaggle_ufc_1994_2026:8bc8bb0021337de7",
+   "date": "2025-02-08",
+   "winner": "Jonathan Micallef",
+   "loser": "Kevin Jousset",
+   "moneyline": [
+    170,
+    -210
+   ],
+   "book": "MMA Junkie closing odds",
+   "source": "https://inkl.com/news/ufc-upset-winners-2025-complete-list"
+  },
+  {
+   "fight_id": "kaggle_ufc_1994_2026:365e2d891b98b86d",
+   "date": "2025-02-15",
+   "winner": "Jared Cannonier",
+   "loser": "Gregory Rodrigues",
+   "moneyline": [
+    210,
+    -260
+   ],
+   "book": "MMA Junkie closing odds",
+   "source": "https://inkl.com/news/ufc-upset-winners-2025-complete-list"
+  },
+  {
+   "fight_id": "kaggle_ufc_1994_2026:875b249ebe45a66b",
+   "date": "2025-02-15",
+   "winner": "Andre Petroski",
+   "loser": "Rodolfo Vieira",
+   "moneyline": [
+    230,
+    -285
+   ],
+   "book": "MMA Junkie closing odds",
+   "source": "https://inkl.com/news/ufc-upset-winners-2025-complete-list"
+  },
+  {
+   "fight_id": "kaggle_ufc_1994_2026:ce1436a9b58902a7",
+   "date": "2025-02-15",
+   "winner": "Nazim Sadykhov",
+   "loser": "Ismael Bonfim",
+   "moneyline": [
+    185,
+    -225
+   ],
+   "book": "MMA Junkie closing odds",
+   "source": "https://inkl.com/news/ufc-upset-winners-2025-complete-list"
+  },
+  {
+   "fight_id": "kaggle_ufc_1994_2026:08763e87e10b9709",
+   "date": "2025-02-22",
+   "winner": "Ion Cutelaba",
+   "loser": "Ibo Aslan",
+   "moneyline": [
+    180,
+    -220
+   ],
+   "book": "MMA Junkie closing odds",
+   "source": "https://inkl.com/news/ufc-upset-winners-2025-complete-list"
+  },
+  {
+   "fight_id": "kaggle_ufc_1994_2026:19c8092496e94b85",
+   "date": "2025-02-22",
+   "winner": "Rob Font",
+   "loser": "Jean Matsumoto",
+   "moneyline": [
+    170,
+    -205
+   ],
+   "book": "MMA Junkie closing odds",
+   "source": "https://inkl.com/news/ufc-upset-winners-2025-complete-list"
+  },
+  {
+   "fight_id": "kaggle_ufc_1994_2026:bc6d70ab959dce70",
+   "date": "2025-02-22",
+   "winner": "Ricky Simon",
+   "loser": "Javid Basharat",
+   "moneyline": [
+    210,
+    -265
+   ],
+   "book": "MMA Junkie closing odds",
+   "source": "https://inkl.com/news/ufc-upset-winners-2025-complete-list"
+  },
+  {
+   "fight_id": "kaggle_ufc_1994_2026:061990783b9bdb36",
+   "date": "2025-03-01",
+   "winner": "Nasrat Haqparast",
+   "loser": "Esteban Ribovics",
+   "moneyline": [
+    210,
+    -265
+   ],
+   "book": "MMA Junkie closing odds",
+   "source": "https://inkl.com/news/ufc-upset-winners-2025-complete-list"
+  },
+  {
+   "fight_id": "kaggle_ufc_1994_2026:0dfdc94c1da32e20",
+   "date": "2025-03-01",
+   "winner": "Hyder Amil",
+   "loser": "William Gomis",
+   "moneyline": [
+    180,
+    -220
+   ],
+   "book": "MMA Junkie closing odds",
+   "source": "https://inkl.com/news/ufc-upset-winners-2025-complete-list"
+  },
+  {
+   "fight_id": "kaggle_ufc_1994_2026:d6c3b730dc9f21a5",
+   "date": "2025-03-01",
+   "winner": "Sam Patterson",
+   "loser": "Danny Barlow",
+   "moneyline": [
+    185,
+    -225
+   ],
+   "book": "MMA Junkie closing odds",
+   "source": "https://inkl.com/news/ufc-upset-winners-2025-complete-list"
+  },
+  {
+   "fight_id": "kaggle_ufc_1994_2026:96c2f85b46e98e91",
+   "date": "2025-03-08",
+   "winner": "Ozzy Diaz",
+   "loser": "Djorden Santos",
+   "moneyline": [
+    165,
+    -200
+   ],
+   "book": "MMA Junkie closing odds",
+   "source": "https://inkl.com/news/ufc-upset-winners-2025-complete-list"
+  },
+  {
+   "fight_id": "kaggle_ufc_1994_2026:c83133ee114945ed",
+   "date": "2025-03-15",
+   "winner": "Chidi Njokuani",
+   "loser": "Elizeu Zaleski dos Santos",
+   "moneyline": [
+    170,
+    -210
+   ],
+   "book": "MMA Junkie closing odds",
+   "source": "https://inkl.com/news/ufc-upset-winners-2025-complete-list"
+  },
+  {
+   "fight_id": "cito:13221",
+   "date": "2026-10-24",
+   "winner": "Colby Thicknesse",
+   "loser": "Asaf Chopurov",
+   "moneyline": [
+    440,
+    -600
+   ],
+   "book": "DraftKings fight-day odds",
+   "source": "https://www.dotw.app/ufc-upsets/2026"
+  }
+ ]
+}

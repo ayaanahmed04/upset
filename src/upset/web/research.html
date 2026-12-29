@@ -1031,15 +1031,12 @@ function taleOfTape(A,B){
     pro.some(Boolean)?totRow('Pro MMA record',null,null,{fmtA:sourcedRecord(pro[0]),fmtB:sourcedRecord(pro[1]),
       note:'Reviewed '+niceDate((pro[0]||pro[1]).as_of)}):null,
     totRow('Last 5',null,null,{fmtA:h('span',{style:'display:inline-flex'},formStrip(reviewedHistory(A),5)),fmtB:h('span',{style:'display:inline-flex'},formStrip(reviewedHistory(B),5))}),
-    totRow('Streak',null,null,{fmtA:streakText(A.summary.streak),fmtB:streakText(B.summary.streak)}),
     totRow('Age',A.summary.age,B.summary.age),
     totRow('Height',pa.height_inches,pb.height_inches,{better:higher,fmtA:feet(pa.height_inches)||'—',fmtB:feet(pb.height_inches)||'—',note:diff(pa.height_inches,pb.height_inches,'in')}),
     totRow('Reach',pa.reach_inches,pb.reach_inches,{better:higher,fmtA:pa.reach_inches!=null?pa.reach_inches+'″':'—',fmtB:pb.reach_inches!=null?pb.reach_inches+'″':'—',note:diff(pa.reach_inches,pb.reach_inches,'in')}),
     totRow('Weight class',null,null,{fmtA:weightText(A.summary.division,pa.weight_lbs),fmtB:weightText(B.summary.division,pb.weight_lbs),
       note:A.summary.division&&B.summary.division&&A.summary.division!==B.summary.division?'Last fought at '+A.summary.division+' / '+B.summary.division:null}),
     totRow('Stance',pa.stance,pb.stance),
-    totRow('Last division',A.summary.division,B.summary.division),
-    totRow('Reviewed UFC results',A.summary.reviewed_results??A.available_bouts,B.summary.reviewed_results??B.available_bouts),
     totRow('Title fights',A.summary.title_bouts,B.summary.title_bouts),
     totRow('Last fight',null,null,{fmtA:ago(A.summary.last_bout,state.before)||'—',fmtB:ago(B.summary.last_bout,state.before)||'—'}));
 }
@@ -1050,10 +1047,14 @@ function duel(A,B){
     if(m.group!==group){group=m.group;box.append(h('div',{class:'group-label',text:group}));}
     const a=A.metrics[m.key],b=B.metrics[m.key];
     const edge=shortSample||a==null||b==null||a===b?0:((m.lower?a<b:a>b)?1:-1);
+    // The label already says "/ min" or "accuracy", so only odd units stay. Bars compare the two; signed stats get none.
+    const unit=()=>/(\/ (15 )?min|accuracy|defense)$/i.test(m.label)&&!/control/i.test(m.label)?null:h('small',{class:'u',text:m.unit});
+    const top=Math.max(a,b),bars=a==null||b==null||a<0||b<0||!top||/differen/i.test(m.label)?null:
+      h('div',{class:'dbars','aria-hidden':'true'},h('div',{class:'a'},h('i',{style:'width:'+100*a/top+'%'})),h('div',{class:'b'},h('i',{style:'width:'+100*b/top+'%'})));
     const row=h('div',{class:'drow'},
-      h('div',{class:'vc l'},h('span',{class:'v'+(edge>0?' edge':'')},edge>0?h('span',{class:'edge-mark',style:'border-right:7px solid var(--red);margin-right:6px'}):null,m.f(a)),h('small',{class:'u',text:m.unit})),
-      h('div',{class:'mid'},h('div',{class:'name',text:m.label})),
-      h('div',{class:'vc'},h('span',{class:'v'+(edge<0?' edge':'')},m.f(b),edge<0?h('span',{class:'edge-mark',style:'border-left:7px solid var(--blue);margin-left:6px'}):null),h('small',{class:'u',text:m.unit})));
+      h('div',{class:'vc l'},h('span',{class:'v'+(edge>0?' edge':'')},edge>0?h('span',{class:'edge-mark',style:'border-right:7px solid var(--red);margin-right:6px'}):null,m.f(a)),unit()),
+      h('div',{class:'mid'},h('div',{class:'name',text:m.label}),bars),
+      h('div',{class:'vc'},h('span',{class:'v'+(edge<0?' edge':'')},m.f(b),edge<0?h('span',{class:'edge-mark',style:'border-left:7px solid var(--blue);margin-left:6px'}):null),unit()));
     box.append(row);
   }
   return box;
@@ -1109,10 +1110,9 @@ function renderCompare(res){
   c.replaceChildren(...[
     windowNoteCompare(A,B),
     h('div',{class:'grid g2 comparison-lead'},
-      h('section',{class:'card'},h('div',{class:'section-title'},h('h3',{text:'Tale of the tape'}),h('small',{text:'Profile snapshot · age at cutoff'})),taleOfTape(A,B)),
-      h('section',{class:'card'},h('div',{class:'section-title'},h('h3',{text:'Head to head'}),h('small',{text:'Same cutoff, same window'})),
+      h('section',{class:'card'},h('div',{class:'section-title'},h('h3',{text:'Tale of the tape'})),taleOfTape(A,B)),
+      h('section',{class:'card'},h('div',{class:'section-title'},h('h3',{text:'Head to head'})),
         h('div',{class:'key'},h('span',null,h('i',{style:'background:var(--red)'}),A.name),h('span',null,B.name,h('i',{style:'background:var(--blue)'}))),
-        h('p',{class:'meta-line',style:'margin:6px 0 8px',text:'Arrows mark the better number.'}),
         duel(A,B))),
     matchupContext(A,B),
     meetings,
@@ -2289,8 +2289,8 @@ function renderUpsetsMarket(data){
     [[sortBar,sort],[filterBar,filter]].forEach(([bar,on])=>bar.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===on))));
     const base=filter===1?m.title_upsets:(sort?m.shocks:m.latest_upsets);
     const bouts=[...base].sort(sorts[sort][1]),byDate=sort===0;
-    const total=[m.upsets,m.title_upsets.length][filter];
-    scope.textContent=total>bouts.length?'The '+bouts.length+(sort?' biggest':' most recent')+' of '+int(total):'All '+int(total);
+    const total=[m.listed||m.upsets,m.title_upsets.length][filter];
+    scope.textContent=total>bouts.length?'The '+bouts.length+(sort?' biggest':' most recent')+' of '+int(total)+' with known odds':'All '+int(total);
     list.replaceChildren(...(bouts.length?utRows(bouts.slice(0,PAGE),byDate):[h('p',{class:'muted',text:'No upsets match.'})]));
     more.hidden=bouts.length<=PAGE;
     more.textContent='Show '+(bouts.length-PAGE)+' more';
@@ -3237,31 +3237,44 @@ function v5ForecastPanel(res){
   if(f.status!=='available')return h('section',{class:'card v5-forecast'},h('div',{class:'v5-fc-head'},h('span',{class:'rating-label',text:'UPSET FORECAST'})),h('p',{text:f.message}));
   const fav=f.favorite==null?null:[A,B][f.favorite],ra=A.rating,rb=B.rating;
   const disagree=fav&&isV5(ra)&&isV5(rb)&&ra.score!==rb.score&&((ra.score>rb.score)!==(f.favorite===0));
-  const m=f.market_check,rec=f.record||{};
-  return h('section',{class:'card v5-forecast'},
-    h('div',{class:'v5-fc-head'},h('span',{class:'rating-label',text:'UPSET FORECAST'+(f.revision?' '+f.revision:'')}),h('small',{text:fav?fav.name+' favored · '+f.odds:'Pick ’em'})),
-    h('div',{class:'v5-fc-names'},h('b',{text:A.name}),h('b',{text:B.name})),
-    v5ForecastBar(f),
+  const m=f.market_check,rec=f.record||{},pa=Math.round(100*f.probabilities[0]);
+  // Everything that explains the number starts folded. Uncertain forecasts still say so in two words.
+  const why=h('div',{class:'fc-why',id:'fc-why',hidden:true},
     disagree?h('p',{class:'v5-fc-note',text:'The ratings ('+ra.score+' vs '+rb.score+') lean the other way. '+
       (f.with_market||f.factors?.steps?'The forecast also weighs age, size and past odds.':f.factors?'The forecast also weighs age and odds from earlier fights.':'Ratings must respect who beat whom; the forecast only predicts the next fight.')}):null,
     f.provisional?h('p',{class:'v5-fc-note',text:'Less certain: under four UFC fights for at least one fighter.'}):null,
     f.stale?h('p',{class:'v5-fc-note',text:'Less certain: over two years off for at least one fighter.'}):null,
+    f.division_note?h('p',{class:'v5-fc-note',text:f.division_note}):null,
     v5FactorsNote(f,A,B),
     v6MarketLine(f,A,B),
-    roundMatchupPanel(f,[A,B],null),
-    f.division_note?h('p',{class:'v5-fc-note',text:f.division_note}):null,
     f.market_disagreement&&f.market?h('p',{class:'v5-fc-note',text:'Bettors favor '+(f.market.probabilities[0]>.5?A:B).name.split(' ').slice(-1)[0]+' ('+
       Math.round(100*Math.max(...f.market.probabilities))+'%). When they disagree with UPSET by this much, they’ve been right '+
       Math.round(100*f.market_disagreement.market_right_rate)+'% of the time.'}):null,
+    roundMatchupPanel(f,[A,B],null),
     h('p',{class:'v5-fine',text:'UPSET’s favorite has won '+pct1(rec.since_2019?.accuracy)+' of '+int(rec.since_2019?.bouts)+' UFC fights since 2019.'+
       (m?' On the '+int(m.bouts)+' with saved odds, betting favorites won '+pct1(m.market.accuracy)+' and UPSET’s '+pct1(m.v5_forecast.accuracy)+'.':'')+' Not betting advice.'}));
+  const toggle=h('button',{type:'button',class:'fc-toggle','aria-expanded':'false','aria-controls':'fc-why','aria-label':'Why this forecast',title:'Why this forecast',onclick:()=>{
+    const open=why.hidden;why.hidden=!open;toggle.setAttribute('aria-expanded',String(open));
+    toggle.title=open?'Hide':'Why this forecast';toggle.setAttribute('aria-label',toggle.title);}});
+  toggle.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true"><path class="oct" d="M15 2h18l13 13v18L33 46H15L2 33V15z"/><g class="q"><path d="M18.5 18.5a5.6 5.6 0 1 1 8.3 4.9c-1.9 1-2.8 2-2.8 4.1"/><path d="M24 33v.2"/></g><path class="x" d="M17 17l14 14M31 17 17 31"/></svg>';
+  const unsure=f.provisional||f.stale||f.division_note;
+  return h('section',{class:'card v5-forecast fc-card','aria-label':'UPSET forecast'},
+    h('div',{class:'fc-line'},
+      h('div',{class:'fc-num a'+(f.favorite===0?' fav':'')},h('b',{text:pa+'%'}),h('small',{text:A.name})),
+      h('div',{class:'fc-mid'},
+        h('span',{class:'rating-label',text:'UPSET FORECAST'+(f.revision?' '+f.revision:'')}),
+        v5ForecastBar(f),
+        h('div',{class:'fc-under'},h('strong',{text:fav?fav.name.split(' ').slice(-1)[0]+' favored':'Pick ’em'}),fav?h('span',{text:f.odds}):null,
+          unsure?h('span',{class:'fc-unsure',text:'Less certain'}):null)),
+      h('div',{class:'fc-num b'+(f.favorite===1?' fav':'')},h('b',{text:100-pa+'%'}),h('small',{text:B.name}))),
+    toggle,why);
 }
 (function(){
   const previousCompare=renderCompare;
   renderCompare=function(res){
     previousCompare(res);
-    const panel=v5ForecastPanel(res);
-    if(panel)$('content').prepend(panel);
+    const panel=v5ForecastPanel(res),face=document.querySelector('#intro .faceoff');
+    if(panel)face?face.after(panel):$('content').prepend(panel);
   };
 })();
 </script>
@@ -4351,6 +4364,7 @@ async function renderCorrections(){
   }
   const currentCareer=()=>coversFullStatsArchive(state.before,state.window);
   const place=node=>{const c=$('content'),old=c.querySelector('.sk-card');if(old)old.remove();
+    if(state.view==='compare'&&!c.querySelector('.v5-forecast')){c.prepend(node);return;}   // the forecast sits under the fighters there
     const anchor=c.querySelector('.v5-forecast')||c.firstElementChild;anchor?anchor.after(node):c.append(node);};
   const previousFighter=renderFighter;
   renderFighter=function(r){
@@ -4831,4 +4845,105 @@ a.pr-card:hover{border-color:var(--accent)}
 })();
 </script>
 <!-- UPSET REFRESH END: insights -->
+<!-- UPSET REFRESH START: compare-page (fighters cut out over their corner colours, forecast under them, share icons, bars in Head to head). Delete through the matching END line to go back to the plain face-off. -->
+<style id="refresh-compare-page">
+.faceoff.fx{position:relative;isolation:isolate;grid-template-columns:minmax(0,1fr) 132px minmax(0,1fr);gap:0;align-items:stretch;padding:0;min-height:286px;border-bottom:0;
+  background:radial-gradient(58% 125% at 10% 100%,rgba(230,57,70,.62),transparent 64%),radial-gradient(58% 125% at 90% 100%,rgba(58,134,255,.6),transparent 64%),#0b0a0c}
+.faceoff.fx::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;background:repeating-linear-gradient(56deg,transparent 0 17px,rgba(255,255,255,.05) 17px 18px),repeating-linear-gradient(-56deg,transparent 0 17px,rgba(255,255,255,.05) 17px 18px);-webkit-mask:linear-gradient(#000,transparent 92%);mask:linear-gradient(#000,transparent 92%)}
+.faceoff.fx::after{content:"";position:absolute;inset:0;z-index:-1;background:url(/assets/grunge.jpg) center/cover;mix-blend-mode:overlay;opacity:.3}
+.fx .corner{align-items:stretch;gap:0}
+.fx .rating-portrait-wrap,.fx.faceoff .corner .rating-portrait-wrap{align-self:flex-end;padding:0;margin:0}
+.fx .corner .portrait{width:clamp(210px,23vw,268px);height:clamp(210px,23vw,268px);background:none;border:0;box-shadow:none;overflow:visible;align-self:flex-end}
+.fx .corner .portrait img{object-fit:contain;object-position:bottom;filter:drop-shadow(0 0 26px rgba(0,0,0,.65))}
+.fx .corner.blue .portrait img{transform:scaleX(-1)}
+.fx .corner .champion-portrait{width:auto;position:relative;gap:0;align-self:flex-end}
+.fx .corner .champion-belts,.fx .corner.blue .champion-belts{position:absolute;left:12%;right:12%;bottom:4px;width:auto;transform:none;z-index:1}
+.faceoff.fx .corner .rating-portrait-wrap>.rating-badge-compact{right:-20px;left:auto;bottom:18px;width:62px;height:62px;z-index:2}
+.faceoff.fx .corner.blue .rating-portrait-wrap>.rating-badge-compact{left:-20px;right:auto}
+.fx .corner-info{align-self:start;padding:38px 0 22px 26px}
+.fx .corner.blue .corner-info{padding:38px 26px 22px 0}
+.fx .badge{font-size:11px;letter-spacing:.03em;line-height:1.25;padding:5px 8px}
+.fx .corner .fname{min-height:0;margin:10px 0 12px;font-size:clamp(26px,3vw,42px);line-height:1.02}
+.fx .bigvs{display:grid;align-content:start;padding-top:62px;justify-items:center;gap:20px;align-self:stretch;font-size:62px}
+.fx .matchup-share{display:grid;grid-template-columns:auto auto;justify-content:center;gap:8px;margin:0;font:500 12px/1.3 var(--body)}
+.fx .matchup-share .btn{display:grid;place-items:center;width:42px;min-width:0;height:42px;min-height:0;padding:0;border-color:rgba(255,255,255,.2);background:rgba(0,0,0,.45)}
+.fx .matchup-share .btn:hover{border-color:#fff;background:#000}
+.fx .matchup-share svg{width:19px;height:19px}
+.fx .matchup-share .share-url,.fx .matchup-share [role=status]{grid-column:1/-1;text-align:center;max-width:132px}
+.fx .matchup-share [role=status]:empty{display:none}
+
+.v5-forecast.fc-card{position:relative;margin:0 0 34px;padding:16px 22px 30px;border-top:1px solid rgba(255,255,255,.12);background:linear-gradient(90deg,rgba(230,57,70,.17),transparent 30% 70%,rgba(58,134,255,.17)),#121114}
+.fc-line{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;align-items:center}
+.fc-num b{display:block;font:400 clamp(38px,5vw,60px)/1 var(--brand);opacity:.62}.fc-num.fav b{opacity:1}
+.fc-num.a b{color:#ff6b76}.fc-num.b b{color:#6ea6ff}.fc-num small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.fc-mid{display:grid;gap:10px;justify-items:center;min-width:0}
+.fc-mid .v5-fc-bar{width:100%;height:16px;gap:4px;transform:skewX(-18deg)}
+.fc-mid .v5-fc-bar b{display:none}.fc-mid .v5-fc-bar span{min-width:0;padding:0;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.fc-under{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 12px;font-size:14px;color:var(--text-2)}
+.fc-under strong{text-align:center;color:var(--text);font:400 17px/1.1 var(--brand);text-transform:uppercase}
+.fc-unsure{display:inline-flex;align-items:center;gap:6px;color:#f2c14e}.fc-unsure::before{content:"";width:7px;height:7px;background:#f2c14e;transform:rotate(45deg)}
+.fc-toggle{position:absolute;left:50%;bottom:-23px;width:46px;height:46px;margin-left:-23px;padding:0;border:0;background:none;color:var(--text);cursor:pointer}
+.fc-toggle svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.fc-toggle .oct{fill:#141216;stroke:#4a4650;stroke-width:2;transition:fill .18s,stroke .18s}
+.fc-toggle:hover .oct{fill:var(--accent);stroke:var(--accent)}.fc-toggle:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.fc-toggle .x{opacity:0;transform:rotate(-90deg);transform-origin:center;transition:.2s}.fc-toggle .q{transition:.2s;transform-origin:center}
+.fc-toggle[aria-expanded=true] .x{opacity:1;transform:none}.fc-toggle[aria-expanded=true] .q{opacity:0;transform:scale(.3)}
+.fc-why{margin-top:16px;padding-top:4px;border-top:1px solid var(--line-soft);animation:fc-open .25s ease-out}
+@keyframes fc-open{from{opacity:0;transform:translateY(-8px)}}
+
+.dbars{display:grid;grid-template-columns:1fr 1fr;gap:4px;height:5px}
+.dbars div{display:flex;background:rgba(255,255,255,.06)}.dbars .a{justify-content:flex-end}
+.dbars i{display:block;height:100%;background:var(--red)}.dbars .b i{background:var(--blue)}
+.comparison-lead .drow{grid-template-columns:88px 1fr 88px;padding:11px 0}
+.comparison-lead{align-items:stretch}.comparison-lead .card{position:relative}
+.comparison-lead .card::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:3px;background:linear-gradient(90deg,var(--red),transparent 42% 58%,var(--blue))}
+.comparison-lead .card:first-child{display:flex;flex-direction:column}.comparison-lead .tot{flex:1;grid-auto-rows:minmax(min-content,1fr)}
+.comparison-lead .duel{margin-top:16px}
+
+@media(max-width:1000px){
+  .faceoff.fx{grid-template-columns:minmax(0,1fr) 84px minmax(0,1fr)}
+  .fx .corner,.fx .corner.blue{flex-direction:column-reverse;justify-content:flex-start;align-items:center;text-align:center}
+  .fx .corner-info,.fx .corner.blue .corner-info{align-self:stretch;flex:none;padding:18px 6px 8px}
+  .fx .corner .badges,.fx .corner.blue .badges{align-items:center}
+  .fx .rating-portrait-wrap,.fx.faceoff .corner .rating-portrait-wrap,.fx .corner .champion-portrait{align-self:center;margin-top:auto}
+  .fx .bigvs{align-content:start;padding-top:44px;font-size:36px;gap:14px}
+}
+@media(max-width:700px){
+  .faceoff.fx{grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr);min-height:0}
+  .fx .corner .portrait{width:min(41vw,190px);height:min(41vw,190px)}
+  .fx .corner .fname{font-size:24px;margin:8px 0}.fx .corner .rec{font-size:15px}.fx .corner-label{font-size:10.5px;letter-spacing:.08em}
+  .fx .badge{font-size:9.5px;letter-spacing:.04em;padding:5px 6px;white-space:normal}
+  .fx .bigvs{padding-top:52px;font-size:21px}
+  .fx .matchup-share{grid-template-columns:auto}.fx .matchup-share .btn{width:40px;height:40px}.fx .matchup-share [role=status]{font-size:10px}
+  .faceoff.fx .corner .rating-portrait-wrap>.rating-badge-compact{width:46px;height:46px;right:-2px;bottom:8px}.faceoff.fx .corner.blue .rating-portrait-wrap>.rating-badge-compact{left:-2px;right:auto}
+  .v5-forecast.fc-card{padding:14px 14px 30px}.fc-line{gap:12px}.fc-num b{font-size:32px}.fc-under strong{font-size:15px}
+  .comparison-lead .drow{grid-template-columns:66px 1fr 66px;gap:8px}
+}
+@media(prefers-reduced-motion:reduce){.fc-why{animation:none}.fc-mid .v5-fc-bar span{transition:none}}
+</style>
+<script id="refresh-compare-page-js">
+(()=>{
+  const icon=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
+  const ICONS=[icon('<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.600"/><path d="M14 10a4.500 4.500 0 0 0-6.400 0l-3.200 3.200a4.500 4.500 0 0 0 6.400 6.400L12 18.400"/>'),icon('<path d="M12 4v11M7.500 11l4.500 4.500 4.500-4.500M4.500 20h15"/>')];
+  const previousCompare=renderCompare;
+  renderCompare=function(res){
+    previousCompare(res);
+    const face=document.querySelector('#intro .faceoff'),share=document.querySelector('#intro .matchup-share');
+    if(!face)return;
+    face.classList.add('fx');
+    // The small portraits have their black background cut away; fall back to the full one.
+    face.querySelectorAll('.portrait img').forEach(img=>{
+      const full=img.getAttribute('src'),failed=img.onerror;
+      if(!/^\/media\/[^/?]+$/.test(full))return;
+      img.onerror=()=>{img.onerror=failed;img.src=full;img.style.mixBlendMode='lighten';};img.loading='eager';img.src=full.replace('/media/','/thumb/');
+    });
+    if(share){
+      share.querySelectorAll('.btn').forEach((b,i)=>{const label=b.textContent;b.innerHTML=ICONS[i]||'';b.title=label;b.setAttribute('aria-label',label);});
+      face.querySelector('.bigvs').append(share);
+    }
+    fitMatchupNames();
+  };
+})();
+</script>
+<!-- UPSET REFRESH END: compare-page -->
 </body></html>

@@ -1233,7 +1233,8 @@ def main():
                                     position = [f["id"] for f in pick["fighters"]].index(ids[0])
                                     entry["forecast_a"] = pick["probabilities"][position]
                             by_bout = {entry["id"]: entry for entry in extra + reviewed}
-                            add_market_upsets(UPSET_INDEX, db, RATING_SNAPSHOT, MARKET_ODDS, estimate, by_bout.values())
+                            published = json.loads(files("upset").joinpath("web/upset_prices_reviewed.json").read_text())
+                            add_market_upsets(UPSET_INDEX, db, RATING_SNAPSHOT, MARKET_ODDS, estimate, by_bout.values(), published)
                     else:
                         UPSET_INDEX = build_upset_index(db, args.database, RATING_SNAPSHOT, upcoming)
         if args.market_archive is not None and MARKET_ODDS and getattr(RATING_SNAPSHOT, "forecast_adjustment", None):
