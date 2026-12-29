@@ -5,4 +5,6 @@ set -euo pipefail
 cd "$(cd -- "$(dirname -- "$0")" && pwd)"
 print "Updating UPSET: results, picks, next card, odds..."
 .venv/bin/python -m upset.data.quick_update "$@"
+# Cito's Free plan forgets a card after 30 days, so keep its full stats now.
+.venv/bin/python -m upset.data.save_card_stats || print "Card stats were not saved. Run this again within 30 days of the card."
 print "\nRestart UPSET to see the changes (close its window, then open Start UPSET.command)."

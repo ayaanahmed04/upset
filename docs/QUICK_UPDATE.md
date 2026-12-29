@@ -10,6 +10,14 @@ What it does: official results for new cards, graded locked picks, the next card
 odds archive, and `data/published/current.json`, which Start UPSET.command reads. Details and limits are in
 the docstring of `src/upset/data/quick_update.py`. Everything it downloads is kept in `data/raw/quick_update/<date>/`.
 
+It also saves Cito's full stats for each recent card in `data/raw/cito_cards/`. Cito's Free plan forgets a card after 30
+days, so run the update within a month of every card.
+
+**Missing stats.** If a card's results file says `"stats": "pending"`, double-click **Get missing stats.command**. It fills
+the gap from UFCalendar's free API (100 requests a month, key in `.env` as `UFCALENDAR_API_KEY`; it asks for the key the first
+time). It first compares two UFC 335 fights with the reviewed numbers and stops under 97% agreement. The result is a new
+folder, `data/processed/ufcalendar_stats_<date>_vN/`, to review before it replaces anything in `data/mappings/`.
+
 What it does not do: fight statistics, round data, ratings and forecasts still come from the reviewed Cito
 refresh (`scripts/run_cito_current_refresh.sh`), because new fighters need an identity check first. Run that
 every few cards; until then new cards show official results without stats.
