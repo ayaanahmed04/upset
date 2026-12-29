@@ -7,10 +7,12 @@ import sqlite3
 from contextlib import closing
 from datetime import UTC, date, datetime
 from difflib import get_close_matches
+from functools import lru_cache
 from html import escape
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importlib.resources import files
 from ipaddress import IPv4Address
+from itertools import product
 from pathlib import Path
 from urllib.parse import parse_qs, quote, unquote, urlencode, urlsplit
 
@@ -58,6 +60,14 @@ def search(db, query, before=None):
     aliases = {("bobby", "green"): ("king", "green"),
                ("bones",): ("jon", "jones"),
                ("gsp",): ("georges", "st", "pierre"),
+               ("oliviera",): ("oliveira",),            # otherwise it finds only Olivier Aubin-Mercier
+               ("izzy",): ("israel", "adesanya"),
+               ("stylebender",): ("israel", "adesanya"),
+               ("dc",): ("daniel", "cormier"),
+               ("ddp",): ("dricus", "plessis"),
+               ("volk",): ("alexander", "volkanovski"),
+               ("aljo",): ("aljamain", "sterling"),
+               ("rampage",): ("quinton", "jackson"),
                ("do", "bronx"): ("charles", "oliveira"),
                ("valesca", "machado"): ("tina", "black"),
                ("gable", "stevenson"): ("gable", "steveson"),
@@ -91,6 +101,13 @@ def search(db, query, before=None):
         close = set(get_close_matches(terms[0], [_name(r["name"].split()[0]) for r in candidates],
                                       n=3, cutoff=.8))
         matches = [r for r in candidates if _name(r["name"].split()[0]) in close]
+    # Last resort for a misspelling: try the closest real words in fighters' names.
+    if not matches:
+        words = {_name(word) for (name,) in db.execute("SELECT name FROM fighters") for word in name.split()}
+        options = [[term] if term in words else get_close_matches(term, words, n=3, cutoff=.84) if len(term) >= 5 else []
+                   for term in terms]
+        found = {r["id"]: r for needles in product(*options) for r in lookup(needles)}
+        matches = sorted(found.values(), key=lambda r: (-r["bouts"], r["name"], r["id"]))[:25]
     results = []
     for r in matches:
         cutoff_clause = " AND event_date<?" if before is not None else ""
@@ -887,6 +904,26 @@ def share_parameters(query):
     return day, window
 
 
+@lru_cache(maxsize=1200)
+def thumbnail(name):
+    """A small portrait with its black background cut away. The originals are about 900 KB each, too heavy for cards."""
+    from io import BytesIO
+
+    import numpy as np
+    from PIL import Image
+    from scipy.ndimage import label
+    with Image.open(ROSTER["media_dir"] / name) as image:
+        small = image.convert("RGBA")
+        small.thumbnail((400, 400), Image.Resampling.BOX)
+    pixels = np.array(small)
+    regions, _ = label(pixels[..., :3].max(axis=2) <= 14)
+    outside = set(regions[0]) | set(regions[:, 0]) | set(regions[:, -1])         # only black that touches the edge
+    pixels[np.isin(regions, [r for r in outside if r]), 3] = 0
+    out = BytesIO()
+    Image.fromarray(pixels).save(out, "WEBP", quality=90)
+    return out.getvalue()
+
+
 def portrait_path(report):
     url = (report.get("roster") or {}).get("image_url")
     if ROSTER and isinstance(url, str) and url.startswith("/media/"):
@@ -976,6 +1013,11 @@ def handler(database, design="broadcast"):
                         raise KeyError(name)
                     body = (ROSTER["media_dir"] / name).read_bytes()
                     content_type = {"png": "image/png", "webp": "image/webp"}.get(name.rsplit(".", 1)[1].lower(), "image/jpeg")
+                elif path.startswith("/thumb/"):
+                    name = path.removeprefix("/thumb/")
+                    if not ROSTER or not IMAGE_NAME.match(name):
+                        raise KeyError(name)
+                    body, content_type = thumbnail(name), "image/webp"
                 elif path == "/published/picks.json":
                     body = picks_file(PUBLISHED_PICKS, parse_qs(target.query).get("slug", [""])[0])
                     content_type = "application/json; charset=utf-8"
@@ -1005,7 +1047,7 @@ def handler(database, design="broadcast"):
                     raise KeyError("Page not found.")
             except (KeyError, FileNotFoundError):
                 status = 404
-                if path.startswith(("/api/", "/web/", "/assets/", "/media/", "/share/")):
+                if path.startswith(("/api/", "/web/", "/assets/", "/media/", "/thumb/", "/share/")):
                     body, content_type = b'{"error":"Not found"}', "application/json"
                 else:
                     body = (b'<!doctype html><html lang="en"><meta charset="utf-8">'
@@ -1023,7 +1065,7 @@ def handler(database, design="broadcast"):
             self.send_response(status)
             self.send_header("Content-Type", content_type)
             self.send_header("Content-Length", str(len(body)))
-            self.send_header("Cache-Control", "no-store")
+            self.send_header("Cache-Control", "max-age=86400" if status == 200 and path.startswith("/thumb/") else "no-store")
             self.send_header("X-Content-Type-Options", "nosniff")
             self.end_headers()
             try:

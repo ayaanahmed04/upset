@@ -87,6 +87,8 @@ def test_build_readonly_query_and_reuse_preserve_inputs(tmp_path):
         assert len(search(db, "Alex Silva")) == 2
         assert len(search(db, "Silva Aléx")) == 2
         assert search(db, "%' OR 1=1 --") == []
+        assert len(search(db, "Silvva")) == len(search(db, "alex Silvva")) == 2     # a misspelled last name
+        assert search(db, "Silvva Zzz") == search(db, "zzzzzz") == []
         with pytest.raises(sqlite3.OperationalError, match="readonly"):
             db.execute("DELETE FROM fighters")
 
