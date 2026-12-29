@@ -5,7 +5,7 @@ unsuccessful paired-context study and before this candidate is run on the
 full historical files. This is a single exploratory development experiment,
 implemented on `feature/opponent-adjusted-performance` and stacked on PR #18.
 The expected improvement was a hypothesis; the full-data Mac run is complete.
-In the second test environment, Ruff and all **346 tests plus 16 subtests** pass.
+In a second test environment, Ruff and all **346 tests plus 16 subtests** pass.
 Tests cover known arithmetic, opponent-specific expectations, same-date
 isolation, corruption caught by an independent audit, swap symmetry,
 validation-label isolation and the full pinned-export chain. On the Mac, Ruff
@@ -197,8 +197,7 @@ judge live performance.
 
 ## Run on the Mac
 
-These are Terminal commands.
-They use the accepted processed data already in the local repo's
+These are Terminal commands. They use the accepted processed data already in the local repo's
 ignored `data/` directory:
 
 ```bash

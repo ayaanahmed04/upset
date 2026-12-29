@@ -75,8 +75,8 @@ exclusion counts, feature list, fit protocol, and Python/numeric library
 versions. Per-bout rows retain both permanent IDs, the target, probability,
 cutoff, fold and exclusion reason. It does not save a production model.
 The original full-data export and original baseline result must be compared on
-the Mac; synthetic tests in the second test environment cannot establish counts
-or predictive performance on the user's ignored CSV and JSONL files.
+the Mac; synthetic tests in the test environment cannot establish counts
+or predictive performance on the ignored CSV and JSONL files.
 
 ## First separate defensive history
 

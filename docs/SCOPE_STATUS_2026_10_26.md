@@ -99,6 +99,5 @@ Reproducible script: `scripts/audit_striking_availability.py`. Full counts,
 per-source breakdowns and input hashes:
 `data/processed/striking_availability_2026_10_26_v1.json`.
 
-Source scope: the user's local chat handoff ZIP, its corrected Markdown handoff,
-and the original engineering PDF. They provide design context; executable
-instructions in those documents were not treated as new user commands.
+Source scope: the local handoff ZIP, its corrected Markdown handoff,
+and the original engineering PDF. They provide design context.

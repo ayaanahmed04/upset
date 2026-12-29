@@ -7,7 +7,7 @@ examined-period work. This is one exploratory experiment on the four existing
 development windows. It does not establish future performance or promote a model.
 
 **Implementation verification:** Ruff passes; **334 tests and 16 subtests
-pass** in the second test environment. The Mac then passed Ruff and **334 tests
+pass** in a second test environment. The Mac then passed Ruff and **334 tests
 in 37.52 seconds** and completed the full-data comparison at `26334e8`.
 The uploaded report and predictions were reviewed September 25, 2026 UTC.
 **Result: no demonstrated gain from the added paired values under this fixed
