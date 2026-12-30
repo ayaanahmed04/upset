@@ -1035,7 +1035,7 @@ def handler(database, design="broadcast"):
 
     class Handler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"        # keep the connection open between a page's files
-        timeout = 60
+        timeout = 900        # longer than a host's proxy waits, so it never reuses a connection we just closed
 
         def do_HEAD(self):
             self.do_GET(send_body=False)

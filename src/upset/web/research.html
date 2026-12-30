@@ -628,7 +628,11 @@ function niceDate(iso){if(!iso)return'—';const d=new Date(iso+'T12:00:00Z');re
 function monthsBetween(a,b){const x=new Date(a+'T12:00:00Z'),y=new Date(b+'T12:00:00Z');return (y.getUTCFullYear()-x.getUTCFullYear())*12+(y.getUTCMonth()-x.getUTCMonth());}
 function ago(iso,ref){if(!iso)return null;const m=monthsBetween(iso,ref);if(m<1)return'this month';if(m<24)return m+' mo ago';return Math.floor(m/12)+' yrs ago';}
 async function api(url,signal){
-  const r=await fetch(url,{signal}),v=await r.json();
+  // One quiet second try, for a dropped connection or a server that is just restarting.
+  const again=()=>new Promise(done=>setTimeout(done,1200)).then(()=>fetch(url,{signal}));
+  let r=await fetch(url,{signal}).catch(error=>{if(error.name==='AbortError')throw error;return again();});
+  if(r.status>=502&&r.status<=504)r=await again();
+  const v=await r.json();
   if(!r.ok)throw new Error(v.error||'Could not load records');
   if(/^\/api\/(?:fighter|compare)\?/.test(url))await picturesReady(v,url.startsWith('/api/compare'));
   return v;
