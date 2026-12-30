@@ -153,7 +153,7 @@ main.loading{opacity:.45}
 .home-hero h1{font:400 clamp(40px,6vw,82px)/.98 var(--brand);text-transform:uppercase;margin:14px 0 18px;letter-spacing:0}
 .home-hero h1 em{font-style:normal;color:var(--accent);-webkit-text-fill-color:var(--accent);background:none}
 .home-hero p{max-width:760px;color:var(--text-2);font-size:17px;margin:0}
-.home-hero .home-tagline{font-family:var(--brand);font-weight:400;font-size:20px;line-height:1.45;color:var(--accent);text-wrap:balance}
+.home-hero .home-tagline{font-family:var(--brand);font-weight:400;font-size:20px;line-height:1.45;color:var(--text);text-wrap:balance}
 .counters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:620px;margin:36px 0}
 .hero-row{display:grid;grid-template-columns:minmax(330px,1fr) minmax(0,560px);gap:48px;align-items:center}
 .hero-row .counters{margin-bottom:0}
@@ -1182,7 +1182,7 @@ async function renderHome(signal){
   c.replaceChildren(h('section',{class:'home-hero'},
     h('div',{class:'eyebrow',text:'UFC fighter research'}),
     h('h1',null,h('span',{class:'distressed'},'Every fighter.',h('br'),'Every fight. '),h('em',{text:'UPSET.'})),
-    h('p',{class:'home-tagline',text:'Look up any fighter, analyze their stats, compare them head to head.'}),
+    h('p',{class:'home-tagline',text:'Look up any fighter, analyze their stats, compare them head to head. All in one.'}),
     h('div',{class:'hero-row'},
       h('div',null,
         h('div',{class:'counters'},
@@ -1914,7 +1914,7 @@ async function renderHome(signal){
   c.replaceChildren(h('section',{class:'home-hero'},
     h('div',{class:'eyebrow',text:'UFC fighter research'}),
     h('h1',null,h('span',{class:'distressed'},'Every fighter.',h('br'),'Every fight. '),h('em',{text:'UPSET.'})),
-    h('p',{class:'home-tagline',text:'Look up any fighter, analyze their stats, compare them head to head.'}),
+    h('p',{class:'home-tagline',text:'Look up any fighter, analyze their stats, compare them head to head. All in one.'}),
     h('div',{class:'hero-row'},
       h('div',null,
         h('div',{class:'counters'},
