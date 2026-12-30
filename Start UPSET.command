@@ -24,7 +24,7 @@ case "$task_release" in
     task_striking="data/processed/experimental_striking_preview_$task_rating_suffix"
     task_archive="data/processed/cito_current_$task_rating_suffix"
     task_database="data/processed/research_$task_rating_suffix/upset.sqlite"
-    task_roster="data/roster/roster_2026_11_10_reviewed_v2.json"
+    task_roster="data/roster/roster_2026_12_30_v1.json"
     if [[ "$task_release" != "nov10-backfill" ]]; then
       task_historical=(--historical-results "data/processed/ufc1_results_2026_11_10_$task_history_version")
     fi
@@ -166,6 +166,8 @@ if [[ -n "${UPSET_PORTRAIT_SOURCE:-}" ]]; then
   .venv/bin/python scripts/import_fighter_portraits.py --archive "$UPSET_PORTRAIT_SOURCE" \
     --database "$task_database" --registry "$task_archive/fighter_registry.json" --roster "$task_roster"
 fi
+# Light copies of any new portraits, so pages load quickly. The site still works without them.
+.venv/bin/python scripts/make_web_portraits.py || print "Could not make the light portraits; using the full ones."
 print "Starting local UPSET with Experimental $task_rating_version. Leave this window running."
 exec /usr/bin/caffeinate -i .venv/bin/python -m upset.research_app \
   --database "$task_database" --design broadcast --roster "$task_roster" \
