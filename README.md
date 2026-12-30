@@ -63,7 +63,7 @@ The write-ups are in [`docs/`](docs/).
 | `src/upset/predictions` | Locking and grading published picks |
 | `src/upset/web`, `research_app.py` | The site |
 | `data/published` | Locked picks, season rules and the live release |
-| `tests` | 913 automated tests |
+| `tests` | 915 automated tests |
 
 ## Run it
 

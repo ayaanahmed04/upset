@@ -1675,6 +1675,7 @@ api('/api/meta').then(m=>{
 .hp-card-label{display:flex;justify-content:space-between;align-items:center;padding:10px 18px;background:#141112;font:600 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .hp-bout{display:grid;grid-template-columns:minmax(0,1fr) 200px minmax(0,1fr);align-items:center;gap:14px;padding:11px 18px;background:var(--surface);color:var(--text);text-decoration:none;transition:background .15s}
 .hp-bout:hover{background:var(--surface-2)}
+@media(max-width:820px){.hp-bout{grid-template-columns:minmax(0,1fr) 110px minmax(0,1fr)}}
 .hp-bout:hover .hp-mid b{color:var(--accent-text)}
 .hp-side{display:flex;align-items:center;gap:12px;min-width:0}
 .hp-side.blue{flex-direction:row-reverse;text-align:right}
@@ -2857,6 +2858,9 @@ function matchupShare(A,B){
 .hero .rating-badge-compact.is-v5{overflow:visible;margin-bottom:20px}
 .hero .rating-badge-compact.is-v5 .rating-scale:has(.v5-stars){position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:7px;line-height:1}
 .hero .rating-badge-compact.is-v5 .rating-scale .v5-stars{font-size:13px;letter-spacing:2px;color:#4a4244}
+/* Between phone and desktop widths, keep the badge clear of the facts beside it. */
+@media(max-width:1100px){.hero{align-items:start}}
+@media(max-width:880px){.hero{grid-template-columns:1fr}}
 .corner .rating-badge-compact.is-v5 .rating-scale{display:none}
 .v5-dialog{width:min(860px,calc(100vw - 32px))}
 .v5-dialog section{margin-top:22px}
@@ -3867,6 +3871,9 @@ async function renderCorrections(){
 .tr-about summary{cursor:pointer;color:var(--text-2);font-size:12.5px;text-decoration:underline;text-underline-offset:3px;width:max-content}
 .tr-about summary:hover{color:var(--text)}
 .tr-about p{margin:8px 0 0}
+.tr-past{margin:30px 0 22px;border-top:1px solid var(--line)}
+.tr-past>summary{cursor:pointer;padding:16px 2px;color:var(--text-2);font-size:14px}
+.tr-past>summary:hover{color:var(--text)}
 .tr-why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 26px}
 .tr-why div{border-top:2px solid var(--accent);padding-top:10px}
 .tr-why b{display:block;font:700 15px/1.2 var(--display);text-transform:uppercase;letter-spacing:.03em;margin-bottom:4px}
@@ -4141,9 +4148,12 @@ async function renderCorrections(){
         ...(season.missed_cards||[]).map(card=>h('div',{class:'tr-missed'},h('b',{text:card.name}),' · '+niceDate(card.date)+'. '+card.reason)),
         ...cards.map(eventCard)];
     }
+    // The open season comes first. A closed one keeps its full record, one click away.
+    const pastSeason=season=>season.closed_on?[h('details',{class:'tr-past'},
+      h('summary',{text:season.label+' · closed '+niceDate(season.closed_on)}),...seasonPart(season))]:seasonPart(season);
     const broken=record.events.filter(e=>e.error);
     $('content').replaceChildren(header,about,...broken.map(eventCard),
-      ...(record.seasons?.length?record.seasons.flatMap(seasonPart):record.events.filter(e=>!e.error).map(eventCard)));
+      ...(record.seasons?.length?record.seasons.flatMap(pastSeason):record.events.filter(e=>!e.error).map(eventCard)));
   }
   EXTRA_ROUTES.record=async ctx=>{
     if(ctx.parts.length>1)return false;

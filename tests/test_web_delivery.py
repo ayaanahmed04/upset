@@ -1,4 +1,5 @@
 """How pages and pictures reach a browser: compressed, cacheable on a hosted server, and light."""
+import base64
 import gzip
 import http.client
 import os
@@ -67,3 +68,37 @@ def test_head_and_failures_answer_cleanly(server):
     answer, body = get(server, "/api/meta")        # no database here
     assert answer.status == 500 and b"Something went wrong" in body
     assert get(server, "/media/../secret.png")[0].status == 404
+
+
+def test_random_answers_are_never_cached(server, monkeypatch):
+    monkeypatch.setattr(research_app, "PUBLIC_URL", "https://upset.example")
+    draws = iter(range(100))
+    monkeypatch.setattr(research_app, "route", lambda database, target: {"draw": next(draws)})
+    for path in research_app.FRESH:
+        first, second = get(server, path), get(server, path)
+        assert first[1] != second[1] and "no-cache" in first[0].headers["Cache-Control"]
+    assert get(server, "/api/meta?fresh-test")[1] == get(server, "/api/meta?fresh-test")[1]
+
+
+def test_track_record_can_be_locked(server, monkeypatch):
+    monkeypatch.setattr(research_app, "PUBLIC_URL", "https://upset.example")
+    monkeypatch.setattr(research_app, "route", lambda database, target: {"seasons": []})
+    monkeypatch.setattr(research_app, "ADMITTED", set())
+    assert get(server, "/record")[0].status == 200 and get(server, "/api/record")[0].status == 200
+    monkeypatch.setattr(research_app, "RECORD_LOGIN",
+                        {"user": "someone", "salt": "00" * 16, "scrypt": research_app.scramble("an example", "00" * 16)})
+
+    def login(text):
+        return {"Authorization": "Basic " + base64.b64encode(text.encode()).decode()}
+    answer, _ = get(server, "/record")
+    assert answer.status == 401 and answer.headers["WWW-Authenticate"].startswith("Basic")
+    for path in research_app.RECORD_PATHS:
+        answer, body = get(server, path)
+        assert answer.status == 403 and "WWW-Authenticate" not in answer.headers and b"seasons" not in body
+    for wrong in ("someone:wrong", "other:an example", "nonsense"):
+        assert get(server, "/api/record", **login(wrong))[0].status == 403
+    answer, body = get(server, "/api/record", **login("someone:an example"))
+    assert answer.status == 200 and b"seasons" in body and answer.headers["Cache-Control"] == "private, no-store"
+    assert b"fetch('/api/record')" not in get(server, "/")[1]
+    assert b'data-section="record"' not in get(server, "/")[1] and b"Track Record</a>" not in get(server, "/")[1]
+    assert b'data-section="record"' in get(server, "/", **login("someone:an example"))[1]

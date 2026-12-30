@@ -1,11 +1,15 @@
 """Local fighter research viewer. Run with python -m upset.research_app."""
 
 import argparse
+import base64
 import gzip
 import hashlib
+import hmac
 import json
 import re
 import sqlite3
+import threading
+import time
 import traceback
 from contextlib import closing
 from datetime import UTC, date, datetime
@@ -383,6 +387,7 @@ PUBLISHED_PICKS = Path("data/published/picks")
 BREAKDOWN_FIELDS = ("head_landed", "body_landed", "leg_landed", "distance_landed", "clinch_landed", "ground_landed")
 IMAGE_NAME = re.compile(r"^[A-Za-z0-9_-]{1,80}\.(jpg|jpeg|png|webp)$")
 ASSET_NAME = re.compile(r"^[A-Za-z0-9_-]{1,80}\.(jpg|jpeg|png|webp|woff2|ttf)$")
+FRESH = {"/api/time-machine"}        # random answers, never saved or cached
 PUBLIC_URL = None        # set by --public-url on a hosted server, where browsers may keep files and answers
 ASSET_TYPES = {"jpg": "image/jpeg", "jpeg": "image/jpeg", "png": "image/png", "webp": "image/webp",
                "woff2": "font/woff2", "ttf": "font/ttf"}
@@ -918,6 +923,45 @@ def light_portrait(name, kind):
     return None
 
 
+RECORD_LOGIN = None      # {"user", "salt", "scrypt"} from --record-login; locks the track record on a hosted server
+RECORD_PATHS = ("/api/record", "/published/picks.json")
+ADMITTED = set()
+LOGIN_GATE = threading.Lock()
+
+
+def scramble(password, salt):
+    return hashlib.scrypt(password.encode(), salt=bytes.fromhex(salt), n=2**14, r=8, p=1).hex()
+
+
+def may_see_record(header):
+    """True when there is no lock, or the browser sent the right login. Wrong guesses are slowed to about two a second."""
+    if RECORD_LOGIN is None:
+        return True
+    if not header or not header.startswith("Basic ") or len(header) > 500:
+        return False
+    seen = hashlib.sha256(header.encode()).digest()
+    if seen in ADMITTED:
+        return True
+    try:
+        user, _, password = base64.b64decode(header[6:], validate=True).decode().partition(":")
+    except ValueError:
+        return False
+    with LOGIN_GATE:
+        right_password = hmac.compare_digest(scramble(password, RECORD_LOGIN["salt"]), RECORD_LOGIN["scrypt"])
+        if right_password and hmac.compare_digest(user.encode(), RECORD_LOGIN["user"].encode()):
+            ADMITTED.add(seen)
+            return True
+        time.sleep(0.5)
+    return False
+
+
+def without_record(template):
+    """The page for visitors who can't open the track record: no menu link, no mention, no request for it."""
+    template = re.sub(r'^ *<a href="/record" data-section="record"[^\n]*\n', "", template, flags=re.M)
+    template = re.sub(r', on the <a href="#?/record">Track Record</a>', "", template)
+    return template.replace("fetch('/api/record')", "Promise.resolve({ok:false})")
+
+
 @lru_cache(maxsize=128)
 def packed(body):
     return gzip.compress(body, 6)
@@ -1045,6 +1089,9 @@ def handler(database, design="broadcast"):
                 target = urlsplit(self.path)
                 path = target.path
                 status = 200
+                admitted = may_see_record(self.headers.get("Authorization"))
+                if not admitted and (path in RECORD_PATHS or path.rstrip("/") == "/record"):
+                    raise PermissionError(path)
                 if path.startswith("/web/"):
                     name = path.removeprefix("/web/")
                     if name not in WEB_FILES:
@@ -1078,7 +1125,7 @@ def handler(database, design="broadcast"):
                     body = picks_file(PUBLISHED_PICKS, parse_qs(target.query).get("slug", [""])[0])
                     content_type = "application/json; charset=utf-8"
                 elif path.startswith("/api/"):
-                    if PUBLIC_URL and path != "/api/time-machine":
+                    if PUBLIC_URL and path not in FRESH:
                         body = saved_answer(database, self.path, date.today().isoformat())
                     else:
                         body = json.dumps(route(database, self.path), allow_nan=False).encode()
@@ -1096,6 +1143,7 @@ def handler(database, design="broadcast"):
                 elif design == "broadcast":
                     title, description, image = broadcast_metadata(database, path, target.query)
                     template = files("upset").joinpath("web/" + page).read_text()
+                    template = template if admitted else without_record(template)
                     body = broadcast_html(template, title, description, image, self.server.server_address,
                                           path + ("?" + target.query if target.query else ""))
                     body = versioned(body) if PUBLIC_URL else body
@@ -1105,6 +1153,12 @@ def handler(database, design="broadcast"):
                     content_type = "text/html; charset=utf-8"
                 else:
                     raise KeyError("Page not found.")
+            except PermissionError:
+                # Only the page itself asks for a login. The data says no quietly, so other pages never show a prompt.
+                status = 401 if path.rstrip("/") == "/record" else 403
+                body, content_type = b"This page is private.", "text/plain; charset=utf-8"
+                if status == 403:
+                    body, content_type = b'{"error":"Private"}', "application/json"
             except (KeyError, FileNotFoundError):
                 status = 404
                 if path.startswith(("/api/", "/web/", "/assets/", "/media/", "/thumb/", "/share/")):
@@ -1133,15 +1187,19 @@ def handler(database, design="broadcast"):
                     cache = "public, max-age=31536000, immutable" if "v=" in target.query else "public, max-age=3600"
                 elif path.startswith(("/media/", "/thumb/", "/share/")):
                     cache = "public, max-age=604800"
-                elif path.startswith("/api/") and path != "/api/time-machine":
+                elif path.startswith("/api/") and path not in FRESH:
                     cache = "public, max-age=300"
                 else:
                     cache = "no-cache"
+                if RECORD_LOGIN and (path in RECORD_PATHS or content_type.startswith("text/html")):
+                    cache = "private, no-store"
             zipped = len(body) > 1000 and not content_type.startswith(("image/", "font/")) \
                 and "gzip" in self.headers.get("Accept-Encoding", "")
             if zipped:
                 body = packed(body)
             self.send_response(status)
+            if status == 401:
+                self.send_header("WWW-Authenticate", 'Basic realm="UPSET track record", charset="UTF-8"')
             self.send_header("Content-Type", content_type)
             self.send_header("Content-Length", str(len(body)))
             self.send_header("Cache-Control", cache)
@@ -1162,7 +1220,7 @@ def handler(database, design="broadcast"):
 
 
 def main():
-    global PUBLIC_URL, ROUND_MATCHUP
+    global PUBLIC_URL, RECORD_LOGIN, ROUND_MATCHUP
     global COVERAGE, EVENTS, FIGHT_ROUNDS, HISTORICAL_RESULTS, INSIGHTS, ROUND_PROFILES, SKILL_PROFILES, MARKET_ODDS, PROVIDER_AUDIT, PUBLISHED_PICKS, RATING_SNAPSHOT, STRIKING_PREVIEW, UPSET_INDEX
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--database", type=Path, default=Path("data/processed/research_v1/upset.sqlite"))
@@ -1199,7 +1257,13 @@ def main():
                         help="Folder of fingerprinted picks published before each card.")
     parser.add_argument("--public-url", default=None,
                         help="The https address of a hosted server. Turns on browser caching and correct share links.")
+    parser.add_argument("--record-login", type=Path, default=None,
+                        help="JSON file with user, salt and scrypt hash. Locks the track record behind that login.")
     args = parser.parse_args()
+    if args.record_login is not None:
+        RECORD_LOGIN = json.loads(args.record_login.read_text())
+        if not {"user", "salt", "scrypt"} <= RECORD_LOGIN.keys():
+            parser.error("The record login file needs a user, a salt and a scrypt hash.")
     PUBLIC_URL = args.public_url.rstrip("/") if args.public_url else None
     PUBLISHED_PICKS = args.published_picks
     try:
