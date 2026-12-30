@@ -2,7 +2,7 @@
 
 A UFC analytics platform: a clean fight database, honest pre-fight forecasts, and a site to explore both.
 
-**Live site: [upsetmma.up.railway.app](https://upsetmma.up.railway.app)**
+**Live site: [upsetmma.com](https://upsetmma.com)**
 
 UPSET covers 8,993 UFC bouts and 2,762 fighters from 1994 to today. You can look up any fighter, compare two of them,
 replay a past matchup using only what was known that day, and see how every published pick turned out.
@@ -63,7 +63,7 @@ The write-ups are in [`docs/`](docs/).
 | `src/upset/predictions` | Locking and grading published picks |
 | `src/upset/web`, `research_app.py` | The site |
 | `data/published` | Locked picks, season rules and the live release |
-| `tests` | 915 automated tests |
+| `tests` | 916 automated tests |
 
 ## Run it
 

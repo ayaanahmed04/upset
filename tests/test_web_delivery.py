@@ -102,3 +102,13 @@ def test_track_record_can_be_locked(server, monkeypatch):
     assert b"fetch('/api/record')" not in get(server, "/")[1]
     assert b'data-section="record"' not in get(server, "/")[1] and b"Track Record</a>" not in get(server, "/")[1]
     assert b'data-section="record"' in get(server, "/", **login("someone:an example"))[1]
+
+
+def test_www_goes_to_the_main_address(server, monkeypatch):
+    monkeypatch.setattr(research_app, "PUBLIC_URL", "https://upset.example")
+    answer, _ = get(server, "/events?a=1", Host="www.upset.example")
+    assert answer.status == 301 and answer.headers["Location"] == "https://upset.example/events?a=1"
+    answer, _ = get(server, "//elsewhere.example/x", Host="www.upset.example")
+    assert answer.headers["Location"] == "https://upset.example/elsewhere.example/x"
+    assert get(server, "/", Host="upset.example")[0].status == 200
+    assert get(server, "/", Host="healthcheck.railway.app")[0].status == 200

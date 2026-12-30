@@ -1089,6 +1089,13 @@ def handler(database, design="broadcast"):
                 target = urlsplit(self.path)
                 path = target.path
                 status = 200
+                host = (self.headers.get("Host") or "").lower()
+                if PUBLIC_URL and host == "www." + urlsplit(PUBLIC_URL).netloc:        # one address for every page
+                    self.send_response(301)
+                    self.send_header("Location", PUBLIC_URL + "/" + self.path.lstrip("/"))
+                    self.send_header("Content-Length", "0")
+                    self.end_headers()
+                    return
                 admitted = may_see_record(self.headers.get("Authorization"))
                 if not admitted and (path in RECORD_PATHS or path.rstrip("/") == "/record"):
                     raise PermissionError(path)
