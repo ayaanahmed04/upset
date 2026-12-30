@@ -6,8 +6,10 @@
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="stylesheet" href="/web/research_champions.css">
 <link rel="stylesheet" href="/web/research_rating.css">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Black+Ops+One&family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/font-russo-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/font-inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/font-barlow-condensed-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/web/research_fonts.css">
 <style>
 :root{
   color-scheme:dark;
@@ -625,7 +627,33 @@ function initials(name){const p=name.replace(/[^\p{L}\s'-]/gu,'').split(/\s+/).f
 function niceDate(iso){if(!iso)return'—';const d=new Date(iso+'T12:00:00Z');return d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});}
 function monthsBetween(a,b){const x=new Date(a+'T12:00:00Z'),y=new Date(b+'T12:00:00Z');return (y.getUTCFullYear()-x.getUTCFullYear())*12+(y.getUTCMonth()-x.getUTCMonth());}
 function ago(iso,ref){if(!iso)return null;const m=monthsBetween(iso,ref);if(m<1)return'this month';if(m<24)return m+' mo ago';return Math.floor(m/12)+' yrs ago';}
-async function api(url,signal){const r=await fetch(url,{signal});const v=await r.json();if(!r.ok)throw new Error(v.error||'Could not load records');return v;}
+async function api(url,signal){
+  const r=await fetch(url,{signal}),v=await r.json();
+  if(!r.ok)throw new Error(v.error||'Could not load records');
+  if(/^\/api\/(?:fighter|compare)\?/.test(url))await picturesReady(v,url.startsWith('/api/compare'));
+  return v;
+}
+/* Portraits and belts arrive with the page: fetch them before it's drawn, but never hold it for more than 1.5 seconds. */
+const PICTURES=new Map();
+function picture(src){
+  if(!PICTURES.has(src)){
+    const image=new Image();image.src=src;
+    PICTURES.set(src,{image,ready:image.decode().catch(()=>{PICTURES.delete(src);})});
+    if(PICTURES.size>150)PICTURES.delete(PICTURES.keys().next().value);
+  }
+  return PICTURES.get(src).ready;
+}
+function picturesReady(value,cutout){
+  const found=new Set();
+  const look=(x,depth)=>{
+    if(!x||typeof x!=='object'||depth>5||found.size>7)return;
+    if(typeof x.image_url==='string')found.add(cutout?x.image_url.replace('/media/','/thumb/'):x.image_url);
+    if(typeof x.belt_url==='string')found.add(x.belt_url);
+    for(const key in x)if(key!=='history'&&typeof x[key]==='object')look(x[key],depth+1);
+  };
+  look(value,0);
+  return found.size?Promise.race([Promise.all([...found].map(picture)),new Promise(done=>setTimeout(done,1500))]):null;
+}
 function readMatchup(){
   try{
     const saved=JSON.parse(localStorage.getItem('upset.matchup'));
@@ -669,7 +697,7 @@ const METRICS=[
 function avatar(r,cls){
   const img=r.roster&&r.roster.image_url;
   const n=h('div',{class:'avatar '+(img?'':'mono ')+(cls||''),'aria-hidden':'true',title:img&&r.roster.image_credit?r.roster.image_credit:null});
-  if(img){const i=h('img',{src:img,alt:'',loading:'lazy'});i.onerror=()=>{n.classList.add('mono');i.replaceWith(initials(r.name));};n.append(i);}
+  if(img){const i=h('img',{src:img,alt:'',loading:PICTURES.has(img)?'eager':'lazy'});i.onerror=()=>{n.classList.add('mono');i.replaceWith(initials(r.name));};n.append(i);}
   else n.append(initials(r.name));
   return n;
 }

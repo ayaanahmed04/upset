@@ -1,9 +1,12 @@
 """Local fighter research viewer. Run with python -m upset.research_app."""
 
 import argparse
+import gzip
+import hashlib
 import json
 import re
 import sqlite3
+import traceback
 from contextlib import closing
 from datetime import UTC, date, datetime
 from difflib import get_close_matches
@@ -380,6 +383,7 @@ PUBLISHED_PICKS = Path("data/published/picks")
 BREAKDOWN_FIELDS = ("head_landed", "body_landed", "leg_landed", "distance_landed", "clinch_landed", "ground_landed")
 IMAGE_NAME = re.compile(r"^[A-Za-z0-9_-]{1,80}\.(jpg|jpeg|png|webp)$")
 ASSET_NAME = re.compile(r"^[A-Za-z0-9_-]{1,80}\.(jpg|jpeg|png|webp|woff2|ttf)$")
+PUBLIC_URL = None        # set by --public-url on a hosted server, where browsers may keep files and answers
 ASSET_TYPES = {"jpg": "image/jpeg", "jpeg": "image/jpeg", "png": "image/png", "webp": "image/webp",
                "woff2": "font/woff2", "ttf": "font/ttf"}
 
@@ -874,6 +878,7 @@ WEB_FILES = {
     "research_about.css": "text/css; charset=utf-8",
     "research_about.js": "text/javascript; charset=utf-8",
     "research_base.css": "text/css; charset=utf-8",
+    "research_fonts.css": "text/css; charset=utf-8",
     "research_editorial.css": "text/css; charset=utf-8",
     "research_editorial.js": "text/javascript; charset=utf-8",
 }
@@ -904,6 +909,42 @@ def share_parameters(query):
     return day, window
 
 
+def light_portrait(name, kind):
+    """The small WebP copy from scripts/make_web_portraits.py, unless the original has changed since."""
+    light = ROSTER["media_dir"].parent / "web" / kind / (name.rsplit(".", 1)[0] + ".webp")
+    original = ROSTER["media_dir"] / name
+    if light.is_file() and not (original.is_file() and original.stat().st_mtime > light.stat().st_mtime):
+        return light
+    return None
+
+
+@lru_cache(maxsize=128)
+def packed(body):
+    return gzip.compress(body, 6)
+
+
+@lru_cache(maxsize=1)
+def web_version():
+    """Changes whenever a script, style or image does, so browsers can keep the old ones for good."""
+    digest = hashlib.sha256()
+    for folder in ("web", "web/assets"):
+        for item in sorted(files("upset").joinpath(folder).iterdir(), key=lambda entry: entry.name):
+            if item.is_file():
+                digest.update(item.name.encode() + item.read_bytes())
+    return digest.hexdigest()[:10]
+
+
+def versioned(body):
+    return re.sub(rb'(["\'(])(/(?:web|assets)/[A-Za-z0-9_-]+\.(?:css|js|png|jpg|webp|woff2))(?=["\')])',
+                  rb"\1\2?v=" + web_version().encode(), body)
+
+
+@lru_cache(maxsize=400)
+def saved_answer(database, target, day):
+    """One day's answer to one question. The data behind a hosted server never changes while it runs."""
+    return json.dumps(route(database, target), allow_nan=False).encode()
+
+
 @lru_cache(maxsize=1200)
 def thumbnail(name):
     """A small portrait with its black background cut away. The originals are about 900 KB each, too heavy for cards."""
@@ -912,6 +953,9 @@ def thumbnail(name):
     import numpy as np
     from PIL import Image
     from scipy.ndimage import label
+    light = light_portrait(name, "thumb")
+    if light:
+        return light.read_bytes()
     with Image.open(ROSTER["media_dir"] / name) as image:
         small = image.convert("RGBA")
         small.thumbnail((400, 400), Image.Resampling.BOX)
@@ -929,7 +973,7 @@ def portrait_path(report):
     if ROSTER and isinstance(url, str) and url.startswith("/media/"):
         filename = url.removeprefix("/media/")
         if IMAGE_NAME.fullmatch(filename):
-            return ROSTER["media_dir"] / filename
+            return light_portrait(filename, "media") or ROSTER["media_dir"] / filename
     return None
 
 
@@ -971,7 +1015,7 @@ def broadcast_metadata(database, path, query):
 
 def broadcast_html(template, title, description, image, address, target):
     host, port = address
-    origin = f"http://{host}:{port}"
+    origin = PUBLIC_URL or f"http://{host}:{port}"
     canonical = escape(origin + target)
     tags = [f"<title>{escape(title)}</title>",
             f'<meta name="description" content="{escape(description)}">',
@@ -990,7 +1034,13 @@ def handler(database, design="broadcast"):
     page = DESIGNS[design]
 
     class Handler(BaseHTTPRequestHandler):
-        def do_GET(self):
+        protocol_version = "HTTP/1.1"        # keep the connection open between a page's files
+        timeout = 60
+
+        def do_HEAD(self):
+            self.do_GET(send_body=False)
+
+        def do_GET(self, send_body=True):
             try:
                 target = urlsplit(self.path)
                 path = target.path
@@ -1005,14 +1055,20 @@ def handler(database, design="broadcast"):
                     name = path.removeprefix("/assets/")
                     if not ASSET_NAME.match(name):
                         raise KeyError(name)
-                    body = files("upset").joinpath("web/assets/" + name).read_bytes()
-                    content_type = ASSET_TYPES[name.rsplit(".", 1)[1].lower()]
+                    stem, kind = name.rsplit(".", 1)
+                    small = files("upset").joinpath("web/assets/" + stem + ".webp")
+                    if kind == "png" and small.is_file():        # the belts are 800 KB as PNG, about 40 KB as WebP
+                        body, content_type = small.read_bytes(), "image/webp"
+                    else:
+                        body = files("upset").joinpath("web/assets/" + name).read_bytes()
+                        content_type = ASSET_TYPES[kind.lower()]
                 elif path.startswith("/media/"):
                     name = path.removeprefix("/media/")
                     if not ROSTER or not IMAGE_NAME.match(name):
                         raise KeyError(name)
-                    body = (ROSTER["media_dir"] / name).read_bytes()
-                    content_type = {"png": "image/png", "webp": "image/webp"}.get(name.rsplit(".", 1)[1].lower(), "image/jpeg")
+                    source = light_portrait(name, "media") or ROSTER["media_dir"] / name
+                    body = source.read_bytes()
+                    content_type = {".png": "image/png", ".webp": "image/webp"}.get(source.suffix.lower(), "image/jpeg")
                 elif path.startswith("/thumb/"):
                     name = path.removeprefix("/thumb/")
                     if not ROSTER or not IMAGE_NAME.match(name):
@@ -1022,7 +1078,10 @@ def handler(database, design="broadcast"):
                     body = picks_file(PUBLISHED_PICKS, parse_qs(target.query).get("slug", [""])[0])
                     content_type = "application/json; charset=utf-8"
                 elif path.startswith("/api/"):
-                    body = json.dumps(route(database, self.path), allow_nan=False).encode()
+                    if PUBLIC_URL and path != "/api/time-machine":
+                        body = saved_answer(database, self.path, date.today().isoformat())
+                    else:
+                        body = json.dumps(route(database, self.path), allow_nan=False).encode()
                     content_type = "application/json; charset=utf-8"
                 elif design == "broadcast" and path.startswith("/share/"):
                     keys = [unquote(key) for key in path.removeprefix("/share/").removesuffix(".png").split("/")]
@@ -1039,6 +1098,7 @@ def handler(database, design="broadcast"):
                     template = files("upset").joinpath("web/" + page).read_text()
                     body = broadcast_html(template, title, description, image, self.server.server_address,
                                           path + ("?" + target.query if target.query else ""))
+                    body = versioned(body) if PUBLIC_URL else body
                     content_type = "text/html; charset=utf-8"
                 elif path == "/":
                     body = files("upset").joinpath("web/" + page).read_bytes()
@@ -1062,12 +1122,36 @@ def handler(database, design="broadcast"):
                     content_type = "text/html; charset=utf-8"
             except (ValueError, TypeError):
                 body, status, content_type = b'{"error":"Invalid date, window or query"}', 400, "application/json"
+            except Exception:        # one broken page must not hang the visitor's connection
+                traceback.print_exc()
+                body, status, content_type = b'{"error":"Something went wrong"}', 500, "application/json"
+            cache = "no-store"
+            if status == 200 and path.startswith("/thumb/"):
+                cache = "max-age=86400"
+            if PUBLIC_URL and status == 200:
+                if path.startswith(("/web/", "/assets/")):
+                    cache = "public, max-age=31536000, immutable" if "v=" in target.query else "public, max-age=3600"
+                elif path.startswith(("/media/", "/thumb/", "/share/")):
+                    cache = "public, max-age=604800"
+                elif path.startswith("/api/") and path != "/api/time-machine":
+                    cache = "public, max-age=300"
+                else:
+                    cache = "no-cache"
+            zipped = len(body) > 1000 and not content_type.startswith(("image/", "font/")) \
+                and "gzip" in self.headers.get("Accept-Encoding", "")
+            if zipped:
+                body = packed(body)
             self.send_response(status)
             self.send_header("Content-Type", content_type)
             self.send_header("Content-Length", str(len(body)))
-            self.send_header("Cache-Control", "max-age=86400" if status == 200 and path.startswith("/thumb/") else "no-store")
+            self.send_header("Cache-Control", cache)
+            if zipped:
+                self.send_header("Content-Encoding", "gzip")
+            self.send_header("Vary", "Accept-Encoding")
             self.send_header("X-Content-Type-Options", "nosniff")
             self.end_headers()
+            if not send_body:
+                return
             try:
                 self.wfile.write(body)
             except (BrokenPipeError, ConnectionResetError):
@@ -1078,7 +1162,7 @@ def handler(database, design="broadcast"):
 
 
 def main():
-    global ROUND_MATCHUP
+    global PUBLIC_URL, ROUND_MATCHUP
     global COVERAGE, EVENTS, FIGHT_ROUNDS, HISTORICAL_RESULTS, INSIGHTS, ROUND_PROFILES, SKILL_PROFILES, MARKET_ODDS, PROVIDER_AUDIT, PUBLISHED_PICKS, RATING_SNAPSHOT, STRIKING_PREVIEW, UPSET_INDEX
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--database", type=Path, default=Path("data/processed/research_v1/upset.sqlite"))
@@ -1113,7 +1197,10 @@ def main():
                         help="Pre-fight betting market chances matched to this database (Upset Tracker).")
     parser.add_argument("--published-picks", type=Path, default=PUBLISHED_PICKS,
                         help="Folder of fingerprinted picks published before each card.")
+    parser.add_argument("--public-url", default=None,
+                        help="The https address of a hosted server. Turns on browser caching and correct share links.")
     args = parser.parse_args()
+    PUBLIC_URL = args.public_url.rstrip("/") if args.public_url else None
     PUBLISHED_PICKS = args.published_picks
     try:
         manifest = json.loads((args.database.parent / "manifest.json").read_text())
